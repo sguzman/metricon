@@ -1,0 +1,20 @@
+name: Offline observation checks
+on:
+  push:
+    paths: ["metricon.py", "test_metricon.py", "flake.nix", ".github/workflows/observation.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest -v
+      - run: |
+          python metricon.py fixture > fixture.json
+          python metricon.py validate fixture.json
+          python metricon.py analyze fixture.json --as-of 2026-01-04T00:00:00Z > analysis.json
