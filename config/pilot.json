@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "mode": "fictional_fixture",
+  "language": "en",
+  "cohorts": [
+    "gaming_creative_challenges",
+    "science_technology_education",
+    "animation_independent_storytelling"
+  ],
+  "limits": {
+    "channels": 60,
+    "videos": 300,
+    "search_requests_per_day": 20,
+    "other_quota_units_per_day": 1000
+  },
+  "capabilities": {
+    "live_acquisition": false,
+    "real_derived_metrics": false,
+    "real_history": false,
+    "real_public_render": false,
+    "upload": false,
+    "scheduler": false
+  },
+  "editorial": {
+    "target_minutes": [
+      2,
+      4
+    ],
+    "daily_max": 1,
+    "human_review": true,
+    "skip_if_no_material_story": true
+  },
+  "brand": {
+    "repository": "Metricon",
+    "channel_name": null
+  }
+}

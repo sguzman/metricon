@@ -1,0 +1,24 @@
+# Campaign roadmap
+
+This is a finite, stage-gated plan. Later campaigns remain queued; complete each acceptance gate before activating dependencies. No paid subscriptions, production publishing or live credentials are implied.
+
+| ID | Campaign | Deliverable and acceptance | Status |
+|---|---|---|---|
+| C00 | Charter/bootstrap | Scope, editorial slate, rights policy, durable state | Complete after commit verification |
+| C01 | Legacy inventory & source feasibility | Bounded inventory of old YouTube projects; rights/coverage matrix; decision log on permitted baseline vs amendment | Next |
+| C02 | Fixture observation core | Reproducible local CLI, Nix devshell, schema + validation, deterministic fictional data; tests of missing, duplicate and stale observations | Queued |
+| C03 | Editorial engine | Fixture-only evidence-linked episode manifests, materiality gate and three distinct scripts | Queued |
+| C04 | Broadcast visual identity | Motion/typography prototypes, 16:9 template, accessible charts and source/time cards, candidate public name audit | Queued |
+| C05 | Audiovisual pipeline | Reproducible offline render via FFmpeg or equivalent, captions, licensed assets, three local pilot videos | Queued |
+| C06 | Pilot quality assurance | Automated checks plus one batched owner review; corrections process; explicit launch decision | Queued |
+| C07 | Live data permission & bounded acquisition | Verified authorization/terms and credentials; retention purge tests; 7-day limited sampling trial if separately approved | Gated |
+| C08 | Creator discovery & leaderboards | Permitted cohort comparisons, size bands, threshold and missingness controls; no hostile gamification | Gated |
+| C09 | Forecasting | Permitted historical source; persistence baseline, rolling backtests, intervals, reliability and no leakage | Gated |
+| C10 | Publishing & operational pilot | Approved brand, private/unlisted upload test, human approval, idempotency and rollback; no auto-publication | Gated |
+| C11 | Cadence and expansion | Observe pilot performance; justify cadence, operating cost and new watchlists; review after fixed 30-day season | Parked |
+
+## C01 bounded tranche
+Inventory at most 15 likely repositories first: prioritize Mercata and the YouTube-statistics family, schema, collection, storage and visualization. Read README and top-level tree only initially; no bulk data downloads or execution. Record links, purpose, language, potential reuse, source provenance/rights unknowns, and disposition (reuse/adapt/reference/quarantine). No automatic import. Stop at 15 or once core roles are covered. Audit current platform policy and propose the cheapest compliant route to a real pilot; if approval is required, prepare an application draft but do not submit. Continue fixture work independently of external approval.
+
+## Definition of done
+An item is complete only with durable artifacts and available verification; mark untested honestly. Update STATE.md at each tranche boundary. Avoid re-running completed work. Keep owner decisions separate from routine implementation. End the first campaign sequence at the pilot gate; no indefinite scope expansion.

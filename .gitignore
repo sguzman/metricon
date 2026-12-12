@@ -1,0 +1,17 @@
+# Local secrets and data
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.db
+/data/
+/cache/
+/runs/
+/renders/
+/private/
+/secrets/
+__pycache__/
+.pytest_cache/
+.venv/
+result

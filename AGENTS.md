@@ -1,0 +1,3 @@
+# Metricon agent instructions
+
+Read STATE.md and docs/roadmap.md before changes. Work one bounded tranche at a time. Preserve user decisions; keep the public channel name separate from Metricon. Do not activate live collection, derived real metrics, historical data retention, external paid services or uploading without explicit scoped authorization and verified applicable source rights. Use fictional fixtures until gates pass. Never commit credentials or real API data; no scraping workarounds. Prefer reproducible Nix tooling, straightforward Python for prototype, no npm requirement. Verify changes and persist state. Do not claim tests or production runs that did not happen. Stop at approved campaign boundaries; batch owner audiovisual QA.
