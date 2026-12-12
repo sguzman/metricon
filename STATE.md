@@ -1,6 +1,6 @@
 # Project state
 
-Updated 2026-12-12. C00 bootstrap documents prepared. Check main commit and tree before marking persistence verified. Repository initialized from empty; no existing files overwritten.
+Updated 2026-12-12. C00 complete. Verified main at 319238874d25482f1a13fa1c354ca902e0b41c55, non-truncated tree containing all 10 intended files, and parsed pilot configuration with every live capability disabled. No runtime code or tests yet. Repository initialized from empty; no existing files overwritten.
 
 ## Next
 Execute C01 exactly as bounded in docs/roadmap.md. Then proceed with fixture-only C02 if data access remains gated. Owner input is not required for repository inventory or fictional prototype work.
