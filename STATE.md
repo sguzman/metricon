@@ -2,8 +2,10 @@
 
 Updated 2026-12-12. C00 complete. Verified main at 319238874d25482f1a13fa1c354ca902e0b41c55, non-truncated tree containing all 10 intended files, and parsed pilot configuration with every live capability disabled. No runtime code or tests yet. Repository initialized from empty; no existing files overwritten.
 
+C01 triage complete: 15 repository roots and 13 README excerpts inspected; official policy and quotas rechecked; source feasibility decision and unsubmitted application draft recorded. No legacy payloads or code imported. See docs/c01-inventory.md, docs/c01-source-feasibility.md, docs/c01-application-draft.md. C01 commit verification to be checked against main.
+
 ## Next
-Execute C01 exactly as bounded in docs/roadmap.md. Then proceed with fixture-only C02 if data access remains gated. Owner input is not required for repository inventory or fictional prototype work.
+C02 fixture-only observation core. Implement a bounded standard-library Python CLI, Nix devshell, deterministic fictional observations and schema validation; test missing, duplicate and stale records. Do not implement live adapters or publish. Keep raw fixture snapshots, derived analysis and later episode manifests distinct. Runtime tests and Nix build evidence required; mark any unavailable execution honestly. Owner input not required for fixture work.
 
 ## Decisions
 - User chose Metricon as repository name only; public channel name unset.
