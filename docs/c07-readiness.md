@@ -10,7 +10,7 @@ Owner authorized continuing project work after reviewing the programming slate. 
 ## Bounded roadmap
 A01 (this record): reconfirm policies, inventory missing application evidence.
 A02: [offline expiring storage and mock acquisition contract](c07-a02-storage.md) implemented and verified (60 tests; Python/Nix CI passed). No HTTP client or real credentials.
-A03: [draft application evidence pack](c07-a03-evidence.md) prepared; includes data flow, seven-program metric registry, retention/privacy drafts, existing synthetic screenshot artifact references and control status. A04 owner/account review required.
+A03: [draft application evidence pack](c07-a03-evidence.md) prepared; includes data flow, seven-program metric registry, retention/privacy drafts, existing synthetic screenshot artifact references and control status. A04 owner/account review active; see [setup runbook](c07-a04-setup.md).
 A04: owner reviews submission and account/project requirements; no submission without explicit approval. Seek case-specific clarification on publishing, retention, aggregate data and predictions.
 A05: only after applicable permissions and owner authorization, seven-day bounded trial with 60 channels/300 videos, 20 searches and 1000 other units per day ceilings, daily snapshots initially. No public render or upload unless separately authorized.
 
