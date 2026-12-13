@@ -17,3 +17,10 @@ The renderer probes the final file and requires H.264 video, AAC audio, 1280×72
 
 ## Limitations
 Short proof-of-pipeline episodes are not a final production-ready channel identity. Synthetic TTS may sound mechanical; voice, pronunciation, pacing, sound design, intro/outro, transitions, captions and small-screen legibility require human QA in C06. No live data, creator content, copyrighted footage or music. Videos are private CI artifacts only, never published.
+
+## Verified production run
+- CI: https://github.com/sguzman/metricon/actions/runs/49056068504 (Python and Nix both passed).
+- Video artifact ID 16652175172; SHA-256 c9f304921b736c1aaf41dd487dce8e9955598e27676a77a1aa83777bf287f909.
+- Pulse 64.116s, 7 segments, 22 caption cues; Breakout 54.134s, 5 segments, 17 cues; Atlas 66.138s, 8 segments, 19 cues.
+- All H.264/AAC, 1280×720, 30/1 fps, with burned-in captions and SRT sidecars. FFmpeg volume check: mean around -21dB; peaks -2.4 to -2.8dB.
+- Nine storyboard-derived frames are reused across the scenes. Contact sheet visually inspected; reserved caption area prevents chart collisions in sampled evidence scenes. Human full-length review still required for narration quality, pronunciation, pacing, caption sync and transition feel.

@@ -10,11 +10,10 @@ C03 complete: 22 Python tests and x86_64-linux Nix check passed in run 490483191
 
 C04 storyboard prototype complete: CI run 49053185677 passed; artifact 16650377152 downloaded and SHA-256 verified (f8d8aa42955d36a172536898f7de7fa572988aa16c38d24b406358a1ff77af2e). All nine SVG frames rasterized using CairoSVG at 400×225 and inspected in a 1200×675 montage. No obvious clipping or overlap; small footer text needs refinement for mobile. Browser motion interaction and font packaging not independently tested. The Upload Current remains provisional, not adopted.
 
-## In progress
-C05 implementation committed. Initial CI workflow wiring error found immediately: malformed newline escaping and omitted render command. A second workflow commit initially used a stale base tree and accidentally restored the malformed workflow. The branch was inspected; current repair restores the valid workflow, adds the actual render command and artifact paths, and retains the corrected SRT boundary test, absolute output paths and strict 30fps validation. The corrected workflow ran; 31 of 32 Python tests passed. One test-only NameError (`c` vs `cues`) found by CI; production code not yet exercised because test gate stopped. Corrected in follow-up. Nix check still running on prior commit and may show same test issue. Do not mark C05 complete until CI passes and artifacts are inspected.
+C05 complete: Python and x86_64-linux Nix jobs passed in CI run 49056068504 on 4343a86. Final artifact 16652175172 downloaded; ZIP SHA-256 matched c9f304921b736c1aaf41dd487dce8e9955598e27676a77a1aa83777bf287f909. Three videos verified: Pulse 64.116s, Breakout 54.134s, Atlas 66.138s; H.264/AAC, 1280×720, 30fps. 22/17/19 caption cues; burned captions and SRT sidecars. FFmpeg volume analysis: mean about -21dB, peaks -2.4 to -2.8dB. Contact sheet extracted and inspected; caption collisions corrected with a reserved lower band. These are fictional, synthetic-eSpeak prototypes, not channel-ready voice or published content.
 
-## Next
-C05 offline audiovisual pipeline: produce three fictional local pilot videos with captions, reproducible FFmpeg rendering, narration and appropriately licensed assets. Use no live data or publication. Verify video/audio streams, timing, captions and rendering; improve footer readability. Keep name unset and batch human audiovisual QA in C06. No paid assets or external services without approval.
+## In progress
+C06 owner audiovisual QA. Review three local MP4s and contact sheet as one batch. Ask for overall voice/pacing, caption readability, visual distinction and major corrections. Do not publish or finalize public brand. See docs/c06-qa.md. After feedback, make only scoped corrections and record explicit launch/no-launch decision. Live data approval remains separately gated.
 
 ## Decisions
 - User chose Metricon as repository name only; public channel name unset.
