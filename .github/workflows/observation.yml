@@ -1,7 +1,7 @@
 name: Offline observation checks
 on:
   push:
-    paths: ["metricon.py", "test_metricon.py", "editorial.py", "test_editorial.py", "broadcast.py", "test_broadcast.py", "flake.nix", "flake.lock", ".github/workflows/observation.yml"]
+    paths: ["metricon.py", "test_metricon.py", "editorial.py", "test_editorial.py", "broadcast.py", "test_broadcast.py", "produce.py", "test_produce.py", "flake.nix", "flake.lock", ".github/workflows/observation.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m unittest -v
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core\n      - run: python -m pip install CairoSVG\n      - run: python -m unittest -v
       - run: |
           python metricon.py fixture > fixture.json
           python metricon.py validate fixture.json
@@ -27,6 +27,11 @@ jobs:
         with:
           name: metricon-fictional-episodes
           path: episodes/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metricon-fictional-pilot-videos
+          path: videos/
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
