@@ -47,7 +47,7 @@ def build(observations,report,manifest):
     body+=text(68,442,"A statistical story from a fictional sample",31,MUTED)
     # Decorative bands are not data: no chart axes or values.
     for i in range(4):
-        body+=rect(68+i*30,502+i*16,420+i*90,8,accent if i==0 else "#344155",4)
+        body+=rect(68+i*30,455+i*12,420+i*90,8,accent if i==0 else "#344155",4)
     cards=[frame(series,end,manifest["title"],manifest["segments"][0]["narration"],body,1)]
 
     if series=="pulse":
@@ -65,22 +65,22 @@ def build(observations,report,manifest):
         label="Additional views per fictional channel"
     else:
         e=manifest["evidence"][0]
-        body=text(64,177,"A 24-hour view-count change",48,FG,700)
-        body+=text(64,242,e["entity_id"],32,MUTED)
+        body=text(64,165,"A 24-hour view-count change",48,FG,700)
+        body+=text(64,220,e["entity_id"],32,MUTED)
         rows=[("Previous",e["previous"],None),("Current",e["value"],None)]
         scale=max(v for _,v,_ in rows) or 1
         for i,(name,v,_) in enumerate(rows):
-            y=302+i*115
+            y=265+i*95
             body+=text(64,y+34,name,30)+rect(320,y,710*v/scale,42,accent if i else "#627286",5)
             body+=text(1216,y+35,f"{v:,}",36,FG,700,"end")
-        body+=text(64,588,f"+{e['delta']:,} views  /  +{e['percent']:.1f}%",48,accent,700)
+        body+=text(64,465,f"+{e['delta']:,} views  /  +{e['percent']:.1f}%",44,accent,700)
         label=None
     if label:
         if not 1<=len(rows)<=6: raise ValueError("visual template supports at most six rows")
         body=text(64,181,label,42,FG,700)
         scale=max(v for _,v,_ in rows) or 1
         for i,(name,v,n) in enumerate(rows):
-            y=220+i*(350//len(rows))
+            y=190+i*(270//len(rows))
             body+=text(64,y+28,name,30,FG,700)
             if n is not None: body+=text(64,y+61,f"n = {n}",23,MUTED)
             body+=rect(510,y+2,550*v/scale,38,accent,5)+text(1216,y+32,f"{v:,.0f}",36,FG,700,"end")
@@ -95,7 +95,7 @@ def build(observations,report,manifest):
                             "Views are not unique viewers.",
                             "Selected sample; no platform-wide inference."]):
         body+=text(64,270+i*61,line,30,FG if i<3 else MUTED)
-    body+=text(64,590,"Analysis SHA-256: "+digest(report)[:16]+"…",24,accent)
+    body+=text(64,485,"Analysis SHA-256: "+digest(report)[:16]+"…",22,accent)
     cards.append(frame(series,end,"Source and limitations",manifest["segments"][-1]["narration"],body,3))
     return cards
 

@@ -1,5 +1,5 @@
 import unittest
-from produce import caption_cues,srt_time,srt_document,scene_for
+from produce import caption_cues,srt_time,srt_document,scene_for,caption_safe_svg
 
 class ProductionTests(unittest.TestCase):
     def test_srt_clock(self):
@@ -16,6 +16,12 @@ class ProductionTests(unittest.TestCase):
         cues=caption_cues(" ".join(f"word{i}" for i in range(33)),8.5)
         self.assertTrue(all(a[0]<a[1] for a in cues))
         self.assertTrue(all(cues[i][1]<=cues[i+1][0]+0.001 for i in range(len(cues)-1)))
+    def test_caption_safe_area(self):
+        marker='<rect x="64" y="628" width="1152" height="2" rx="0" fill="#344155"/>'
+        result=caption_safe_svg("<svg>"+marker+"</svg>")
+        self.assertIn('y="520" width="1184" height="96"',result)
+        self.assertLess(result.index('y="520"'),result.index(marker))
+        with self.assertRaises(ValueError): caption_safe_svg("<svg/>")
     def test_scene_map(self):
         self.assertEqual(scene_for("lead"),0)
         self.assertEqual(scene_for("disclosure"),0)

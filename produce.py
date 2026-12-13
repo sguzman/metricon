@@ -62,6 +62,12 @@ def srt_document(cues,offset=0):
         blocks.append(f"{i}\n{srt_time(start+offset)} --> {srt_time(end+offset)}\n{caption}")
     return "\n\n".join(blocks)+"\n"
 
+def caption_safe_svg(svg):
+    marker='<rect x="64" y="628" width="1152" height="2" rx="0" fill="#344155"/>'
+    panel='<rect x="48" y="520" width="1184" height="96" rx="12" fill="#0B111B" opacity="0.97"/><rect x="64" y="520" width="1152" height="2" rx="0" fill="#344155"/>'
+    if marker not in svg: raise ValueError("storyboard footer anchor missing")
+    return svg.replace(marker,panel+marker,1)
+
 def scene_for(role):
     if role in ("lead","disclosure"): return 0
     if role=="limitations": return 2
@@ -93,7 +99,7 @@ def render(observations,report,manifest,out_dir):
     out_dir=Path(out_dir).resolve();out_dir.mkdir(parents=True,exist_ok=True)
     work=Path(tempfile.mkdtemp(prefix="metricon-render-"))
     try:
-        svgs=build_storyboard(observations,report,manifest)
+        svgs=[caption_safe_svg(svg) for svg in build_storyboard(observations,report,manifest)]
         pngs=[]
         for i,svg in enumerate(svgs):
             png=work/f"frame-{i+1}.png"
@@ -107,7 +113,7 @@ def render(observations,report,manifest,out_dir):
             run([tts,"-v","en-us","-s",str(VOICE_RATE),"-a","150","-w",voice,narration])
             spoken=wav_duration(voice)
             duration=spoken+PAD_SECONDS
-            cues=caption_cues(narration,spoken)
+            cues=caption_cues(narration,spoken,7)
             local_cues=[(a,b+0.42,c) for a,b,c in cues]
             global_cues.extend((a+offset,b+offset,c) for a,b,c in local_cues)
             caption=work/f"caption-{i:03d}.srt"
@@ -144,7 +150,7 @@ def render(observations,report,manifest,out_dir):
                 human_review_required=True,segments=len(clip_paths),caption_cues=len(global_cues),
                 segment_durations_seconds=segment_durations,expected_duration_seconds=round(expected_duration,3),
                 media=media,checks=["H.264 video","AAC narration audio","1280x720","30 fps target",
-                "burned-in captions","SRT sidecar","fictional disclosure","source/limitations scene"])
+                "burned-in captions","dedicated caption safe-area band","SRT sidecar","scene fade transitions","fictional disclosure","source/limitations scene"])
         (out_dir/"qa.json").write_text(json.dumps(qa,indent=2,sort_keys=True)+"\n",encoding="utf-8")
         metadata=dict(title=manifest["title"],series=manifest["series"],as_of=manifest["as_of"],
             disclosure="Fictional synthetic demonstration; not actual YouTube data.",
