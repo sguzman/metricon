@@ -14,3 +14,7 @@ Open items: applicant account, API project ID, privacy policy, exact client surf
 
 ## 2026-12-13 status
 Synthetic living-broadcast pilots accepted by owner; 46 Python tests and x86_64 Nix CI passed. Storage/deletion controls not yet implemented. C07-A prepares offline evidence and updates this draft before any owner-reviewed submission. No project ID or credentials established.
+
+## Updated readiness
+Verified CI run 49146438024 on 85e836d: all 60 Python tests passed, including 14 acquisition tests; x86_64-linux Nix full pipeline passed. No live requests or credentials. ARM64 unverified.
+See [A03 evidence pack](c07-a03-evidence.md) for current implementation status and requested metric permissions. Earlier planned-control statements are historical; live deployment controls remain outstanding. Not submitted.
