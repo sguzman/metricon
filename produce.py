@@ -64,7 +64,7 @@ def srt_document(cues,offset=0):
 
 def caption_safe_svg(svg):
     marker='<rect x="64" y="628" width="1152" height="2" rx="0" fill="#344155"/>'
-    panel='<rect x="48" y="520" width="1184" height="96" rx="12" fill="#0B111B" opacity="0.97"/><rect x="64" y="520" width="1152" height="2" rx="0" fill="#344155"/>'
+    panel='<rect x="48" y="430" width="1184" height="186" rx="12" fill="#0B111B" opacity="0.97"/><rect x="64" y="430" width="1152" height="2" rx="0" fill="#344155"/>'
     if marker not in svg: raise ValueError("storyboard footer anchor missing")
     return svg.replace(marker,panel+marker,1)
 
