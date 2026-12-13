@@ -30,7 +30,7 @@ CI run 49137588952 on 3b9b784: Python and x86_64-linux Nix passed, 46 tests. Cam
 ## C06 — fictional audiovisual prototype accepted
 Owner review 2026-12-13: accepted the corrected stationary-camera visuals and overall audiovisual direction. Minor defect: morning-city bicycles look poor and riders are not recognizable. Queue a localized bicycle/rider sprite correction for the next visual maintenance pass; not a blocker for fictional prototype acceptance. No approval of live data acquisition, final brand, license, upload or launch.
 ## In progress — C07-A permission readiness
-Owner authorized continuation; official policies rechecked and bounded preparatory roadmap recorded in docs/c07-readiness.md. A01 complete. A02 next: offline expiring storage and mock acquisition contract, with regression tests. All live flags remain false. Application submission, credentials, actual collection and publication still require separate authorization and applicable permission.
+Owner authorized continuation; official policies rechecked and bounded preparatory roadmap recorded in docs/c07-readiness.md. A01 complete. A02 implemented: offline-only SQLite acquisition contract, persistent mock quotas, seven-day expiry, cascade deletion, null normalization and fail-closed configuration. See docs/c07-a02-storage.md. 14 tests added; Python/Nix CI verification pending. Next: inspect CI, correct faults, close A02, then prepare A03 application evidence pack. All live flags remain false. Application submission, credentials, actual collection and publication still require separate authorization and applicable permission.
 
 ## Decisions
 - User chose Metricon as repository name only; public channel name unset.

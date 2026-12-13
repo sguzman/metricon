@@ -3,6 +3,9 @@ on:
   push:
     paths:
       - "metricon.py"
+      - "acquisition.py"
+      - "test_acquisition.py"
+      - "config/pilot.json"
       - "test_metricon.py"
       - "editorial.py"
       - "test_editorial.py"
