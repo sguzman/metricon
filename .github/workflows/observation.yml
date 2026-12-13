@@ -12,6 +12,9 @@ on:
       - "test_produce.py"
       - "soundscape.py"
       - "visual_story.py"
+      - "city.py"
+      - "living.py"
+      - "test_living.py"
       - "flake.nix"
       - "flake.lock"
       - ".github/workflows/observation.yml"
@@ -30,7 +33,7 @@ jobs:
       - name: Install offline media tools
         run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
       - name: Install SVG renderer
-        run: python -m pip install CairoSVG numpy
+        run: python -m pip install CairoSVG numpy Pillow
       - name: Run unit tests
         run: python -m unittest -v
       - name: Generate and render fictional pilot episodes
@@ -49,6 +52,12 @@ jobs:
             python broadcast.py fixture.json analysis.json "episodes/$series.json" "visuals/$series"
             python produce.py fixture.json analysis.json "episodes/$series.json" "videos/$series"
           done
+          python living.py fixture.json analysis.json episodes/pulse.json living-pulse
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metricon-living-pulse
+          path: living-pulse/
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: metricon-music-first-pilots

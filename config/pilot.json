@@ -40,5 +40,13 @@
     "narration_requires_owner_approval": true,
     "music_asset": null,
     "music_rights_required": true
+  },
+  "presentation": {
+    "mode": "living_broadcast_prototype",
+    "pilot_series": "pulse",
+    "environment": "rainy_neon_night",
+    "city_weather_time": "simulated",
+    "narration_enabled": false,
+    "expansion_requires_owner_review": true
   }
 }

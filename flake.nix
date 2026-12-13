@@ -4,12 +4,13 @@
   outputs = { self, nixpkgs }: let
     systems = [ "x86_64-linux" "aarch64-linux" ];
     each = f: nixpkgs.lib.genAttrs systems (system: f (import nixpkgs { inherit system; }));
-    mkPython = pkgs: pkgs.python3.withPackages (ps: [ ps.cairosvg ps.numpy ]);
+    mkPython = pkgs: pkgs.python3.withPackages (ps: [ ps.cairosvg ps.numpy ps.pillow ]);
   in {
-    devShells = each (pkgs: { default = pkgs.mkShell { packages = [ (mkPython pkgs) pkgs.ffmpeg ]; }; });
+    devShells = each (pkgs: { default = pkgs.mkShell { packages = [ (mkPython pkgs) pkgs.ffmpeg pkgs.dejavu_fonts ]; METRICON_FONT_DIR = "${pkgs.dejavu_fonts}/share/fonts/truetype"; }; });
     checks = each (pkgs: let python = mkPython pkgs; in {
       observation = pkgs.runCommand "metricon-offline-media-check" {
-        nativeBuildInputs = [ python pkgs.ffmpeg ];
+        nativeBuildInputs = [ python pkgs.ffmpeg pkgs.dejavu_fonts ];
+        METRICON_FONT_DIR = "${pkgs.dejavu_fonts}/share/fonts/truetype";
       } ''
         cp -r ${self} source
         chmod -R u+w source
@@ -27,9 +28,10 @@
           python broadcast.py fixture.json analysis.json "episodes/$series.json" "visuals-$series"
           python produce.py fixture.json analysis.json "episodes/$series.json" "videos/$series"
         done
+        python living.py fixture.json analysis.json episodes/pulse.json living-pulse
         mkdir -p $out
         cp analysis.json $out/
-        cp -r episodes videos music $out/
+        cp -r episodes videos music living-pulse $out/
       '';
     });
   };

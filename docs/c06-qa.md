@@ -1,6 +1,6 @@
 # C06 — Batched owner review (music-first revision)
 
-Status: revised technical prototypes verified; owner creative QA required. The narrated C05 bundle is superseded, not a required review.
+Status: owner reviewed prior music-first pilots. Music liked; static slideshow presentation rejected. C05-R2 living Pulse prototype is now the required review target after technical verification. The old bundle below is historical. The narrated C05 bundle is superseded, not a required review.
 
 ## Current bundle
 - CI: https://github.com/sguzman/metricon/actions/runs/49063915017

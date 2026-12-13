@@ -9,8 +9,8 @@ This is a finite, stage-gated plan. Later campaigns remain queued; complete each
 | C02 | Fixture observation core | Reproducible local CLI, Nix devshell, schema + validation, deterministic fictional data; tests of missing, duplicate and stale observations | Complete |
 | C03 | Editorial engine | Fixture-only evidence-linked episode manifests, materiality gate and three distinct scripts | Complete |
 | C04 | Broadcast visual identity | Motion/typography prototypes, 16:9 template, accessible charts and source/time cards, candidate public name audit | Complete (prototype; final QA pending) |
-| C05 | Audiovisual pipeline | Reproducible offline render via FFmpeg or equivalent, captions, licensed assets, three local pilot videos | Complete (music-first technical verification) |
-| C06 | Pilot quality assurance | Automated checks plus one batched owner review; corrections process; explicit launch decision | In progress (owner creative QA) |
+| C05 | Audiovisual pipeline | Reproducible offline render via FFmpeg or equivalent, captions, licensed assets, three local pilot videos | C05-R2 living broadcast in verification |
+| C06 | Pilot quality assurance | Automated checks plus one batched owner review; corrections process; explicit launch decision | Held for living Pulse review |
 | C07 | Live data permission & bounded acquisition | Verified authorization/terms and credentials; retention purge tests; 7-day limited sampling trial if separately approved | Gated |
 | C08 | Creator discovery & leaderboards | Permitted cohort comparisons, size bands, threshold and missingness controls; no hostile gamification | Gated |
 | C09 | Forecasting | Permitted historical source; persistence baseline, rolling backtests, intervals, reliability and no leakage | Gated |
@@ -19,6 +19,9 @@ This is a finite, stage-gated plan. Later campaigns remain queued; complete each
 
 ## C05-R — Owner-directed audiovisual correction
 Implement the bounded music-first, voice-free revision described in [audio direction](audio-direction.md). Preserve C00–C04 and historical C05 verification. Narration must not become a default or requirement without explicit approval. Regenerate three fictional pilots before asking for batched C06 QA. No live or publication scope expansion.
+
+## C05-R2 — Living broadcast
+Owner approved bounded tranche A: M01 motion grammar, M02 environment families, M03 HUD and M04 one flagship Pulse pilot. See [specification](c05-r2-living-broadcast.md). M05 expansion held until owner judges actual motion. Retain original music; no narration, live data, or publication.
 
 ## C01 bounded tranche
 Inventory at most 15 likely repositories first: prioritize Mercata and the YouTube-statistics family, schema, collection, storage and visualization. Read README and top-level tree only initially; no bulk data downloads or execution. Record links, purpose, language, potential reuse, source provenance/rights unknowns, and disposition (reuse/adapt/reference/quarantine). No automatic import. Stop at 15 or once core roles are covered. Audit current platform policy and propose the cheapest compliant route to a real pilot; if approval is required, prepare an application draft but do not submit. Continue fixture work independently of external approval.
