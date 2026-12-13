@@ -11,7 +11,7 @@ class ProductionTests(unittest.TestCase):
         self.assertEqual(len(cues),3)
         self.assertEqual(cues[0][0],0)
         self.assertAlmostEqual(cues[-1][1],4.0)
-        self.assertEqual(" ".join(c[2].replace("\n"," ").split()),"one two three four five six seven eight nine ten")
+        self.assertEqual(" ".join(" ".join(cue[2].replace("\n"," ").split()) for cue in cues).split(),"one two three four five six seven eight nine ten")
     def test_caption_monotonic(self):
         cues=caption_cues(" ".join(f"word{i}" for i in range(33)),8.5)
         self.assertTrue(all(a[0]<a[1] for a in cues))
