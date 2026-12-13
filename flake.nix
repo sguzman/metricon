@@ -14,8 +14,13 @@
       python metricon.py fixture > fixture.json
       python metricon.py validate fixture.json
       python metricon.py analyze fixture.json --as-of 2026-01-04T00:00:00Z > analysis.json
+      mkdir -p episodes
+      for series in pulse breakout atlas; do
+        python editorial.py fixture.json analysis.json --series "$series" > "episodes/$series.json"
+      done
       mkdir -p $out
       cp analysis.json $out/
+      cp -r episodes $out/
     ''; });
   };
 }

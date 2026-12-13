@@ -6,8 +6,8 @@ C01 triage complete: 15 repository roots and 13 README excerpts inspected; offic
 
 C02 complete: Python tests, CLI smoke and x86_64-linux nix flake check passed in CI run 49043849740. Lockfile artifact 16646478356 downloaded; ZIP SHA-256 matched reported digest 1c2c554d085105d354049a6fb073db8d7931567f73b632224f58db0a394581b7. Exact extracted lockfile persisted. CI for the persistence commit itself is pending; aarch64 not built.
 
-## Next
-C03 fixture-only editorial intelligence: deterministic evidence-linked episode manifests, materiality thresholds, and three distinct fictional scripts. No live data or publication. Do not invent real stories. Test skip/no-material and incomplete evidence cases. Maintain separate observation, analysis and editorial layers. Owner input not required.
+## In progress
+C03 implementation committed; Python and Nix CI pending. C03 fixture-only editorial intelligence: deterministic evidence-linked episode manifests, materiality thresholds, and three distinct fictional scripts. No live data or publication. Do not invent real stories. Test skip/no-material and incomplete evidence cases. Maintain separate observation, analysis and editorial layers. Owner input not required. Next: verify CI and retrieve/read three generated manifests; only then close C03 and begin C04.
 
 ## Decisions
 - User chose Metricon as repository name only; public channel name unset.
