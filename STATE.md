@@ -11,7 +11,7 @@ C03 complete: 22 Python tests and x86_64-linux Nix check passed in run 490483191
 C04 storyboard prototype complete: CI run 49053185677 passed; artifact 16650377152 downloaded and SHA-256 verified (f8d8aa42955d36a172536898f7de7fa572988aa16c38d24b406358a1ff77af2e). All nine SVG frames rasterized using CairoSVG at 400×225 and inspected in a 1200×675 montage. No obvious clipping or overlap; small footer text needs refinement for mobile. Browser motion interaction and font packaging not independently tested. The Upload Current remains provisional, not adopted.
 
 ## In progress
-C05 implementation committed; Python/Nix CI and three video artifact inspections pending.
+C05 implementation committed. Initial CI workflow wiring error found immediately: malformed newline escaping and omitted render command. Corrected in follow-up commit; full CI and video artifacts pending. Output paths also resolved to absolute paths and strict 30fps check added.
 
 ## Next
 C05 offline audiovisual pipeline: produce three fictional local pilot videos with captions, reproducible FFmpeg rendering, narration and appropriately licensed assets. Use no live data or publication. Verify video/audio streams, timing, captions and rendering; improve footer readability. Keep name unset and batch human audiovisual QA in C06. No paid assets or external services without approval.
