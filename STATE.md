@@ -8,8 +8,10 @@ C02 complete: Python tests, CLI smoke and x86_64-linux nix flake check passed in
 
 C03 complete: 22 Python tests and x86_64-linux Nix check passed in run 49048319149 on bdaf3c0; generated episode artifact 16648636504 downloaded, SHA-256 matched 46dc8bcbd93c0e4ac11eccc9f6e15b13e76f77884cbd48dba3461fbcf8482f7b, all three manifests parsed and narration inspected. Pulse has 9 evidence references / 7 segments; Breakout 1 / 5; Atlas 3 / 8. All draft; no publication. Pinned lockfile CI run 49045199045 also passed; aarch64 remains unverified.
 
-## In progress
-C04 initial broadcast storyboard implementation committed; CI and visual inspection pending. C04 broadcast visual identity. Build deterministic offline 16:9 visual prototypes from the three verified editorial manifests, including accessible charts, opening and source/time cards, coherent typography/palette, mobile legibility, and a provisional public channel name collision audit. No live data, audio production or actual video publishing. Keep final channel name for owner approval. Batch owner visual QA with C06 unless a decision blocks progress. Next: check CI, retrieve and inspect SVG/HTML artifact, correct geometry or readability failures, record verification and close C04 only when acceptance is met. Provisional name recommendation The Upload Current, not adopted.
+C04 storyboard prototype complete: CI run 49053185677 passed; artifact 16650377152 downloaded and SHA-256 verified (f8d8aa42955d36a172536898f7de7fa572988aa16c38d24b406358a1ff77af2e). All nine SVG frames rasterized using CairoSVG at 400×225 and inspected in a 1200×675 montage. No obvious clipping or overlap; small footer text needs refinement for mobile. Browser motion interaction and font packaging not independently tested. The Upload Current remains provisional, not adopted.
+
+## Next
+C05 offline audiovisual pipeline: produce three fictional local pilot videos with captions, reproducible FFmpeg rendering, narration and appropriately licensed assets. Use no live data or publication. Verify video/audio streams, timing, captions and rendering; improve footer readability. Keep name unset and batch human audiovisual QA in C06. No paid assets or external services without approval.
 
 ## Decisions
 - User chose Metricon as repository name only; public channel name unset.
