@@ -51,3 +51,6 @@ Official entry point: https://developers.google.com/youtube/data/guides/quota_an
 
 ## Account setup update
 Project ID metricon-observatory confirmed. Restricted API key stored by owner; never share it. Numeric project number still needed. Official form inspection 2026-12-13 identified required primary access URL, publicly accessible privacy policy and end-to-end screencast for an internal tool without demo credentials. The request-type mismatch (quota increase vs requested re-audit) remains unresolved; do not submit inaccurate answers.
+
+## Durable collection requirement
+See [watchlist persistence](c07-watchlist-persistence.md). Cloud project number confirmed. No live data acquisition or submission.
