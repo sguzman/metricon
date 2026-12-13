@@ -4,10 +4,12 @@ Updated 2026-12-12. C00 complete. Verified main at 319238874d25482f1a13fa1c354ca
 
 C01 triage complete: 15 repository roots and 13 README excerpts inspected; official policy and quotas rechecked; source feasibility decision and unsubmitted application draft recorded. No legacy payloads or code imported. See docs/c01-inventory.md, docs/c01-source-feasibility.md, docs/c01-application-draft.md. C01 commit e247f777 verified on main with all five changed files read back.
 
-C02 complete: Python tests, CLI smoke and x86_64-linux nix flake check passed in CI run 49043849740. Lockfile artifact 16646478356 downloaded; ZIP SHA-256 matched reported digest 1c2c554d085105d354049a6fb073db8d7931567f73b632224f58db0a394581b7. Exact extracted lockfile persisted. CI for the persistence commit itself is pending; aarch64 not built.
+C02 complete: Python tests, CLI smoke and x86_64-linux nix flake check passed in CI run 49043849740. Lockfile artifact 16646478356 downloaded; ZIP SHA-256 matched reported digest 1c2c554d085105d354049a6fb073db8d7931567f73b632224f58db0a394581b7. Exact extracted lockfile persisted. Pinned persistence CI later passed in run 49045199045; aarch64 not built.
 
-## In progress
-C03 implementation committed; Python and Nix CI pending. C03 fixture-only editorial intelligence: deterministic evidence-linked episode manifests, materiality thresholds, and three distinct fictional scripts. No live data or publication. Do not invent real stories. Test skip/no-material and incomplete evidence cases. Maintain separate observation, analysis and editorial layers. Owner input not required. Next: verify CI and retrieve/read three generated manifests; only then close C03 and begin C04.
+C03 complete: 22 Python tests and x86_64-linux Nix check passed in run 49048319149 on bdaf3c0; generated episode artifact 16648636504 downloaded, SHA-256 matched 46dc8bcbd93c0e4ac11eccc9f6e15b13e76f77884cbd48dba3461fbcf8482f7b, all three manifests parsed and narration inspected. Pulse has 9 evidence references / 7 segments; Breakout 1 / 5; Atlas 3 / 8. All draft; no publication. Pinned lockfile CI run 49045199045 also passed; aarch64 remains unverified.
+
+## Next
+C04 broadcast visual identity. Build deterministic offline 16:9 visual prototypes from the three verified editorial manifests, including accessible charts, opening and source/time cards, coherent typography/palette, mobile legibility, and a provisional public channel name collision audit. No live data, audio production or actual video publishing. Keep final channel name for owner approval. Batch owner visual QA with C06 unless a decision blocks progress.
 
 ## Decisions
 - User chose Metricon as repository name only; public channel name unset.
