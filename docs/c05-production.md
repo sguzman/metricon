@@ -1,5 +1,7 @@
 # C05 — Offline audiovisual production
 
+**Historical technical prototype — superseded as creative direction.** The owner corrected the unapproved narration assumption. Existing videos remain verified engineering evidence, not the current review target. See [soundscape direction](audio-direction.md) for C05-R. Renderer still uses narration; conversion pending.
+
 Three complete local fictional pilot MP4s, no API, no uploads and no paid assets. Uses the existing SVG storyboards, offline eSpeak synthetic narration, FFmpeg H.264/AAC rendering, burned captions in a dedicated dark safe-area band plus SRT sidecars, gentle scene fades and restrained Ken Burns movement. A first-frame inspection caught subtitle/chart collisions; the caption band and chart spacing were revised before acceptance. The voice is a technical placeholder, not the final channel voice. No music or third-party footage. DejaVu Sans is a system font for caption rendering; the SVG typography uses sans-serif fallbacks. No font binaries are redistributed.
 
 ## Run

@@ -10,10 +10,10 @@ C03 complete: 22 Python tests and x86_64-linux Nix check passed in run 490483191
 
 C04 storyboard prototype complete: CI run 49053185677 passed; artifact 16650377152 downloaded and SHA-256 verified (f8d8aa42955d36a172536898f7de7fa572988aa16c38d24b406358a1ff77af2e). All nine SVG frames rasterized using CairoSVG at 400×225 and inspected in a 1200×675 montage. No obvious clipping or overlap; small footer text needs refinement for mobile. Browser motion interaction and font packaging not independently tested. The Upload Current remains provisional, not adopted.
 
-C05 complete: Python and x86_64-linux Nix jobs passed in CI run 49056068504 on 4343a86. Final artifact 16652175172 downloaded; ZIP SHA-256 matched c9f304921b736c1aaf41dd487dce8e9955598e27676a77a1aa83777bf287f909. Three videos verified: Pulse 64.116s, Breakout 54.134s, Atlas 66.138s; H.264/AAC, 1280×720, 30fps. 22/17/19 caption cues; burned captions and SRT sidecars. FFmpeg volume analysis: mean about -21dB, peaks -2.4 to -2.8dB. Contact sheet extracted and inspected; caption collisions corrected with a reserved lower band. These are fictional, synthetic-eSpeak prototypes, not channel-ready voice or published content.
+C05 historical technical prototype verified: Python and x86_64-linux Nix jobs passed in CI run 49056068504 on 4343a86. Final artifact 16652175172 downloaded; ZIP SHA-256 matched c9f304921b736c1aaf41dd487dce8e9955598e27676a77a1aa83777bf287f909. Three videos verified: Pulse 64.116s, Breakout 54.134s, Atlas 66.138s; H.264/AAC, 1280×720, 30fps. 22/17/19 caption cues; burned captions and SRT sidecars. FFmpeg volume analysis: mean about -21dB, peaks -2.4 to -2.8dB. Contact sheet extracted and inspected; caption collisions corrected with a reserved lower band. These are fictional, synthetic-eSpeak prototypes, not channel-ready voice or published content.
 
-## In progress
-C06 owner audiovisual QA. Review three local MP4s and contact sheet as one batch. Ask for overall voice/pacing, caption readability, visual distinction and major corrections. Do not publish or finalize public brand. See docs/c06-qa.md. After feedback, make only scoped corrections and record explicit launch/no-launch decision. Live data approval remains separately gated.
+## Next — C05-R
+Owner correction received: narration was not requested and is undecided; pleasant weather-channel-style instrumental soundscape is the desired default. The assistant had selected eSpeak without explicit approval. The existing narrated renderer and artifacts remain as historical verified technical evidence, superseded for creative QA. C06 held; no review of old videos required. Implement the bounded voice-free revision in docs/audio-direction.md, including reading-time pacing, self-contained on-screen explanations, rights-cleared original instrumental prototypes and three revised renders. Configuration documents the new default but runtime implementation remains pending. No final track or voice selected; no live or publishing authorization.
 
 ## Decisions
 - User chose Metricon as repository name only; public channel name unset.
@@ -21,7 +21,8 @@ C06 owner audiovisual QA. Review three local MP4s and contact sheet as one batch
 - Proposed English-first scope, 60-channel cap, three initial communities, editorial series, visual palette, cadence and Python/FFmpeg/Nix direction are reversible draft defaults, not final owner approvals.
 - General media project and GitHub template idea parked.
 - License undecided; public visibility is not an open-source license.
-- No data acquisition, paid services, publication, credential changes or schedule active. No policy amendment approved. No real metrics or video artifacts yet.
+- No live data acquisition, paid services, publication, credential changes or schedule active. No policy amendment approved. Fictional narrated video artifacts exist as historical technical evidence; no real metrics.
+- Music-first soundscape is owner-directed. Spoken narration remains undecided and off by default; any future voice is subject to owner approval.
 
 ## Resume instructions
 Read README, charter, roadmap, data policy and this file. Do not start live collection or publication by interpreting "continue" as approval of a gated action. Record completed, pending, blocked and unverified work; include evidence links and next action. Keep secrets, real API payloads and private creator data out of Git.

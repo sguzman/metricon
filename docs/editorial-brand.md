@@ -4,7 +4,7 @@
 Working editorial proposition: **The weather report for YouTube.**
 Public channel name is intentionally unset. Metricon is the repository and engineering identity. Candidate naming territories for a later collision audit: Signal Weather, The Upload Current, Creator Front, The Internet Forecast. These are unverified creative options, not available handles.
 
-Voice: curious, energetic, non-snarky, data-literate, concise. Celebrate achievement without portraying a popularity metric as a measure of human worth. Independent, no implication of affiliation with YouTube.
+Editorial voice (written tone, not spoken narration): curious, energetic, non-snarky, data-literate, concise. Celebrate achievement without portraying a popularity metric as a measure of human worth. Independent, no implication of affiliation with YouTube.
 
 Visual system proposal: broadcast meteorology meets contemporary music charts and sports scoreboards. Avoid red play-button imitation, stock dashboard walls, exaggerated thumbnails and forced youth slang. Motion communicates change; no decorative chart distortion.
 
@@ -25,7 +25,7 @@ Use charts as a format, not a contest encouraging hostility. Separate absolute a
 
 ## Episode anatomy
 0–10s: question/lead; 10–35s: today's observed conditions; 35–100s: one substantive story and why it matters; 100–150s: context or an independent second story; optional outlook only if validated; end: sources, coverage, as-of time and correction link.
-Shorts are separate editorial cuts, not duplicate uploads. Target 16:9 and later 9:16 after mobile review. Narration must explain why a finding matters, not just read tables.
+Shorts are separate editorial cuts, not duplicate uploads. Target 16:9 and later 9:16 after mobile review. Concise on-screen writing must explain why a finding matters, not just display tables. Instrumental weather-broadcast soundscape is the default; spoken narration is undecided and off unless separately approved. See [soundscape direction](audio-direction.md).
 
 ## Editorial gate
 Publish only when materially new and useful; every numerical statement linked to an allowed source, time and scope. Clearly distinguish reporting from estimates and synthetic demos. Use original graphics and licensed audio; no downloaded video clips or thumbnails by default. Avoid hype and harassment. Maintain a corrections process. Human review before any upload until a later explicit authorization.

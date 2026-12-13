@@ -17,7 +17,7 @@ Three editorial lenses:
 - Initial target: up to 60 channels, 20 per watchlist; up to 300 monitored public videos. No global coverage claims.
 - Target one 2–4 minute briefing per day *when material exists*, one weekly feature. Start with three unpublished fictional pilots; no automatic posting.
 - Collect more frequently than publishing only if justified and compliant; hourly is a later option, not a promise.
-- A successful pilot needs factual traceability, accessible charts, distinctive narration, original context and creator attribution. No publication by default.
+- A successful pilot needs factual traceability, accessible charts, self-contained visual storytelling, pleasant instrumental soundscape, original context and creator attribution. No publication by default.
 
 ## Non-goals
 No exhaustive YouTube census, inferred unique audiences or demographics, private creator analytics, earnings estimates, harassment/rivalry bait, bot accusation or scraping to bypass restrictions. No paid data or paid services without owner approval. No unauthorized public datasets, indefinite archives, upload automation or monetization promises. No new generalized framework.

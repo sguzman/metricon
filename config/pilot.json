@@ -33,5 +33,12 @@
   "brand": {
     "repository": "Metricon",
     "channel_name": null
+  },
+  "audio": {
+    "default_mode": "instrumental_music",
+    "narration_enabled": false,
+    "narration_requires_owner_approval": true,
+    "music_asset": null,
+    "music_rights_required": true
   }
 }
