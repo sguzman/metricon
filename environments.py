@@ -26,7 +26,7 @@ class Coast:
             self.houses.append((x,w,h,r.randrange(4)))
         self.ripples=[(r.randrange(W),r.randrange(110,177),r.randrange(3,13),r.random()*6.28) for _ in range(220)]
     def draw(self,t):
-        im=Image.new("RGB",(W,H));d=ImageDraw.Draw(im);drift=4*math.sin(t/18)+t*.09
+        im=Image.new("RGB",(W,H));d=ImageDraw.Draw(im)
         sky(d,(47,52,96),(244,162,113),112)
         d.ellipse((246,28,279,61),fill=(255,219,157))
         clouds(d,t,((114,102,135),(202,145,145)))
@@ -36,7 +36,7 @@ class Coast:
             d.polygon(pts,fill=((129,112,138),(109,100,132),(82,87,119))[i])
         d.rectangle((0,98,W,113),fill=(80,79,100))
         for x,w,h,c in self.houses:
-            xx=int(x-drift*.5);y=103-h
+            xx=x;y=103-h
             d.rectangle((xx,y,xx+w,103),fill=((195,132,113),(211,157,124),(160,125,132),(217,172,136))[c])
             d.polygon([(xx-2,y),(xx+w//2,y-5),(xx+w+2,y)],fill=(102,73,91))
             for k in range(3):
@@ -75,7 +75,7 @@ class Coast:
             d.line((x-3,y-wing,x,y,x+3,y-wing),fill=(249,220,189))
         d.rectangle((0,176,W,H),fill=(42,49,67))
         for i in range(8):
-            x=int(i*49-drift*1.3);d.rectangle((x,171,x+3,H),fill=(49,56,73))
+            x=i*49;d.rectangle((x,171,x+3,H),fill=(49,56,73))
         d.line((0,172,W,172),fill=(87,84,97))
         return im
 
@@ -90,7 +90,7 @@ class Morning:
                 x+=w+r.randint(3,8)
             self.blocks.append(group)
     def draw(self,t):
-        im=Image.new("RGB",(W,H));d=ImageDraw.Draw(im);drift=4*math.sin(t/17)+t*.38
+        im=Image.new("RGB",(W,H));d=ImageDraw.Draw(im)
         sky(d,(111,174,208),(217,229,213),128)
         d.ellipse((35,19,54,38),fill=(255,240,185))
         clouds(d,t,((239,245,233),(187,213,222)))
@@ -98,7 +98,7 @@ class Morning:
             base=112+depth*22
             palette=((138,177,193),(151,183,194),(163,185,191),(131,163,185)) if not depth else ((229,191,149),(190,202,194),(217,174,153),(172,194,203))
             for x,w,h,k in group:
-                x=int(x-drift*(.3+.4*depth));y=base-h
+                y=base-h
                 d.rectangle((x,y,x+w,base),fill=palette[k])
                 d.rectangle((x+w-4,y+2,x+w,base),fill=(133,157,166) if depth else (114,154,176))
                 d.line((x,y,x+w-4,y),fill=(247,225,191) if depth else (188,211,218))
@@ -112,7 +112,7 @@ class Morning:
         # Animated awnings and small flags along the occupied street frontage.
         # Their independent wind phases keep the midground alive between vehicles.
         for i in range(14):
-            x=int(i*24-drift*.7);y=105+i%3*5
+            x=i*24;y=105+i%3*5
             d.line((x,y-9,x,y+9),fill=(92,114,124))
             phase=math.sin(t*2.6+i*.8)
             tip=int(8+3*phase)
@@ -121,7 +121,7 @@ class Morning:
         # Tree-lined walkway and tramway.
         d.rectangle((0,132,W,143),fill=(203,195,170))
         for i in range(12):
-            x=int(i*29-drift*.9)
+            x=i*29
             d.rectangle((x,124,x+2,143),fill=(116,115,94))
             for dx,dy,r in ((0,0,7),(-4,3,5),(4,4,5)):
                 d.ellipse((x+dx-r,123+dy-r,x+dx+r,123+dy+r),fill=(89+int(9*math.sin(t*1.8+i)),148+int(8*math.sin(t*1.8+i)),120))
@@ -144,6 +144,14 @@ class Morning:
             d.rectangle((x,y,x+12,y+5),fill=((212,131,107),(78,132,166),(227,202,139))[i%3])
             d.rectangle((x+3,y-2,x+9,y),fill=(177,207,216))
             d.point((x+2,y+5),fill=(55,78,96));d.point((x+10,y+5),fill=(55,78,96))
+        # Passing cyclists add independently moving street life.
+        for i in range(3):
+            x=int((i*121+t*16+35)%360)-20;y=163
+            d.ellipse((x,y-3,x+5,y+2),outline=(49,73,85))
+            d.ellipse((x+8,y-3,x+13,y+2),outline=(49,73,85))
+            d.line((x+2,y-1,x+7,y-5,x+10,y-1,x+2,y-1),fill=(229,197,118))
+            d.line((x+7,y-5,x+5,y-9),fill=(83,116,153),width=2)
+            d.point((x+5,y-10),fill=(129,99,79))
         # Walking figures: alternating legs, continuous position on promenade.
         d.rectangle((0,169,W,H),fill=(201,195,176))
         for i in range(10):

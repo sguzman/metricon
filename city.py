@@ -26,11 +26,8 @@ class City:
         for _ in range(105):
             self.rain.append((r.randrange(W),r.randrange(H),r.uniform(29,68),r.randrange(2,6)))
         for _ in range(24): self.stars.append((r.randrange(W),r.randrange(8,58)))
-    def camera(self,t):
-        return 6*math.sin(t/19)+.22*t
     def draw(self,t):
         im=Image.new("RGB",(W,H));d=ImageDraw.Draw(im)
-        drift=self.camera(t)
         # Deep indigo twilight with an illuminated horizon.
         for y in range(116):
             f=y/115
@@ -40,7 +37,7 @@ class City:
         for x,y in self.stars: d.point((x,y),fill=(85,111,139))
         # Layered, irregular cloud banks, independently drifting.
         for i in range(5):
-            x=int((i*91+t*(1.1+i*.09)-drift*.12)%430)-70
+            x=int((i*91+t*(1.1+i*.09))%430)-70
             y=17+i*7
             d.rectangle((x,y,x+56,y+4),fill=(23,32,56))
             d.rectangle((x+9,y-3,x+39,y+6),fill=(23,32,56))
@@ -49,7 +46,7 @@ class City:
             (0,self.far,111,((32,43,68),(39,49,73),(43,49,76))),
             (1,self.near,132,((20,31,47),(25,37,53),(34,43,61)))):
             for x,w,h,roof,c,windows in group:
-                x=int(x-drift*(.32 if depth==0 else .72)); y=base-h
+                y=base-h
                 d.rectangle((x,y,x+w,base),fill=colors[c])
                 d.rectangle((x+w-3,y+3,x+w,base),fill=(16,24,39))
                 d.line((x,y,x+w-3,y),fill=(55,68,89))
@@ -74,7 +71,7 @@ class City:
         d.rectangle((0,126,W,133),fill=(39,47,65))
         d.line((0,126,W,126),fill=(101,112,134))
         for x in range(-10,340,33):
-            xx=x-int(drift)%33
+            xx=x
             d.rectangle((xx,133,xx+4,149),fill=(30,40,54))
         train=int((t*18+78)%500)-125
         for i in range(4):
@@ -122,6 +119,6 @@ class City:
         # Foreground rail and nearby plant silhouettes anchor depth.
         d.line((0,176,W,176),fill=(24,37,51),width=2)
         for i in range(4):
-            x=int(13+i*97-drift*1.25)
+            x=13+i*97
             d.rectangle((x,174,x+3,H),fill=(22,31,43))
         return im

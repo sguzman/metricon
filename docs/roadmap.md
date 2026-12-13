@@ -10,7 +10,7 @@ This is a finite, stage-gated plan. Later campaigns remain queued; complete each
 | C03 | Editorial engine | Fixture-only evidence-linked episode manifests, materiality gate and three distinct scripts | Complete |
 | C04 | Broadcast visual identity | Motion/typography prototypes, 16:9 template, accessible charts and source/time cards, candidate public name audit | Complete (prototype; final QA pending) |
 | C05 | Audiovisual pipeline | Reproducible offline render via FFmpeg or equivalent, captions, licensed assets, three local pilot videos | M05 expanded pilots technically verified |
-| C06 | Pilot quality assurance | Automated checks plus one batched owner review; corrections process; explicit launch decision | Expanded pilot creative review pending |
+| C06 | Pilot quality assurance | Automated checks plus one batched owner review; corrections process; explicit launch decision | Fixed-camera correction in verification |
 | C07 | Live data permission & bounded acquisition | Verified authorization/terms and credentials; retention purge tests; 7-day limited sampling trial if separately approved | Gated |
 | C08 | Creator discovery & leaderboards | Permitted cohort comparisons, size bands, threshold and missingness controls; no hostile gamification | Gated |
 | C09 | Forecasting | Permitted historical source; persistence baseline, rolling backtests, intervals, reliability and no leakage | Gated |

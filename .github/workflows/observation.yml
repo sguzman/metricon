@@ -18,6 +18,7 @@ on:
       - "environments.py"
       - "living_more.py"
       - "test_living_more.py"
+      - "test_locked_camera.py"
       - "flake.nix"
       - "flake.lock"
       - ".github/workflows/observation.yml"

@@ -3,7 +3,7 @@
 Owner feedback, 2026-12-13: all three original instrumental sketches were good; the revised videos still looked like slideshows. Owner wants compelling continuous living movement, potentially a different city in each episode with time/weather and beautiful pixel-art surroundings underneath a statistical HUD. Owner approved pursuing the proposed bounded tranche. No soundtrack replacement or mandatory narration. Keep the earlier artifacts and songs.
 
 ## M01 — Motion grammar
-One persistent world, no full-screen card replacements, no black fades between story beats. Scene time never resets. Slow depth-dependent camera drift, multiple independent ambient motions throughout (rain, train, road traffic, animated lights, clouds and water). Ambient motion must continue during reading holds. HUD is separate from environment; header and source/timing persist. Context modules slide/fade in and out while the city remains visible. Animate bars as presentation progress, not a false live change; numeric values always show the actual observation. Stable readable holds, no rapid flashing, no decorative distortion of figures.
+One persistent world, no full-screen card replacements, no black fades between story beats. Scene time never resets. Fixed stationary viewpoint, multiple independent ambient motions throughout (rain, train, road traffic, animated lights, clouds and water). Ambient motion must continue during reading holds. HUD is separate from environment; header and source/timing persist. Context modules slide/fade in and out while the city remains visible. Animate bars as presentation progress, not a false live change; numeric values always show the actual observation. Stable readable holds, no rapid flashing, no decorative distortion of figures.
 
 ## M02 — Backdrop families
 - Rainy Neon Night (implemented in tranche A): imaginary dense waterfront city, elevated railway, layered skyline, wet avenue, rain, water reflections. Original procedural pixel art; no reference photograph, trademark, or real geography claim.
@@ -35,3 +35,6 @@ M05 bounded expansion: preserve the accepted Pulse pilot; implement Coastal Dusk
 
 ## M05 implementation
 See [expanded living pilots](m05-expanded-living.md). The two new worlds and HUDs are implemented; CI and artifact inspection pending. The accepted Pulse implementation is unchanged.
+
+## Updated motion rule (supersedes earlier drift language)
+Owner review 2026-12-13: enthusiastically accepted Breakout and Atlas visuals/music and the living HUD grammar; broader information coverage is expected in later programming targets. Rejected parallax/camera motion: buildings must not move. Fixed viewpoint for every environment, architecture, skyline, mountains, roads, rails, poles and tree trunks stationary; birds, people, vehicles, boats, water, clouds, precipitation, wind-driven foliage/flags, lights and HUD may move independently. No zoom, pan, drift or parallax. Preserve accepted palettes, songs, HUD, evidence and pacing.
