@@ -53,6 +53,7 @@
       "breakout",
       "atlas"
     ],
-    "expanded_pilots_require_owner_review": true
+    "expanded_pilots_require_owner_review": false,
+    "fixed_camera_approved": true
   }
 }
