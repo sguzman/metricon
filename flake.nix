@@ -29,9 +29,12 @@
           python produce.py fixture.json analysis.json "episodes/$series.json" "videos/$series"
         done
         python living.py fixture.json analysis.json episodes/pulse.json living-pulse
+        for series in breakout atlas; do
+          python living_more.py fixture.json analysis.json "episodes/$series.json" "living-expanded/$series"
+        done
         mkdir -p $out
         cp analysis.json $out/
-        cp -r episodes videos music living-pulse $out/
+        cp -r episodes videos music living-pulse living-expanded $out/
       '';
     });
   };

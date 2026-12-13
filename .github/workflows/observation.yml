@@ -15,6 +15,9 @@ on:
       - "city.py"
       - "living.py"
       - "test_living.py"
+      - "environments.py"
+      - "living_more.py"
+      - "test_living_more.py"
       - "flake.nix"
       - "flake.lock"
       - ".github/workflows/observation.yml"
@@ -53,6 +56,14 @@ jobs:
             python produce.py fixture.json analysis.json "episodes/$series.json" "videos/$series"
           done
           python living.py fixture.json analysis.json episodes/pulse.json living-pulse
+          for series in breakout atlas; do
+            python living_more.py fixture.json analysis.json "episodes/$series.json" "living-expanded/$series"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metricon-living-expanded
+          path: living-expanded/
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: metricon-living-pulse
