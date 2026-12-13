@@ -16,4 +16,4 @@ The owner did not request narration and has not approved a speaking voice. The i
 3. Replace spoken-caption layout with self-contained data cards, concise explanatory text and an appropriate screen rhythm. Render three revised fictional pilots; verify media, disclosure, visible numerical evidence, readability and audio headroom.
 4. Batch soundscape and revised video QA once. Do not advance to C06 acceptance until the revised voice-free artifacts exist. No live collection, upload or publication.
 
-The configuration documents the desired default. The existing renderer is still the old narrated prototype until C05-R implementation and verification; do not claim it has been converted yet.
+The new default renderer is implemented in produce.py; the previous voice prototype is archived, not active. See [C05-R implementation](c05-r-music-first.md). CI and actual audio/visual inspection are pending; do not claim verification until they pass.

@@ -10,6 +10,8 @@ on:
       - "test_broadcast.py"
       - "produce.py"
       - "test_produce.py"
+      - "soundscape.py"
+      - "visual_story.py"
       - "flake.nix"
       - "flake.lock"
       - ".github/workflows/observation.yml"
@@ -26,9 +28,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install offline media tools
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
       - name: Install SVG renderer
-        run: python -m pip install CairoSVG
+        run: python -m pip install CairoSVG numpy
       - name: Run unit tests
         run: python -m unittest -v
       - name: Generate and render fictional pilot episodes
@@ -36,7 +38,12 @@ jobs:
           python metricon.py fixture > fixture.json
           python metricon.py validate fixture.json
           python metricon.py analyze fixture.json --as-of 2026-01-04T00:00:00Z > analysis.json
-          mkdir -p episodes visuals videos
+          mkdir -p episodes visuals videos music
+          for style in morning blue_hour coastal; do
+            python soundscape.py "music/$style.wav" --style "$style" --seconds 24
+            ffmpeg -hide_banner -loglevel error -y -i "music/$style.wav" -c:a aac -b:a 160k "music/$style.m4a"
+            rm "music/$style.wav"
+          done
           for series in pulse breakout atlas; do
             python editorial.py fixture.json analysis.json --series "$series" > "episodes/$series.json"
             python broadcast.py fixture.json analysis.json "episodes/$series.json" "visuals/$series"
@@ -44,8 +51,13 @@ jobs:
           done
       - uses: actions/upload-artifact@v4
         with:
-          name: metricon-fictional-pilot-videos
+          name: metricon-music-first-pilots
           path: videos/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metricon-instrumental-auditions
+          path: music/
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
