@@ -48,3 +48,6 @@ Not implemented/verified: live HTTP or OAuth/API-key setup, actual provider quot
 
 ## A04 owner/account checklist
 Official entry point: https://developers.google.com/youtube/data/guides/quota_and_compliance_audits . Confirm current form requirements before submission. Applicant identity/contact, project ID, account ownership, exact deployed client surfaces, final privacy policy URL and required audit materials are missing. Do not invent them. Owner must authorize submission and any account/credential creation separately; never request secrets in chat or commit them. Do not start A05 until applicable permissions and explicit trial authorization exist.
+
+## Account setup update
+Project ID metricon-observatory confirmed. Restricted API key stored by owner; never share it. Numeric project number still needed. Official form inspection 2026-12-13 identified required primary access URL, publicly accessible privacy policy and end-to-end screencast for an internal tool without demo credentials. The request-type mismatch (quota increase vs requested re-audit) remains unresolved; do not submit inaccurate answers.
