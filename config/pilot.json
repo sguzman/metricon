@@ -47,6 +47,12 @@
     "environment": "rainy_neon_night",
     "city_weather_time": "simulated",
     "narration_enabled": false,
-    "expansion_requires_owner_review": true
+    "expansion_requires_owner_review": false,
+    "flagship_direction_approved": true,
+    "expansion_scope": [
+      "breakout",
+      "atlas"
+    ],
+    "expanded_pilots_require_owner_review": true
   }
 }
