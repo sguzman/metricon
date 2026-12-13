@@ -6,8 +6,8 @@ This is a finite, stage-gated plan. Later campaigns remain queued; complete each
 |---|---|---|---|
 | C00 | Charter/bootstrap | Scope, editorial slate, rights policy, durable state | Complete |
 | C01 | Legacy inventory & source feasibility | Bounded inventory of old YouTube projects; rights/coverage matrix; decision log on permitted baseline vs amendment | Complete (triage; live gate remains) |
-| C02 | Fixture observation core | Reproducible local CLI, Nix devshell, schema + validation, deterministic fictional data; tests of missing, duplicate and stale observations | Next |
-| C03 | Editorial engine | Fixture-only evidence-linked episode manifests, materiality gate and three distinct scripts | Queued |
+| C02 | Fixture observation core | Reproducible local CLI, Nix devshell, schema + validation, deterministic fictional data; tests of missing, duplicate and stale observations | Complete |
+| C03 | Editorial engine | Fixture-only evidence-linked episode manifests, materiality gate and three distinct scripts | Next |
 | C04 | Broadcast visual identity | Motion/typography prototypes, 16:9 template, accessible charts and source/time cards, candidate public name audit | Queued |
 | C05 | Audiovisual pipeline | Reproducible offline render via FFmpeg or equivalent, captions, licensed assets, three local pilot videos | Queued |
 | C06 | Pilot quality assurance | Automated checks plus one batched owner review; corrections process; explicit launch decision | Queued |

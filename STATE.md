@@ -4,8 +4,10 @@ Updated 2026-12-12. C00 complete. Verified main at 319238874d25482f1a13fa1c354ca
 
 C01 triage complete: 15 repository roots and 13 README excerpts inspected; official policy and quotas rechecked; source feasibility decision and unsubmitted application draft recorded. No legacy payloads or code imported. See docs/c01-inventory.md, docs/c01-source-feasibility.md, docs/c01-application-draft.md. C01 commit e247f777 verified on main with all five changed files read back.
 
-## In progress
-C02 Python implementation verified: GitHub Actions run 49039093811 on 6a5a654 passed unit-test and CLI smoke steps. Nix unavailable in local execution environment; Nix CI check and lockfile verification pending. Implement a bounded standard-library Python CLI, Nix devshell, deterministic fictional observations and schema validation; test missing, duplicate and stale records. Do not implement live adapters or publish. Keep raw fixture snapshots, derived analysis and later episode manifests distinct. Runtime tests and Nix build evidence required; mark any unavailable execution honestly. Owner input not required for fixture work. Next action: inspect Nix CI results, resolve any failures, persist verified lockfile and only then advance to C03.
+C02 complete: Python tests, CLI smoke and x86_64-linux nix flake check passed in CI run 49043849740. Lockfile artifact 16646478356 downloaded; ZIP SHA-256 matched reported digest 1c2c554d085105d354049a6fb073db8d7931567f73b632224f58db0a394581b7. Exact extracted lockfile persisted. CI for the persistence commit itself is pending; aarch64 not built.
+
+## Next
+C03 fixture-only editorial intelligence: deterministic evidence-linked episode manifests, materiality thresholds, and three distinct fictional scripts. No live data or publication. Do not invent real stories. Test skip/no-material and incomplete evidence cases. Maintain separate observation, analysis and editorial layers. Owner input not required.
 
 ## Decisions
 - User chose Metricon as repository name only; public channel name unset.
