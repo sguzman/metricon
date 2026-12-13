@@ -12,7 +12,7 @@ def sky(d,top,bottom,limit):
 
 def clouds(d,t,colors):
     for i in range(6):
-        x=int((i*79+t*(1.1+i*.13))%430)-70;y=10+i*8
+        x=int((i*79+t*(3.0+i*.23))%430)-70;y=10+i*8
         d.rectangle((x,y,x+55,y+4),fill=colors[0])
         d.rectangle((x+9,y-4,x+43,y+2),fill=colors[0])
         d.line((x+5,y+5,x+48,y+5),fill=colors[1])
@@ -24,7 +24,7 @@ class Coast:
         for i in range(25):
             x=i*14-16;w=r.randint(10,15);h=r.randint(9,27)
             self.houses.append((x,w,h,r.randrange(4)))
-        self.ripples=[(r.randrange(W),r.randrange(110,177),r.randrange(3,13),r.random()*6.28) for _ in range(135)]
+        self.ripples=[(r.randrange(W),r.randrange(110,177),r.randrange(3,13),r.random()*6.28) for _ in range(220)]
     def draw(self,t):
         im=Image.new("RGB",(W,H));d=ImageDraw.Draw(im);drift=4*math.sin(t/18)+t*.09
         sky(d,(47,52,96),(244,162,113),112)
@@ -53,7 +53,7 @@ class Coast:
             f=(y-113)/67
             d.line((0,y,W,y),fill=(round(94-60*f),round(95-30*f),round(129-35*f)))
         for x,y,n,phase in self.ripples:
-            xx=int((x+math.sin(t*1.3+phase)*6+t*.8)%W)
+            xx=int((x+math.sin(t*1.8+phase)*6+t*2.8)%W)
             col=(167,121,134) if (xx>230 and y<151) else (80+int(13*math.sin(t+phase)),112,139)
             d.line((xx,y,min(W-1,xx+n),y),fill=col)
         # Long ferry, small sailboat and trailing wakes move independently.
@@ -90,7 +90,7 @@ class Morning:
                 x+=w+r.randint(3,8)
             self.blocks.append(group)
     def draw(self,t):
-        im=Image.new("RGB",(W,H));d=ImageDraw.Draw(im);drift=4*math.sin(t/17)+t*.12
+        im=Image.new("RGB",(W,H));d=ImageDraw.Draw(im);drift=4*math.sin(t/17)+t*.38
         sky(d,(111,174,208),(217,229,213),128)
         d.ellipse((35,19,54,38),fill=(255,240,185))
         clouds(d,t,((239,245,233),(187,213,222)))
@@ -109,13 +109,22 @@ class Morning:
                 if depth:
                     d.rectangle((x+2,base-11,x+w-6,base-2),fill=(86,120,127))
                     d.rectangle((x+2,base-12,x+w-6,base-10),fill=(184,109,89))
+        # Animated awnings and small flags along the occupied street frontage.
+        # Their independent wind phases keep the midground alive between vehicles.
+        for i in range(14):
+            x=int(i*24-drift*.7);y=105+i%3*5
+            d.line((x,y-9,x,y+9),fill=(92,114,124))
+            phase=math.sin(t*2.6+i*.8)
+            tip=int(8+3*phase)
+            d.polygon([(x+1,y-9),(x+tip,y-7),(x+tip-1,y-2),(x+1,y-3)],
+                      fill=((210,143,102),(93,158,157),(194,168,119))[i%3])
         # Tree-lined walkway and tramway.
         d.rectangle((0,132,W,143),fill=(203,195,170))
         for i in range(12):
             x=int(i*29-drift*.9)
             d.rectangle((x,124,x+2,143),fill=(116,115,94))
             for dx,dy,r in ((0,0,7),(-4,3,5),(4,4,5)):
-                d.ellipse((x+dx-r,123+dy-r,x+dx+r,123+dy+r),fill=(89+int(5*math.sin(t*1.5+i)),148,120))
+                d.ellipse((x+dx-r,123+dy-r,x+dx+r,123+dy+r),fill=(89+int(9*math.sin(t*1.8+i)),148+int(8*math.sin(t*1.8+i)),120))
         d.rectangle((0,144,W,168),fill=(113,133,141))
         d.line((0,149,W,149),fill=(77,101,115))
         d.line((0,155,W,155),fill=(77,101,115))

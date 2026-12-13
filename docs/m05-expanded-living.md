@@ -19,3 +19,6 @@ nix flake check --no-update-lock-file
 ```
 
 Acceptance: Python and pinned Nix checks, exact fixture values, tamper/skip rejection, deterministic distinct environments, motion in exposed city region during all holds, 1280x720 H.264/AAC 30fps and matched durations; inspect encoded frame samples and package both MP4s together for owner review. Subjective aesthetic quality and mobile readability remain human QA. No additional series or policy-gated work in M05. CI/render inspection pending.
+
+## First verification and correction
+CI run 49131188241 failed the motion-hold test: 0.247% changed pixels versus the required 0.5%. Python 42/43 passed; renders were not produced. Strengthened independent ambient motion rather than weakening the test. Added series/hold/time diagnostics. Corrected build pending.

@@ -39,6 +39,6 @@ class ExpandedLivingTests(unittest.TestCase):
                 self.assertEqual(frame.size,(1280,720))
                 x=np.array(frame.crop(r.motion_crop()),dtype=np.int16)
                 y=np.array(r.frame(t+.5).crop(r.motion_crop()),dtype=np.int16)
-                self.assertGreater(float(np.mean(np.max(np.abs(x-y),axis=2)>8)),.005)
+                self.assertGreater(float(np.mean(np.max(np.abs(x-y),axis=2)>8)),.005, f'{series} hold {a}-{b} at {t}s')
                 self.assertEqual(frame.tobytes(),r.frame(t).tobytes())
 if __name__=="__main__":unittest.main()
