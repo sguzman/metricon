@@ -17,10 +17,11 @@
       mkdir -p episodes
       for series in pulse breakout atlas; do
         python editorial.py fixture.json analysis.json --series "$series" > "episodes/$series.json"
+        python broadcast.py fixture.json analysis.json "episodes/$series.json" "visuals/$series"
       done
       mkdir -p $out
       cp analysis.json $out/
-      cp -r episodes $out/
+      cp -r episodes visuals $out/
     ''; });
   };
 }

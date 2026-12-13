@@ -1,7 +1,7 @@
 name: Offline observation checks
 on:
   push:
-    paths: ["metricon.py", "test_metricon.py", "editorial.py", "test_editorial.py", "flake.nix", "flake.lock", ".github/workflows/observation.yml"]
+    paths: ["metricon.py", "test_metricon.py", "editorial.py", "test_editorial.py", "broadcast.py", "test_broadcast.py", "flake.nix", "flake.lock", ".github/workflows/observation.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,11 +21,17 @@ jobs:
           mkdir -p episodes
           for series in pulse breakout atlas; do
             python editorial.py fixture.json analysis.json --series "$series" > "episodes/$series.json"
+            python broadcast.py fixture.json analysis.json "episodes/$series.json" "visuals/$series"
           done
       - uses: actions/upload-artifact@v4
         with:
           name: metricon-fictional-episodes
           path: episodes/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metricon-broadcast-storyboards
+          path: visuals/
           if-no-files-found: error
   nix:
     runs-on: ubuntu-latest

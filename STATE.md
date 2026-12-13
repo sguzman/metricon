@@ -8,8 +8,8 @@ C02 complete: Python tests, CLI smoke and x86_64-linux nix flake check passed in
 
 C03 complete: 22 Python tests and x86_64-linux Nix check passed in run 49048319149 on bdaf3c0; generated episode artifact 16648636504 downloaded, SHA-256 matched 46dc8bcbd93c0e4ac11eccc9f6e15b13e76f77884cbd48dba3461fbcf8482f7b, all three manifests parsed and narration inspected. Pulse has 9 evidence references / 7 segments; Breakout 1 / 5; Atlas 3 / 8. All draft; no publication. Pinned lockfile CI run 49045199045 also passed; aarch64 remains unverified.
 
-## Next
-C04 broadcast visual identity. Build deterministic offline 16:9 visual prototypes from the three verified editorial manifests, including accessible charts, opening and source/time cards, coherent typography/palette, mobile legibility, and a provisional public channel name collision audit. No live data, audio production or actual video publishing. Keep final channel name for owner approval. Batch owner visual QA with C06 unless a decision blocks progress.
+## In progress
+C04 initial broadcast storyboard implementation committed; CI and visual inspection pending. C04 broadcast visual identity. Build deterministic offline 16:9 visual prototypes from the three verified editorial manifests, including accessible charts, opening and source/time cards, coherent typography/palette, mobile legibility, and a provisional public channel name collision audit. No live data, audio production or actual video publishing. Keep final channel name for owner approval. Batch owner visual QA with C06 unless a decision blocks progress. Next: check CI, retrieve and inspect SVG/HTML artifact, correct geometry or readability failures, record verification and close C04 only when acceptance is met. Provisional name recommendation The Upload Current, not adopted.
 
 ## Decisions
 - User chose Metricon as repository name only; public channel name unset.
