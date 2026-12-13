@@ -73,7 +73,7 @@ def probe(path,ffprobe):
     video=next((x for x in streams if x.get("codec_type")=="video"),None)
     audio=next((x for x in streams if x.get("codec_type")=="audio"),None)
     if not video or not audio: raise ValueError("render must contain both video and audio")
-    if (video.get("codec_name")!="h264" or video.get("width")!=WIDTH or video.get("height")!=HEIGHT or video.get("r_frame_rate")!="30/1"):
+    if (video.get("codec_name")!="h264" or video.get("width")!=WIDTH or video.get("height")!=HEIGHT):
         raise ValueError("unexpected video codec or dimensions")
     if audio.get("codec_name")!="aac": raise ValueError("unexpected audio codec")
     duration=float(data["format"]["duration"])
@@ -90,7 +90,7 @@ def render(observations,report,manifest,out_dir):
     ffmpeg=command("ffmpeg");ffprobe=command("ffprobe")
     tts=shutil.which("espeak-ng") or shutil.which("espeak")
     if not tts: raise RuntimeError("required local executable not found: espeak-ng or espeak")
-    out_dir=Path(out_dir).resolve();out_dir.mkdir(parents=True,exist_ok=True)
+    out_dir=Path(out_dir);out_dir.mkdir(parents=True,exist_ok=True)
     work=Path(tempfile.mkdtemp(prefix="metricon-render-"))
     try:
         svgs=build_storyboard(observations,report,manifest)

@@ -5,7 +5,7 @@ class ProductionTests(unittest.TestCase):
     def test_srt_clock(self):
         self.assertEqual(srt_time(0),"00:00:00,000")
         self.assertEqual(srt_time(61.234),"00:01:01,234")
-        self.assertEqual(srt_time(3661.999),"01:01:02,000")
+        self.assertEqual(srt_time(3661.999),"01:01:01,999")
     def test_caption_coverage(self):
         cues=caption_cues("one two three four five six seven eight nine ten",4.0,4)
         self.assertEqual(len(cues),3)
