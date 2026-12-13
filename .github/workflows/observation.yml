@@ -1,33 +1,47 @@
-name: Offline observation checks
+name: Offline observation and media checks
 on:
   push:
-    paths: ["metricon.py", "test_metricon.py", "editorial.py", "test_editorial.py", "broadcast.py", "test_broadcast.py", "produce.py", "test_produce.py", "flake.nix", "flake.lock", ".github/workflows/observation.yml"]
+    paths:
+      - "metricon.py"
+      - "test_metricon.py"
+      - "editorial.py"
+      - "test_editorial.py"
+      - "broadcast.py"
+      - "test_broadcast.py"
+      - "produce.py"
+      - "test_produce.py"
+      - "flake.nix"
+      - "flake.lock"
+      - ".github/workflows/observation.yml"
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   python:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core\n      - run: python -m pip install CairoSVG\n      - run: python -m unittest -v
-      - run: |
+      - name: Install offline media tools
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
+      - name: Install SVG renderer
+        run: python -m pip install CairoSVG
+      - name: Run unit tests
+        run: python -m unittest -v
+      - name: Generate and render fictional pilot episodes
+        run: |
           python metricon.py fixture > fixture.json
           python metricon.py validate fixture.json
           python metricon.py analyze fixture.json --as-of 2026-01-04T00:00:00Z > analysis.json
-          mkdir -p episodes
+          mkdir -p episodes visuals videos
           for series in pulse breakout atlas; do
             python editorial.py fixture.json analysis.json --series "$series" > "episodes/$series.json"
             python broadcast.py fixture.json analysis.json "episodes/$series.json" "visuals/$series"
+            python produce.py fixture.json analysis.json "episodes/$series.json" "videos/$series"
           done
-      - uses: actions/upload-artifact@v4
-        with:
-          name: metricon-fictional-episodes
-          path: episodes/
-          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: metricon-fictional-pilot-videos
@@ -35,18 +49,16 @@ jobs:
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
-          name: metricon-broadcast-storyboards
-          path: visuals/
+          name: metricon-pilot-supporting-files
+          path: |
+            episodes/
+            visuals/
           if-no-files-found: error
   nix:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: cachix/install-nix-action@v31
-      - run: nix flake lock --no-update-lock-file
-      - run: nix flake check --no-update-lock-file --print-build-logs
-      - uses: actions/upload-artifact@v4
-        with:
-          name: metricon-flake-lock
-          path: flake.lock
-          if-no-files-found: error
+      - name: Check pinned Nix development environment and full media pipeline
+        run: nix flake check --no-update-lock-file --print-build-logs
