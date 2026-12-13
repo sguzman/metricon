@@ -29,7 +29,8 @@ CI run 49137588952 on 3b9b784: Python and x86_64-linux Nix passed, 46 tests. Cam
 
 ## C06 — fictional audiovisual prototype accepted
 Owner review 2026-12-13: accepted the corrected stationary-camera visuals and overall audiovisual direction. Minor defect: morning-city bicycles look poor and riders are not recognizable. Queue a localized bicycle/rider sprite correction for the next visual maintenance pass; not a blocker for fictional prototype acceptance. No approval of live data acquisition, final brand, license, upload or launch.
-Next: owner decision on C07 live-data permissions and bounded acquisition. No live capabilities enabled. Existing programming slate and cadence remain provisional; do not treat review of the slate as authorization.
+## In progress — C07-A permission readiness
+Owner authorized continuation; official policies rechecked and bounded preparatory roadmap recorded in docs/c07-readiness.md. A01 complete. A02 next: offline expiring storage and mock acquisition contract, with regression tests. All live flags remain false. Application submission, credentials, actual collection and publication still require separate authorization and applicable permission.
 
 ## Decisions
 - User chose Metricon as repository name only; public channel name unset.

@@ -11,3 +11,6 @@ Requested permissions: specific growth/velocity metrics and size-cohort rankings
 Planned controls (not implemented yet): segregated expiring storage, explicit source definitions and UTC timestamps, deletion/refresh jobs and tests, credential isolation, no raw payload in public Git, data minimization, no personal profiles, traceable calculation descriptions, coverage caveats, corrections/removal workflow, human review before publication. Synthetic fixture prototypes only at present; application should be updated with real implementation evidence before submission.
 
 Open items: applicant account, API project ID, privacy policy, exact client surfaces, audit evidence, data-flow diagram, final requested metric formulas and retention schedule. Do not invent these. Consult the official quota/audit form and select Analytics & Reporting under use cases if appropriate. Do not submit without explicit owner authorization. No guarantee of approval.
+
+## 2026-12-13 status
+Synthetic living-broadcast pilots accepted by owner; 46 Python tests and x86_64 Nix CI passed. Storage/deletion controls not yet implemented. C07-A prepares offline evidence and updates this draft before any owner-reviewed submission. No project ID or credentials established.

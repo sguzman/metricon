@@ -11,7 +11,7 @@ This is a finite, stage-gated plan. Later campaigns remain queued; complete each
 | C04 | Broadcast visual identity | Motion/typography prototypes, 16:9 template, accessible charts and source/time cards, candidate public name audit | Complete (prototype; final QA pending) |
 | C05 | Audiovisual pipeline | Reproducible offline render via FFmpeg or equivalent, captions, licensed assets, three local pilot videos | M05 expanded pilots technically verified |
 | C06 | Pilot quality assurance | Automated checks plus one batched owner review; corrections process; explicit launch decision | Fictional prototype accepted; minor bicycle polish queued; launch not authorized |
-| C07 | Live data permission & bounded acquisition | Verified authorization/terms and credentials; retention purge tests; 7-day limited sampling trial if separately approved | Gated |
+| C07 | Live data permission & bounded acquisition | Verified authorization/terms and credentials; retention purge tests; 7-day limited sampling trial if separately approved | Preparatory work active; live gate closed |
 | C08 | Creator discovery & leaderboards | Permitted cohort comparisons, size bands, threshold and missingness controls; no hostile gamification | Gated |
 | C09 | Forecasting | Permitted historical source; persistence baseline, rolling backtests, intervals, reliability and no leakage | Gated |
 | C10 | Publishing & operational pilot | Approved brand, private/unlisted upload test, human approval, idempotency and rollback; no auto-publication | Gated |
@@ -28,3 +28,6 @@ Inventory at most 15 likely repositories first: prioritize Mercata and the YouTu
 
 ## Definition of done
 An item is complete only with durable artifacts and available verification; mark untested honestly. Update STATE.md at each tranche boundary. Avoid re-running completed work. Keep owner decisions separate from routine implementation. End the first campaign sequence at the pilot gate; no indefinite scope expansion.
+
+## C07 preparatory tranche
+See [permission readiness](c07-readiness.md). A01–A03 offline preparation authorized by continuation; A04–A05 remain gated.
