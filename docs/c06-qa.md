@@ -1,20 +1,17 @@
-# C06 — Batched owner review (music-first revision)
+# C06 — Living broadcast creative review
 
-Status: owner reviewed prior music-first pilots. Music liked; static slideshow presentation rejected. C05-R2 living Pulse prototype is now the required review target after technical verification. The old bundle below is historical. The narrated C05 bundle is superseded, not a required review.
+Status: flagship living Pulse technically verified; owner motion/art direction review required. Owner liked the original music sketches and rejected slideshow presentation. Prior bundles superseded for visual QA.
 
-## Current bundle
-- CI: https://github.com/sguzman/metricon/actions/runs/49063915017
-- [Three revised pilots](https://github.com/sguzman/metricon/actions/runs/49063915017/artifacts/16654714164) — four self-contained cards each, Morning Current provisional instrumental bed, no narration.
-- [Three instrumental auditions](https://github.com/sguzman/metricon/actions/runs/49063915017/artifacts/16655241993) — 24 seconds each: Morning Current, Blue Hour, Coastal Air.
-- Artifacts expire March 13, 2027; regenerate using docs/c05-r-music-first.md if needed.
+## Current review artifact
+- CI: https://github.com/sguzman/metricon/actions/runs/49125301163
+- ZIP: https://github.com/sguzman/metricon/actions/runs/49125301163/artifacts/16680728166
+- Extract episode.mp4 and play locally. Includes four previews, timeline, evidence, and QA JSON. Artifact expires March 13, 2027. Regenerate with `python living.py fixture.json analysis.json episodes/pulse.json living-pulse` using pinned Nix environment and the existing fixture-generation procedure.
 
-## One review
-1. Listen to the three auditions: which, if any, feels like pleasant weather-channel background music? Reject all if necessary; procedural sketches are not final music.
-2. Watch the revised pilots: judge chart legibility, visual pacing, presentation and whether music and visuals feel cohesive. All facts should be understandable muted.
-3. Report major changes, if any. Final voice remains undecided and off; no need to decide on narration now.
+## Review actual motion
+Watch the full 48 seconds. Is the city alive, is the art compelling, does the HUD feel integrated rather than a new slide, and does motion remain interesting during reading holds? Assess city depth, lighting, movement, pacing, readability and the soundtrack relationship. The simpler city design and one persistent HUD composition are provisional, not final. No need to repeat previous music audition. Record any specific improvements; do not port other series until owner approves the flagship direction.
 
-## Verification record
-Python and x86_64-linux Nix CI both passed in run 49063915017 on 764fd4b. All 33 tests passed. Video artifact 16654714164 SHA-256 939df702f5de3a5fc5e4b6ea486d1a9416219dc5515edc7151cb039eac1b8bb5 and auditions artifact 16655241993 SHA-256 d838ea59ef9336215c38ea743bf51b97dd6b8eb9ee042a46987d3d12e71b14c2 were downloaded and digests matched. Independently probed all six media files: Pulse 48s, Breakout 49s, Atlas 51s; each H.264 1280x720 30fps plus stereo AAC of matching duration; all three M4A auditions 24s stereo AAC. Decoded mean volumes -16.3 dBFS (videos), -16.4 to -16.5 dBFS (auditions); sample peaks -3.6 dBFS for all six. Extracted video midpoint frames for all four scenes per pilot, assembled and visually inspected a 1280x612 contact sheet: no obvious overlap/clipping at sampled frames; visible evidence, source/limitations and fictional labels. No speech generation active. Subjective sound quality, mobile readability, full-length editing feel and final track selection remain owner QA; no claim of listening evaluation. ARM64 untested.
+## Technical evidence
+Python and x86_64-linux Nix CI passed in run 49125301163 on 5e1cecc; 38 tests passed. Artifact 16680728166 (4,543,197 bytes) downloaded, SHA-256 verified: 283b2f8fa929ee64b6ab1915908d657673f3c825a5fac67e5f54f1d19fb77d6b. Independently probed MP4: 48 seconds, 1440 frames, H.264 1280x720 at 30fps, stereo AAC 48 seconds. Decoded audio mean -16.3 dBFS, peak -3.6 dBFS. Original Morning Current preserved, no speech. Independently decoded pairs of frames 0.5 seconds apart at 4, 15.5, 29, 41.5 seconds. In unobstructed right-hand city region x800–1279/y155–639, percentage of pixels with maximum RGB channel difference >8: 3.11%, 5.42%, 3.69%, 7.90%. This confirms actual encoded background changes in each sampled hold, not aesthetic quality. Inspected four renderer preview frames: legible sampled HUD, no obvious overlap, exact fixture values 960/560/160 and gap 800, source/coverage and simulated city/time/weather labels visible. Simple procedural city art, one persistent camera view and left-hand HUD panel remain limitations; full-motion aesthetic and mobile readability require owner review. ARM64 unverified.
 
 ## Boundaries
-No final brand, soundtrack, narration, data authorization, publishing or launch decision has been approved. All creator identifiers and figures are fictional. No third-party music assets used. No paid services. Accepting a technical/creative pilot does not authorize live acquisition or publication. After feedback, perform only scoped corrections; preserve earlier historical artifacts and evidence. Do not invent owner feedback.
+All city/weather/time labels illustrative; all statistical data fictional. Narration off. No final brand, track, live collection or upload approval. M05 expansion is held for creative feedback.
