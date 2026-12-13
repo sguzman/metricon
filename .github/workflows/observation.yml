@@ -18,3 +18,15 @@ jobs:
           python metricon.py fixture > fixture.json
           python metricon.py validate fixture.json
           python metricon.py analyze fixture.json --as-of 2026-01-04T00:00:00Z > analysis.json
+  nix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - run: nix flake lock
+      - run: nix flake check --print-build-logs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metricon-flake-lock
+          path: flake.lock
+          if-no-files-found: error
