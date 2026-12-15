@@ -46,3 +46,6 @@ Read README, charter, roadmap, data policy and this file. Do not start live coll
 
 ## 2026-12-15 A04 recovery
 User wants to finish account/form tasks with minimal human QA and unreliable connection; no session-dependent steps. Official form rechecked. Field-by-field recovery worksheet at docs/c07-a04-form-worksheet.md; privacy and terms drafts at docs/c07-privacy-draft.md and docs/c07-terms-draft.md. Required public notice/contact, reviewable homepage and accurate evidence remain outstanding. User has not submitted; no live capabilities enabled. Next: finalize evidence and contact, then one submission pass; don't ask for repeat screenshots of known fields.
+
+## 2026-12-15 — Section 5 settings complete
+Owner confirms project count, usage volume and four endpoints selected. No repeated screenshot needed. Section 5 uploads remain outstanding; other sections not confirmed. Repository has Pages disabled. Next: produce reviewable fictional analytics demonstration, public privacy notice/contact and terms, genuine evidence screenshots. No submission or live collection yet. Do not request further form navigation until materials are ready.

@@ -30,3 +30,6 @@ Next: inspect Section 5 Analytics & Reporting and quota fields; prepare public p
 
 ## Recovery worksheet (2026-12-15)
 See [form worksheet](c07-a04-form-worksheet.md). Section 5 default quota option and amendment acknowledgement confirmed by owner screenshots and official form. User requests no repeated field screenshots or time-sensitive browser steps. Privacy/terms are drafts, not submission-ready. Required homepage/evidence and contact remain blockers.
+
+## 2026-12-15 — Section 5 settings complete
+Owner confirms project count, usage volume and four endpoints selected. No repeated screenshot needed. Section 5 uploads remain outstanding; other sections not confirmed. Repository has Pages disabled. Next: produce reviewable fictional analytics demonstration, public privacy notice/contact and terms, genuine evidence screenshots. No submission or live collection yet. Do not request further form navigation until materials are ready.
