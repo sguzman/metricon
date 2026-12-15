@@ -31,3 +31,6 @@ Public privacy/contact notice, reviewable client homepage and accurate demonstra
 
 ## 2026-12-15 — Section 5 settings complete
 Owner confirms project count, usage volume and four endpoints selected. No repeated screenshot needed. Section 5 uploads remain outstanding; other sections not confirmed. Repository has Pages disabled. Next: produce reviewable fictional analytics demonstration, public privacy notice/contact and terms, genuine evidence screenshots. No submission or live collection yet. Do not request further form navigation until materials are ready.
+
+## Public review deployment
+Owner explicitly supplied public privacy contact guzmansalv@gmail.com and enabled GitHub Actions Pages source; repository has_pages=true verified. Prototype-only privacy/terms updated with contact, hosting disclosure and scope; future live-policy controls remain unimplemented. Deployment triggered by scoped push, with post-deployment Chromium screenshots and printed terms PDF. Browser chrome absent in automated evidence; if explicitly required by Google, actual address-bar screenshots will still be needed. No live collection, account changes or Google submission. Next check deployment and evidence job, verify public URLs and package files. Do not ask for repeat form settings.
