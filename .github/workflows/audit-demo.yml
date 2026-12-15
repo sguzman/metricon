@@ -1,0 +1,32 @@
+name: Audit review demo
+on:
+  push:
+    paths:
+      - "review_site.py"
+      - "capture_review_site.py"
+      - "metricon.py"
+      - "editorial.py"
+      - ".github/workflows/audit-demo.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python review_site.py audit-site
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python capture_review_site.py audit-site audit-screenshots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metricon-audit-review-draft
+          path: |
+            audit-site/
+            audit-screenshots/
+          if-no-files-found: error

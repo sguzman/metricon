@@ -15,6 +15,9 @@ Metricon is the engineering and editorial repository behind a proposed, separate
 
 ## Status
 
-Bootstrap and feasibility phase. No live data collection, real rankings, forecasts, uploads or scheduled jobs are active. All initial demonstrations must use clearly identified fictional fixtures. The repository name is not the channel name; the latter remains undecided. License selection remains with the owner.
+Fictional acquisition and audiovisual prototypes accepted; API permission preparation in progress. No live data collection, real rankings, forecasts, uploads or scheduled jobs are active. All initial demonstrations must use clearly identified fictional fixtures. The repository name is not the channel name; the latter remains undecided. License selection remains with the owner.
 
 Independent project; not affiliated with or endorsed by YouTube or Google.
+
+## Audit review prototype
+Generate the local fictional-only review site with `python review_site.py audit-site`. It includes an analytics demonstration calculated from the fixture engine and draft privacy/terms pages. Public hosting and final notices remain pending. [Application worksheet](docs/c07-a04-form-worksheet.md).
