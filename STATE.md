@@ -43,3 +43,6 @@ Owner authorized continuation; official policies rechecked and bounded preparato
 
 ## Resume instructions
 Read README, charter, roadmap, data policy and this file. Do not start live collection or publication by interpreting "continue" as approval of a gated action. Record completed, pending, blocked and unverified work; include evidence links and next action. Keep secrets, real API payloads and private creator data out of Git.
+
+## 2026-12-15 A04 recovery
+User wants to finish account/form tasks with minimal human QA and unreliable connection; no session-dependent steps. Official form rechecked. Field-by-field recovery worksheet at docs/c07-a04-form-worksheet.md; privacy and terms drafts at docs/c07-privacy-draft.md and docs/c07-terms-draft.md. Required public notice/contact, reviewable homepage and accurate evidence remain outstanding. User has not submitted; no live capabilities enabled. Next: finalize evidence and contact, then one submission pass; don't ask for repeat screenshots of known fields.

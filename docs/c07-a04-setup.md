@@ -27,3 +27,6 @@ Batch 2 owner screenshots and confirmation: general queries 10,000/day; search 1
 ## Batch 3 complete
 Owner confirmed Cloud project number 924882857135 and audit form Section 1 screenshot. Request options are quota increase or requested re-audit; neither literally matches current situation. Official developer policies and derived-metrics policy rechecked 2026-12-13: standard quota-extension form is expressly the analytics amendment route; Section 5 Analytics & Reporting accepts amendment terms. Prepare truthful application via that route, inspect subsequent sections before selecting a final request type or submitting. No quota increase assumed or requested yet. Owner requires durable watchlist and statistical state to avoid repeated search/discovery.
 Next: inspect Section 5 Analytics & Reporting and quota fields; prepare public privacy notice and synthetic demo before submission. Do not expose personal contact details or secrets in screenshots.
+
+## Recovery worksheet (2026-12-15)
+See [form worksheet](c07-a04-form-worksheet.md). Section 5 default quota option and amendment acknowledgement confirmed by owner screenshots and official form. User requests no repeated field screenshots or time-sensitive browser steps. Privacy/terms are drafts, not submission-ready. Required homepage/evidence and contact remain blockers.
