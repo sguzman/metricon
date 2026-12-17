@@ -21,6 +21,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Fetch official attribution asset
+        run: |
+          mkdir -p audit-site
+          curl --fail --silent --show-error --location 'https://developers.google.com/static/youtube/images/developed-with-youtube-sentence-case-dark.png' -o audit-site/youtube-api-attribution.png
       - run: python review_site.py audit-site
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -45,8 +49,11 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install playwright
       - run: python -m playwright install --with-deps chromium
-      - name: Capture actual public pages
-        run: python capture_public_review.py evidence
+      - name: Install desktop capture and diagram utilities
+        run: sudo apt-get update && sudo apt-get install -y xvfb openbox imagemagick graphviz
+      - name: Capture actual public browser windows
+        run: |
+          xvfb-run -a -s '-screen 0 1440x1150x24' bash -c 'openbox >/tmp/metricon-openbox.log 2>&1 & sleep 1; python capture_public_review.py evidence'
       - uses: actions/upload-artifact@v4
         with:
           name: metricon-public-audit-evidence

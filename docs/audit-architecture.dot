@@ -1,0 +1,27 @@
+digraph Metricon {
+  graph [rankdir=TB, bgcolor="white", pad="0.4", nodesep="0.35", ranksep="0.45", fontname="Arial", labelloc=t, fontsize=22, label="Metricon — architecture / audit review"];
+  node [shape=box, style="rounded,filled", fillcolor="#E8F2F7", color="#315970", fontname="Arial", fontsize=12, margin="0.16,0.1"];
+  edge [fontname="Arial", fontsize=10, color="#315970"];
+  subgraph cluster_now {
+    label="IMPLEMENTED — FICTIONAL REVIEW ONLY"; color="#2D7880"; fontname="Arial"; style=rounded;
+    fixture [label="Built-in fictional observations"];
+    mock [label="Offline acquisition contract\nMock quotas, batching, validation"];
+    db [label="Local SQLite (mock data only)\n7-day expiry, cascade deletion\nNo unattended purge"];
+    engine [label="Independent analytics + editorial engine\nSynthetic counts and clearly labeled calculations"];
+    site [label="Static GitHub Pages review demo\nNo sign-in, no real data or API requests"];
+    preview [label="Local fictional audiovisual previews\nNot uploaded or scheduled"];
+    fixture -> mock -> db;
+    fixture -> engine;
+    engine -> site;
+    engine -> preview;
+  }
+  subgraph cluster_future {
+    label="PROPOSED — DISABLED / SUBJECT TO APPROVAL"; color="#BA8330"; fontname="Arial"; style="rounded,dashed";
+    api [label="YouTube Data API v3\nPublic channels / videos / playlists / search",fillcolor="#FFF1D5"];
+    guard [label="Owner-controlled collector + quota guard\nRestricted key in private vault\nNo OAuth or private analytics",fillcolor="#FFF1D5"];
+    records [label="Private expiring state\nWatchlist, refresh cursor, permitted observations\nNo API payloads in public Git",fillcolor="#FFF1D5"];
+    release [label="Separate publication gate\nProvenance, retention, deletion, archival review",fillcolor="#FFF1D5"];
+    api -> guard -> records -> release [style=dashed,color="#BA8330"];
+  }
+  db -> records [style=dashed,label="contract only; no migration of real data",color="#BA8330"];
+}
