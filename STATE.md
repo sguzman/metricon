@@ -67,3 +67,11 @@ Owner authorized the three offline tasks. Revised the morning bicycle/rider spri
 
 ### Fixture integration follow-up
 The previous forecast tests used hand-written sequences. Added forecast_fixture.py and integration tests against the built-in fictional observations: 18 entities, 45 metric series. The four-day fixture supports only a small walk-forward sample. Missing subscriber counts remain missing. No live data used. Run python forecast_fixture.py to inspect the report. CI verification follows.
+
+### Fictional forecast CI verification
+Commit c1b79ec adds explicit generation of forecast-evaluation.json to the
+Nix check output. GitHub Actions run 51169127902: Nix job completed
+successfully, exercising the built-in fictional fixture and full media check.
+The separate Python job was still installing media tools at last inspection.
+No live data, publication or Google permission changes. Four daily observations
+per entity are sufficient for integration smoke tests only.
