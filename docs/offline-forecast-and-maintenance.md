@@ -30,3 +30,12 @@ The Google application was submitted on 2026-12-22. The acknowledgment
 invited withdrawal only if generic upload guidance resolved the request;
 it did not grant or deny the derived-metrics request. No withdrawal was sent.
 Live collection, storage of real statistics and publishing remain disabled.
+
+## Project fixture integration
+`python forecast_fixture.py` evaluates the built-in Metricon fixture across
+18 fictional entities and 45 metric series. Tests check identical target
+indices, deterministic results, missing subscriber counts and interval
+evaluation. The fixture contains only four daily observations per entity,
+so the two-point window and two-error interval calibration are smoke tests,
+not evidence of forecast skill. Use longer independent test series for
+meaningful calibration before considering a production forecast.

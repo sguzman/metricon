@@ -64,3 +64,6 @@ Deployment/evidence CI 49653363183 and local review CI 49653362812 passed on fa9
 ## 2026-12-22 — Offline maintenance and forecasting
 Owner submitted the Google form; the acknowledgment offered withdrawal only if upload advice solved the issue. No withdrawal or approval recorded. Google review remains pending.
 Owner authorized the three offline tasks. Revised the morning bicycle/rider sprite, added one-step walk-forward forecasts and empirical interval evaluation, and added playlistItems.list to the mock quota bucket. See docs/offline-forecast-and-maintenance.md. Local targeted tests passed. Full local discovery used an import-only CairoSVG stub because this environment lacks CairoSVG; require the normal Nix CI check for full dependency verification. Live collection and publishing remain disabled. The gated C07 trial and later campaigns remain pending.
+
+### Fixture integration follow-up
+The previous forecast tests used hand-written sequences. Added forecast_fixture.py and integration tests against the built-in fictional observations: 18 entities, 45 metric series. The four-day fixture supports only a small walk-forward sample. Missing subscriber counts remain missing. No live data used. Run python forecast_fixture.py to inspect the report. CI verification follows.
