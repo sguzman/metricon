@@ -75,3 +75,7 @@ successfully, exercising the built-in fictional fixture and full media check.
 The separate Python job was still installing media tools at last inspection.
 No live data, publication or Google permission changes. Four daily observations
 per entity are sufficient for integration smoke tests only.
+
+Both Nix and Python jobs in run 51169127902 subsequently completed successfully.
+The Python job finished media rendering after its dependency installation.
+The fictional forecast integration is verified in both jobs.
