@@ -18,6 +18,7 @@
         python -m unittest -v
         python metricon.py fixture > fixture.json
         python metricon.py validate fixture.json
+        python forecast_fixture.py > forecast-evaluation.json
         python metricon.py analyze fixture.json --as-of 2026-01-04T00:00:00Z > analysis.json
         mkdir -p episodes videos music
         for style in morning blue_hour coastal; do
@@ -33,7 +34,7 @@
           python living_more.py fixture.json analysis.json "episodes/$series.json" "living-expanded/$series"
         done
         mkdir -p $out
-        cp analysis.json $out/
+        cp analysis.json forecast-evaluation.json $out/
         cp -r episodes videos music living-pulse living-expanded $out/
       '';
     });
