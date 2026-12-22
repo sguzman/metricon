@@ -79,6 +79,32 @@ class Coast:
         d.line((0,172,W,172),fill=(87,84,97))
         return im
 
+def cyclist(d, x, ground, t):
+    """Original right-facing bicycle and rider, drawn at street pixel scale."""
+    def pt(a, b):
+        return (x+a, ground+b)
+    def line(points, color, width=1):
+        d.line([pt(a,b) for a,b in points], fill=color, width=width)
+    tire=(40,60,73)
+    frame=(239,178,88)
+    for cx in (4,17):
+        d.ellipse((x+cx-3,ground-6,x+cx+3,ground), outline=tire)
+        d.point(pt(cx,-3), fill=(209,220,215))
+        spoke=1 if int(t*8)%2 else -1
+        line([(cx-1,-3-spoke),(cx+1,-3+spoke)],(143,169,175))
+    line([(4,-3),(9,-9),(12,-3),(4,-3),(9,-9),(15,-9),(17,-3)],frame)
+    line([(15,-9),(15,-12),(18,-12)],tire)
+    line([(7,-10),(10,-10)],tire)
+    # Torso, helmet, hands and alternating pedal positions.
+    line([(10,-15),(8,-11),(11,-9)],(64,100,150),2)
+    line([(10,-14),(13,-12),(16,-12)],(64,100,150))
+    d.ellipse((x+9,ground-19,x+12,ground-16), fill=(177,125,93))
+    line([(9,-18),(12,-18)],(234,217,159))
+    pedal=1 if int(t*5)%2 else -1
+    line([(10,-10),(12+pedal,-7),(11-pedal,-4)],(55,70,92),2)
+    line([(11-pedal,-4),(13-pedal,-4)],tire)
+
+
 class Morning:
     def __init__(self,seed=629):
         r=random.Random(seed);self.blocks=[]
@@ -144,14 +170,10 @@ class Morning:
             d.rectangle((x,y,x+12,y+5),fill=((212,131,107),(78,132,166),(227,202,139))[i%3])
             d.rectangle((x+3,y-2,x+9,y),fill=(177,207,216))
             d.point((x+2,y+5),fill=(55,78,96));d.point((x+10,y+5),fill=(55,78,96))
-        # Passing cyclists add independently moving street life.
+        # Riders remain above the promenade layer and travel independently.
         for i in range(3):
-            x=int((i*121+t*16+35)%360)-20;y=163
-            d.ellipse((x,y-3,x+5,y+2),outline=(49,73,85))
-            d.ellipse((x+8,y-3,x+13,y+2),outline=(49,73,85))
-            d.line((x+2,y-1,x+7,y-5,x+10,y-1,x+2,y-1),fill=(229,197,118))
-            d.line((x+7,y-5,x+5,y-9),fill=(83,116,153),width=2)
-            d.point((x+5,y-10),fill=(129,99,79))
+            x=int((i*121+t*16+35)%380)-35
+            cyclist(d,x,166,t+i*.3)
         # Walking figures: alternating legs, continuous position on promenade.
         d.rectangle((0,169,W,H),fill=(201,195,176))
         for i in range(10):

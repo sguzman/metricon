@@ -14,7 +14,7 @@ CAPABILITIES = ("live_acquisition", "real_derived_metrics", "real_history",
 LIMITS = {"channels": 60, "videos": 300, "search_requests_per_day": 20,
           "other_quota_units_per_day": 1000}
 TTL = timedelta(days=7)  # conservative mock trial limit, not a policy determination
-ENDPOINTS = {"channels.list": "other", "videos.list": "other", "search.list": "search"}
+ENDPOINTS = {"channels.list": "other", "videos.list": "other", "search.list": "search", "playlistItems.list": "other"}
 STAMP = "%Y-%m-%dT%H:%M:%SZ"
 
 
