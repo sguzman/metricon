@@ -79,3 +79,21 @@ per entity are sufficient for integration smoke tests only.
 Both Nix and Python jobs in run 51169127902 subsequently completed successfully.
 The Python job finished media rendering after its dependency installation.
 The fictional forecast integration is verified in both jobs.
+
+
+## 2026-12-23 — Fictional video review renders
+
+Rendered fresh local copies of Pulse (48s), Breakout (49s), and Atlas (51s)
+from the built-in fictional fixture and matching evidence-linked drafts.
+All three encoded files probed as 1280×720, 30fps H.264 with stereo AAC.
+Decoded contact sheets were inspected for layout and visible disclosures.
+Audio mean was -16.3 to -16.4 dBFS, peak -3.6 dBFS. The renderers' motion
+checks passed. Sampled inspection does not establish subjective quality
+throughout each clip; owner viewing is still needed.
+
+43 targeted local tests passed. Full dependency verification remains the
+Nix CI check. The fictional review data bundle includes observations,
+analysis, editorial drafts and forecast evaluation. No yt-dlp, live API
+requests, uploads or publication were used. Google approval remains pending.
+Reproduce with the existing `metricon.py`, `editorial.py`, `living.py` and
+`living_more.py` commands in the Nix development shell.
