@@ -21,26 +21,48 @@ and Jaiden Animations. Add smaller creators through documented nominations and
 periodic discovery, then review the fit and availability before enrollment.
 Reserve room across size bands; no guaranteed slot based on popularity.
 
-## Separate size tracks
+## Subscriber levels and independent view bands
 
-| Level | Reported subscribers | Lifetime reported channel views |
-|---|---|---|
-| 0 | 0–999 | 0–99,999 |
-| 1 | 1,000–9,999 | 100,000–999,999 |
-| 2 | 10,000–99,999 | 1,000,000–9,999,999 |
-| 3 | 100,000–999,999 | 10,000,000–99,999,999 |
-| 4 | 1,000,000–9,999,999 | 100,000,000–999,999,999 |
-| 5 | 10,000,000+ | 1,000,000,000+ |
+Subscriber level is determined solely by the current reported subscriber count.
+The proposed 20 levels use these boundaries. They are editorial choices,
+not official YouTube awards.
 
-These are proposed Metricon bands, not official YouTube awards. Subscriber
-counts may be rounded or hidden. Unknown remains unknown. Lifetime views
-reflect channel age, output and format as well as viewing; they do not count
-unique people. Neither track determines creative quality. Show both separately.
+| Subscriber level | Reported subscribers |
+|---|---:|
+| 0 | 0–99 |
+| 1 | 100–249 |
+| 2 | 250–499 |
+| 3 | 500–999 |
+| 4 | 1,000–2,499 |
+| 5 | 2,500–4,999 |
+| 6 | 5,000–9,999 |
+| 7 | 10,000–24,999 |
+| 8 | 25,000–49,999 |
+| 9 | 50,000–99,999 |
+| 10 | 100,000–249,999 |
+| 11 | 250,000–499,999 |
+| 12 | 500,000–999,999 |
+| 13 | 1,000,000–2,499,999 |
+| 14 | 2,500,000–4,999,999 |
+| 15 | 5,000,000–9,999,999 |
+| 16 | 10,000,000–24,999,999 |
+| 17 | 25,000,000–49,999,999 |
+| 18 | 50,000,000–99,999,999 |
+| 19 | 100,000,000+ |
 
-The fictional milestone prototype starts at the first known level and confirms
-an upward crossing after two consecutive known observations at or above the
-new level. A missing value interrupts confirmation. It avoids repeated
-celebrations after a dip and recovery. A crossing date is an observation date,
+Lifetime channel views have their own count, leaderboard and optional view
+band. View bands never affect subscriber level. The separate boundaries are
+1,000, 10,000, 100,000, 1,000,000, 10,000,000, 100,000,000, 1,000,000,000, 10,000,000,000.
+Both current measures may rise or fall as reported counts change. Unknown
+counts remain unknown. Subscriber counts may be rounded or hidden.
+Lifetime views reflect channel age, output and format and do not count unique
+people. Neither measure determines creative quality.
+
+The fictional milestone prototype starts at the first known subscriber level
+and confirms an upward crossing after two consecutive observations at or
+above the new level. Missing values interrupt confirmation. A high-water
+mark avoids repeated celebrations after a dip and recovery. Current level
+still reflects the latest count. A crossing date is an observation date,
 not proof of the exact moment it happened.
 
 ## Rotation
