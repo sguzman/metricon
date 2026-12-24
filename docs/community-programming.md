@@ -47,7 +47,8 @@ not proof of the exact moment it happened.
 
 Use a manually reviewed relevance score from 1 to 5 for each channel.
 The prototype samples without replacement with deterministic daily weighted
-randomness. Previously unfeatured channels get a boost, and featured channels
+randomness. Previously unfeatured channels take priority, with relevance
+weighting the order within that group. Featured channels
 have a seven-day cooldown. Selection is a candidate list for human review.
 Record a feature in the ledger only after it actually appears. If a pool is
 exhausted, leave the slot empty. Avoid silently relaxing the cooldown.
@@ -67,7 +68,9 @@ daily view change alongside eligible channel counts. Compare similar size
 bands where possible. Selected samples cannot establish platform-wide trends.
 
 Run `python programming.py` for fictional boards, tiers, milestones and
-rotation candidates. Supply `--ledger path.json` with channel IDs mapped to
+rotation candidates. Run `python programming.py --season --html > preview.html`
+for a standalone review page using a 60-channel fictional season.
+Supply `--ledger path.json` with channel IDs mapped to
 UTC feature timestamps to simulate cooldowns. Run `python -m unittest
 test_programming` for the prototype tests. Relevance values in the fixture
 are synthetic placeholders. No live channel list or live feature ledger is
