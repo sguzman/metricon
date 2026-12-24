@@ -1,0 +1,61 @@
+import unittest
+from metricon import COHORTS, fixture
+from programming import (SUB_BOUNDS, VIEW_BOUNDS, tier, milestone_events,
+                         snapshot, fixture_catalog, rotate, boards, compare_communities, report)
+
+NOW = "2026-01-04T00:00:00Z"
+
+class ProgrammingTests(unittest.TestCase):
+    def test_tier_boundaries(self):
+        self.assertEqual([tier(n, SUB_BOUNDS) for n in (None, 0, 999, 1000, 10000, 10000000)],
+                         [None, 0, 0, 1, 2, 5])
+        self.assertEqual(tier(100000, VIEW_BOUNDS), 1)
+        with self.assertRaises(ValueError): tier(True, SUB_BOUNDS)
+
+    def test_milestones(self):
+        values = list(enumerate([900, 1000, None, 1000, 1100, 900, 1000, 1000]))
+        self.assertEqual(milestone_events(values, SUB_BOUNDS),
+                         [dict(date=4, from_level=0, to_level=1)])
+
+    def test_initial_high_not_a_crossing(self):
+        self.assertEqual(milestone_events(list(enumerate([10000, 11000])), SUB_BOUNDS), [])
+
+    def test_rotation(self):
+        d = fixture(); s = snapshot(d, NOW); c = fixture_catalog(d)
+        first = rotate(c, s, {}, NOW, 2)
+        self.assertEqual(first, rotate(c, s, {}, NOW, 2))
+        self.assertTrue(all(len(v)==2 for v in first.values()))
+        ledger = {i: NOW for picks in first.values() for i in picks}
+        second = rotate(c, s, ledger, NOW, 2)
+        self.assertTrue(all(len(v)==1 for v in second.values()))
+        self.assertFalse(set(ledger) & {i for picks in second.values() for i in picks})
+
+    def test_future_ledger_rejected(self):
+        d=fixture(); c=fixture_catalog(d)
+        with self.assertRaises(ValueError):
+            rotate(c, snapshot(d,NOW), {next(iter(c)):"2026-02-01T00:00:00Z"}, NOW)
+
+    def test_hidden_subscribers_excluded(self):
+        s=snapshot(fixture(),NOW)
+        self.assertEqual(len(boards(s,"subscribers")),6)
+        self.assertEqual(len(boards(s,"lifetime_views")),9)
+
+    def test_ties_and_zero(self):
+        s={str(i):dict(fresh=True, cohort=COHORTS[0], daily_views=v)
+           for i,v in enumerate([10,10,0,None])}
+        self.assertEqual([r["rank"] for r in boards(s,"daily_views")],[1,1,3])
+
+    def test_comparison_and_staleness(self):
+        s=snapshot(fixture(),NOW)
+        self.assertEqual([r["eligible"] for r in compare_communities(s)],[3,3,3])
+        stale=snapshot(fixture(),"2026-01-05T00:00:00Z")
+        self.assertEqual(boards(stale,"daily_views"),[])
+        self.assertTrue(all(not v for v in rotate(fixture_catalog(fixture()),stale,{},NOW).values()))
+
+    def test_report_is_offline(self):
+        r=report(fixture(),NOW)
+        self.assertFalse(r["publication_enabled"])
+        self.assertEqual(len(r["leaderboards"]),3)
+
+if __name__ == "__main__":
+    unittest.main()
