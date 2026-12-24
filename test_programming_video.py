@@ -19,6 +19,14 @@ class ProgrammingVideoTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             renderer.frame(DURATION)
 
+    def test_level_up_has_a_brief_celebration(self):
+        renderer = Renderer()
+        opening = renderer.frame(17.5)
+        burst = renderer.frame(19.5)
+        settled = renderer.frame(21.5)
+        self.assertNotEqual(opening.tobytes(), burst.tobytes())
+        self.assertNotEqual(burst.tobytes(), settled.tobytes())
+
 
 if __name__ == "__main__":
     unittest.main()
