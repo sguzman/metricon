@@ -90,126 +90,73 @@ def plaza_sky_texture():
     return rgb, mask, cloud, blue
 
 
-def drift_plaza_sky(scene, t):
-    rgb, mask, cloud, blue = plaza_sky_texture()
-    pixels = np.array(scene)
-    ys, xs = np.nonzero(mask)
-    source_x = xs - int(t * .65)
-    valid = (source_x >= 0) & (source_x < 640)
-    source_x = np.clip(source_x, 0, 639)
-    colors = blue[ys].copy()
-    visible = valid & cloud[ys, source_x]
-    colors[visible] = rgb[ys[visible], source_x[visible]]
-    pixels[ys, xs, :3] = colors
-    scene.paste(Image.fromarray(pixels))
 
-
-
-@lru_cache(maxsize=2)
-def painted_sky(kind):
-    """Prepare the existing painted sky for horizontal cloud motion."""
-    scene = {"dusk": "coast-dusk.png", "night": "city-night.png"}[kind]
-    rgb = np.asarray(image_asset("scenes/" + scene))[:, :, :3]
-    r, g, b = rgb.astype(np.int16).transpose(2, 0, 1)
-    outlines = {
-        "dusk": [(190, 0), (205, 43), (230, 66), (275, 94), (325, 119),
-                 (390, 143), (470, 159), (540, 174), (640, 178)],
-        "night": [(0, 50), (65, 44), (80, 25), (110, 38), (145, 27),
-                  (180, 49), (208, 36), (235, 13), (252, 0), (270, 38),
-                  (300, 29), (330, 48), (360, 36), (390, 49), (410, 21),
-                  (430, 29), (450, 52), (480, 34), (505, 44), (530, 32),
-                  (555, 22), (585, 37), (615, 25), (640, 34)],
-    }
-    shape = Image.new("L", (640, 360))
-    line = outlines[kind]
-    ImageDraw.Draw(shape).polygon([(line[0][0], 0), (640, 0), *reversed(line)], fill=255)
-    lights = {"dusk": (560, 133, 598, 166), "night": (509, 3, 552, 43)}
-    ImageDraw.Draw(shape).ellipse(lights[kind], fill=0)
-    color = ((r > g * .92) & (b > g * .72) & (r > 60)) if kind == "dusk" else ((b > g * 1.08) & (b > r * 1.15) & (r < 125))
-    mask = (np.asarray(shape) > 0) & color
-    # A low-frequency estimate compensates for the sunset's horizontal
-    # gradient as painted pixels move. Buildings and the sun stay untouched.
-    weighted = Image.fromarray((rgb * mask[:, :, None]).astype(np.uint8))
-    weight = Image.fromarray(mask.astype(np.uint8) * 255)
-    blur = np.asarray(weighted.filter(ImageFilter.GaussianBlur(24))).astype(float)
-    denom = np.asarray(weight.filter(ImageFilter.GaussianBlur(24))).astype(float) / 255
-    base = blur / np.maximum(denom[:, :, None], .01)
-    return rgb, mask, base
-
-
-@lru_cache(maxsize=2)
-def painted_cloud_layer(kind):
-    """Separate whole cloud shapes from the painted sky, retaining the skyline."""
-    rgb, mask, _ = painted_sky(kind)
-    rgb = rgb.astype(float)
+@lru_cache(maxsize=3)
+def clean_sky(kind):
+    """Remove the painted clouds from the sky before compositing sprites."""
+    if kind == "plaza":
+        rgb, mask, _, _ = plaza_sky_texture()
+    else:
+        scene = {"dusk": "coast-dusk.png", "night": "city-night.png"}[kind]
+        rgb = np.asarray(image_asset("scenes/" + scene))[:, :, :3]
+        mask = np.asarray(sky_mask(kind)) > 0
+    # Estimate clear sky across the entire mask, including cloud pixels.
+    # Local dark samples retain the sunset's horizontal color gradient.
     channel = 0 if kind == "dusk" else 2
-    baseline = np.zeros_like(rgb)
-    # Estimate the clear sky from the darker pixels in each local sky row.
-    # Interpolation follows the painted sunset gradient across the frame.
+    clean = rgb.copy()
     for y in range(180):
-        valid_x = np.flatnonzero(mask[y])
-        if not len(valid_x):
+        xs = np.flatnonzero(mask[y])
+        if not len(xs):
             continue
         anchors, colors = [], []
-        for x in range(0, 640, 12):
-            nearby = valid_x[abs(valid_x - x) <= 48]
-            if not len(nearby):
+        for x in range(0, 641, 24):
+            near = xs[abs(xs - x) <= 60]
+            if not len(near):
                 continue
-            samples = rgb[y, nearby]
-            level = np.percentile(samples[:, channel], 25)
+            samples = rgb[y, near].astype(float)
+            level = np.percentile(samples[:, channel], 12)
             dark = samples[abs(samples[:, channel] - level) <= 3]
             anchors.append(x)
             colors.append(np.median(dark, axis=0) if len(dark) else np.median(samples, axis=0))
         if anchors:
             for c in range(3):
-                baseline[y, :, c] = np.interp(np.arange(640), anchors, np.asarray(colors)[:, c])
-    excess = rgb[:, :, channel] - baseline[:, :, channel]
-    inset = Image.fromarray(mask.astype(np.uint8) * 255).filter(ImageFilter.MinFilter(7))
-    edge = np.asarray(inset).astype(float) / 255 * mask
-    opacity = np.clip((excess - 4) / 10, 0, 1) * edge
-    cloud = (rgb - baseline) * opacity[:, :, None]
-    return rgb, cloud, mask
+                clean[y, xs, c] = np.interp(xs, anchors, np.asarray(colors)[:, c])
+    return clean, mask
 
 
 def drift_painted_sky(scene, t, kind):
-    rgb, cloud, mask = painted_cloud_layer(kind)
-    shift = int(t * (0.85 if kind == "dusk" else 0.55))
-    if not shift:
-        return
-    shift = min(shift, 639)
-    moved = np.zeros_like(cloud)
-    moved[:, shift:] = cloud[:, :-shift]
-    # Remove the original cloud shapes and move their full color layers.
-    result = rgb - cloud + moved * mask[:, :, None]
+    clean, mask = clean_sky(kind)
     pixels = np.array(scene)
-    pixels[:, :, :3] = np.clip(result, 0, 255).astype(np.uint8)
+    pixels[mask, :3] = clean[mask]
     scene.paste(Image.fromarray(pixels))
 
 
 def sky_motion(scene, t, kind):
     cloud = {"night": "cloud-night", "dusk": "cloud-dusk", "day": "cloud-day", "plaza": "cloud-day"}[kind]
-    layer = Image.new("RGBA", scene.size)
-    if kind == "plaza":
-        drift_plaza_sky(scene, t)
-    elif kind in ("dusk", "night"):
+    if kind in ("plaza", "dusk", "night"):
         drift_painted_sky(scene, t, kind)
-    # These scenes drift their painted clouds behind the fixed skyline.
-    clouds = () if kind in ("plaza", "dusk", "night") else ((30, 2, 5.2, 100, 28),
-                                         (355, 15, 3.8, 78, 23),
-                                         (560, 4, 4.6, 86, 24))
-    for offset, y, speed, width, height in clouds:
+        mask = Image.fromarray(clean_sky(kind)[1].astype(np.uint8) * 255)
+    else:
+        mask = sky_mask(kind)
+    clouds = Image.new("RGBA", scene.size)
+    # Opaque pixel-art sprites replace the painted clouds entirely.
+    for offset, y, speed, width, height in ((30, 2, .85, 100, 32),
+                                          (355, 15, .65, 78, 26),
+                                          (560, 4, .75, 86, 28)):
         x = round((offset + t * speed) % (640 + width)) - width
-        layer.paste(ambient_sprite(cloud, width, height, 230), (x, y))
-    # Two hand-painted wing poses alternate during each flight.
+        clouds.paste(ambient_sprite(cloud, width, height), (x, y))
+    clouds.putalpha(Image.fromarray(np.minimum(np.asarray(clouds.getchannel("A")), np.asarray(mask))))
+    scene.alpha_composite(clouds)
+    # Birds are composited above clouds so their silhouettes remain visible.
+    birds = Image.new("RGBA", scene.size)
     for offset, y, speed, size in ((125, 28, 11, 17), (410, 43, 8, 13),
                                     (630, 20, 10, 15)):
         x = round((offset - t * speed) % 690) - 25
         wing = "gull-up" if int(t * 4 + offset) % 2 else "gull-down"
         bob = round(2 * math.sin(t * 1.7 + offset))
-        layer.paste(ambient_sprite(wing, size, round(size * .75)), (x, y + bob))
-    layer.putalpha(Image.fromarray(np.minimum(np.asarray(layer.getchannel("A")),
-                                             np.asarray(sky_mask(kind)))))
-    scene.alpha_composite(layer)
+        birds.paste(ambient_sprite(wing, size, round(size * .75)), (x, y + bob))
+    birds.putalpha(Image.fromarray(np.minimum(np.asarray(birds.getchannel("A")), np.asarray(mask))))
+    scene.alpha_composite(birds)
 
 
 @lru_cache(maxsize=1)
