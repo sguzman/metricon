@@ -26,3 +26,20 @@ watchlist. Reserve space for smaller creators and accept nominations.
 Next curation pass should add independently nominated smaller channels and
 verify identities. Assign relevance manually and review size diversity only
 when permitted data is available. No candidate has a guaranteed feature.
+
+## Expansion candidates from community research
+
+These suggestions came from the community-landscape review. They still need
+human fit, language and activity review before watchlist enrollment.
+
+| Community direction | Candidate | Reason to review | Source |
+|---|---|---|---|
+| Sports creator culture | Tifo Football | Tactical football explainers | https://www.youtube.com/channel/UCGYYNGmyhZ_kwBF_lqqXdAQ |
+| Sports creator culture | Jomboy Media | Sports breakdowns and podcasts | https://www.youtube.com/channel/UCl9E4Zxa8CVr2LBLD0_TaNg |
+| Making and practical craft | Stuff Made Here | Engineering builds | https://www.youtube.com/channel/UCj1VqrHhDte54oLgPG4xpuQ |
+| Making and practical craft | Laura Kampf | Workshop projects and builds | https://www.youtube.com/channel/UCRix1GJvSBNDpEFY561eSzw |
+| Making and practical craft | DIY Perks | DIY gadgets and technology | https://diyperks.com/about/ |
+| Music and performance | Adam Neely | Music theory and performance | https://www.youtube.com/channel/UCnkp4xDOwqqJD7sSM3xdUiQ |
+| Music and performance | 12tone | Music analysis and history | https://www.youtube.com/channel/UCTUtqcDkzw7bisadh6AOx5w |
+| Fandom and cultural analysis | The Game Theorists | Game lore and fan theories | https://www.youtube.com/channel/UCo_IB5145EVNcf8hw1Kku7w |
+| Science and learning | Cleo Abram | Science and technology journalism | https://www.youtube.com/channel/UC415bOPUcGSamy543abLmRA |
