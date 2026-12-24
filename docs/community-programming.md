@@ -107,6 +107,10 @@ can become short recurring segments. The Forecast remains subject to
 validation and rights review. Deep Current remains a parked longer format.
 Avoid promising a showcase for every channel on a fixed schedule.
 
+## Visual asset direction
+
+Use authored pixel-art image assets as the default for scene art and expressive effects, including environments, props, characters and fireworks. Code should handle layout, compositing, timing and transitions around those assets. Use procedural shapes only for simple interface geometry or when specifically requested. This is a project-wide art direction, not a constraint that every individual pixel or motion frame must be hand-authored.
+
 ## Six-week simulation and video
 
 Run `python season_simulation.py` to simulate 42 days of fictional coverage.
