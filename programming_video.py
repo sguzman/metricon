@@ -106,7 +106,7 @@ class Renderer:
             badge_w = round(620*pop)
             badge_h = round(174*pop)
             badge = image_asset("ui/level-up-badge.png").resize((badge_w,badge_h),Image.Resampling.NEAREST)
-            p.alpha_composite(badge,(22,148))
+            panel.alpha_composite(badge,(22,148))
             p.text((55, 175), label, font=font, fill=accent)
             p.text((55, 226), "LEVEL UP!", font=font, fill=accent)
             self.text(p, (28, 352), f'{event["subscribers"]:,} subscribers', 32)
@@ -129,10 +129,10 @@ class Renderer:
     @staticmethod
     def fireworks(layer, local):
         """Animate generated transparent pixel-art sprites across the skyline."""
-        shells = ((.42, 925, 270, 0), (.98, 1115, 185, 5),
-                  (1.60, 1035, 355, 0), (2.22, 1195, 275, 5),
-                  (2.86, 890, 190, 0), (3.50, 1070, 285, 5),
-                  (4.12, 1200, 180, 0), (4.66, 965, 340, 5))
+        shells = ((.42, 1025, 310, 0), (.98, 1135, 280, 5),
+                  (1.60, 1065, 355, 0), (2.22, 1195, 275, 5),
+                  (2.86, 1050, 290, 0), (3.50, 1120, 285, 5),
+                  (4.12, 1200, 280, 0), (4.66, 1045, 340, 5))
         for start, x, y, row in shells:
             age = local-start
             if age < 0 or age > 1.8:
