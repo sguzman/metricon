@@ -103,19 +103,6 @@ class Renderer:
             p.rounded_rectangle((28, 170, 28+badge_w, 170+badge_h), radius=14,
                                 fill=(26, 53, 66, 255), outline=(67, 217, 207, 255), width=3)
             p.text((48, 184), label, font=font, fill=accent)
-            if local > .45:
-                # A brief, pixel-sized star burst celebrates the confirmed crossing.
-                import math
-                colors = ((67,217,207,255),(245,185,76,255),(180,161,248,255))
-                cx, cy = 28+badge_w, 170+badge_h//2
-                spread = ease(min(1, (local-.45)/.8))
-                for k in range(15):
-                    angle = 2*math.pi*k/15
-                    distance = (24+36*spread)*(1+((k%3)*.12))
-                    x, y = round(cx+math.cos(angle)*distance), round(cy+math.sin(angle)*distance)
-                    radius = 3 if local < 3.0 else max(0, round(3*(1-(local-3)/1.5)))
-                    if radius:
-                        p.rectangle((x-radius,y-radius,x+radius,y+radius), fill=colors[k%3])
             self.text(p, (28, 288), f'{event["subscribers"]:,} subscribers', 32)
             self.text(p, (28, 360), "Confirmed on two observations", 28, muted)
             self.text(p, (28, 414), "Subscriber level only", 24, muted)
@@ -126,11 +113,58 @@ class Renderer:
         opacity = ease(local/.55)
         panel.putalpha(panel.getchannel("A").point(lambda v: round(v*opacity)))
         layer.alpha_composite(panel, (40+round(20*(1-opacity)), 108))
+        if idx == 2:
+            self.fireworks(layer, local)
         d.rectangle((0, 640, W, H), fill=(8, 17, 29, 235))
         self.text(d, (40, 655), "SYNTHETIC DATA  /  2026-01-04 UTC", 24, muted)
         d.rectangle((40, 699, 1240, 703), fill="#344458")
         d.rectangle((40, 699, 40+round(1200*t/DURATION), 703), fill=accent)
         return Image.alpha_composite(bg, layer).convert("RGB")
+
+    @staticmethod
+    def fireworks(layer, local):
+        """Layer several broad, streaking fireworks into the open right skyline."""
+        import math
+        d = ImageDraw.Draw(layer)
+        shells = ((.45, 900, 280, (75, 226, 221, 255)),
+                  (1.15, 1100, 205, (255, 195, 92, 255)),
+                  (2.00, 1010, 350, (198, 165, 255, 255)),
+                  (2.85, 1160, 330, (255, 139, 163, 255)),
+                  (3.70, 870, 190, (255, 218, 129, 255)),
+                  (4.55, 1080, 265, (91, 224, 213, 255)))
+        for start, x, y, color in shells:
+            age = local-start
+            if age < 0 or age > 1.8:
+                continue
+            if age < .32:
+                progress = ease(age/.32)
+                launch_x = round(x+(1010-x)*progress)
+                launch_y = round(602+(y-602)*progress)
+                d.line((launch_x, launch_y+34, launch_x, launch_y), fill=color, width=3)
+                d.ellipse((launch_x-3, launch_y-4, launch_x+3, launch_y+4),
+                          fill=(255, 246, 207, 255))
+                continue
+            flight = age-.32
+            fade = max(0, 1-flight/1.48)
+            radius = 16+145*ease(min(1, flight/.34))
+            cx = x+round(12*flight)
+            cy = y+round(38*flight*flight)
+            white = (255, 250, 220, round(255*fade))
+            glow = tuple((*color[:3], round(210*fade)))
+            for ray in range(32):
+                angle = 2*math.pi*ray/32
+                length = radius*(.65+((ray*37)%35)/100)
+                bend = flight*flight*20
+                x1 = round(cx+math.cos(angle)*radius*.2)
+                y1 = round(cy+math.sin(angle)*radius*.2)
+                x2 = round(cx+math.cos(angle)*length+math.sin(angle)*bend)
+                y2 = round(cy+math.sin(angle)*length+bend)
+                d.line((x1,y1,x2,y2), fill=glow, width=3 if ray%3==0 else 2)
+                tip = max(2, round(5*fade))
+                d.ellipse((x2-tip,y2-tip,x2+tip,y2+tip), fill=white if ray%4==0 else glow)
+            core = max(2, round(15*(1-min(1,flight/.7))*fade))
+            if core:
+                d.ellipse((cx-core,cy-core,cx+core,cy+core), fill=white)
 
 
 def render(audio_source, output):
