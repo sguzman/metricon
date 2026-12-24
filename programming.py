@@ -1,10 +1,11 @@
 """Offline editorial planning for fictional channels. No network or publishing."""
 import argparse
 import hashlib
+import html
 import json
 import math
 import statistics
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from metricon import COHORTS, fixture, utc, validate
@@ -12,6 +13,24 @@ from metricon import COHORTS, fixture, utc, validate
 SUB_BOUNDS = (1_000, 10_000, 100_000, 1_000_000, 10_000_000)
 VIEW_BOUNDS = (100_000, 1_000_000, 10_000_000, 100_000_000, 1_000_000_000)
 COOLDOWN_DAYS = 7
+
+
+def season_fixture():
+    """A synthetic 60-channel season for exercising the full watchlist size."""
+    rows = []
+    start = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    for day in range(4):
+        stamp = (start + timedelta(days=day)).isoformat().replace("+00:00", "Z")
+        for c, cohort in enumerate(COHORTS):
+            for n in range(20):
+                band = n % 6
+                base = (950, 9_500, 95_000, 950_000, 9_500_000, 12_000_000)[band]
+                subs = None if n == 19 else base + day * (30, 300, 3000, 30000, 300000, 400000)[band]
+                views = (n + 1) * (c + 1) * 125_000 + day * (n + 1) * (c + 1) * 125
+                rows.append(dict(kind="channel", id=f"fiction-channel-{c}-{n}",
+                                 cohort=cohort, observed_at=stamp,
+                                 counts=dict(subscribers=subs, views=views, videos=10+n+day)))
+    return dict(schema_version=1, mode="fictional_fixture", observations=rows)
 
 
 def tier(value, bounds):
@@ -136,8 +155,8 @@ def rotate(catalog, channels, last_featured, as_of, per_community=1):
             weight = relevance * (3 if age is None else 1 + min(age, 30)/30)
             bits = hashlib.sha256(f"{day}|{cohort}|{ident}".encode()).digest()
             u = (int.from_bytes(bits[:8], "big") + 1) / (2**64 + 1)
-            pool.append((-math.log(u)/weight, ident))
-        picks[cohort] = [ident for _, ident in sorted(pool)[:per_community]]
+            pool.append((0 if age is None else 1, -math.log(u)/weight, ident))
+        picks[cohort] = [ident for _, _, ident in sorted(pool)[:per_community]]
     return picks
 
 
@@ -157,10 +176,55 @@ def report(doc, as_of, last_featured=None):
                                      for i, r in channels.items()})
 
 
+def html_preview(result):
+    """A self-contained, accessible review page for the fictional report."""
+    def esc(value):
+        return html.escape(str(value), quote=True)
+
+    labels = ("Gaming and creative challenges", "Science, technology and education",
+              "Animation and independent storytelling")
+    parts = ['<!doctype html><html lang="en"><meta charset="utf-8">',
+             '<meta name="viewport" content="width=device-width,initial-scale=1">',
+             '<title>Metricon fictional programming</title>',
+             '<style>body{background:#101826;color:#f5f3eb;font:16px system-ui;'
+             'max-width:900px;margin:auto;padding:24px}section{background:#1b2838;'
+             'padding:18px;margin:16px 0;border-radius:10px}h2{color:#43d9cf}'
+             'table{border-collapse:collapse;width:100%}td,th{text-align:left;'
+             'padding:6px;border-bottom:1px solid #425266}small{color:#a6b4c7}</style>',
+             '<h1>Community programming</h1><p>FICTIONAL DATA · ' + esc(result["as_of"]) + '</p>',
+             '<p>Selected watchlists only. Counts do not represent unique viewers.</p>']
+    for label, comparison in zip(labels, result["communities"]):
+        cohort = comparison["cohort"]
+        parts.append('<section><h2>' + esc(label) + '</h2><p>' +
+                     esc(comparison["eligible"]) + ' eligible of ' +
+                     esc(comparison["observed"]) + ' observed channels · median daily views added ' +
+                     esc(comparison["median_daily_views"]) + '</p><p>Rotation candidate: ' +
+                     esc(", ".join(result["rotation_candidates"][cohort]) or "No eligible slot") + '</p>')
+        for metric, title in (("subscribers", "Subscribers"), ("lifetime_views", "Lifetime views"),
+                              ("daily_views", "24-hour view growth")):
+            parts.append('<h3>' + title + '</h3><table><thead><tr><th>Rank</th>'
+                         '<th>Fictional channel</th><th>Count</th></tr></thead><tbody>')
+            for row in result["leaderboards"][cohort][metric][:5]:
+                parts.append('<tr><td>' + esc(row["rank"]) + '</td><td>' +
+                             esc(row["channel"]) + '</td><td>' + esc(f'{row["value"]:,}') + '</td></tr>')
+            parts.append('</tbody></table>')
+        parts.append('</section>')
+    parts.append('<section><h2>Confirmed subscriber milestones</h2><ul>')
+    for ident, level in result["subscriber_levels"].items():
+        for event in level["milestones"]:
+            parts.append('<li>' + esc(ident) + ' · level ' + esc(event["from_level"]) +
+                         ' → ' + esc(event["to_level"]) + ' · ' + esc(event["date"]) + '</li>')
+    parts.append('</ul></section></html>')
+    return "".join(parts)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--as-of", default="2026-01-04T00:00:00Z")
     parser.add_argument("--ledger", type=Path)
+    parser.add_argument("--season", action="store_true", help="use the 60-channel fictional season")
+    parser.add_argument("--html", action="store_true", help="print a standalone review page")
     args = parser.parse_args()
     ledger = json.loads(args.ledger.read_text()) if args.ledger else {}
-    print(json.dumps(report(fixture(), args.as_of, ledger), indent=2, sort_keys=True))
+    result = report(season_fixture() if args.season else fixture(), args.as_of, ledger)
+    print(html_preview(result) if args.html else json.dumps(result, indent=2, sort_keys=True))
