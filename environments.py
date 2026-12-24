@@ -118,12 +118,12 @@ class Morning:
         # Walk along one clear paved lane. Feet stay on the same ground
         # line and never enter the foreground flower beds.
         foreground = scene.copy()
-        for name, start, speed, ground in (("walker-right", 82, 8, 270),
-                                          ("walker-left", 558, -8, 276),
-                                          ("walker-right", 160, 5, 282)):
+        for name, start, speed, ground in (("walker-right", 105, 7.7, 276),
+                                          ("walker-left", 535, -7.7, 286),
+                                          ("walker-right", 160, 5, 296)):
             x = round(start + speed * max(0, min(t, 51)))
             direction = "right" if speed > 0 else "left"
-            phase = (int(t * 5) + start) % 4
-            place(scene, f"walk-{direction}-{phase}", (x - 8, ground - 25), (16, 25))
+            phase = (int(t * 3) + int(start)) % 4
+            place(scene, f"walk-{direction}-{phase}", (x - 13, ground - 40), (26, 40))
         scene.paste(foreground, (0, 0), plaza_foreground())
         return scene

@@ -18,8 +18,9 @@ class SceneDepthTests(unittest.TestCase):
         for call in place.call_args_list:
             _, name, (x, y), (width, height) = call.args
             self.assertTrue(name.startswith(("walk-left-", "walk-right-")))
-            self.assertIn(y + height, (270, 276, 282))
-            self.assertGreaterEqual(x, 70)
+            self.assertIn(y + height, (276, 286, 296))
+            self.assertEqual(height, 40)
+            self.assertGreaterEqual(x, 85)
             self.assertLessEqual(x + width, 570)
 
     def test_walk_cycle_changes_pose_on_fixed_ground(self):
@@ -27,7 +28,7 @@ class SceneDepthTests(unittest.TestCase):
             Morning().draw(10)
             first = place.call_args_list[0].args
             place.reset_mock()
-            Morning().draw(10.2)
+            Morning().draw(10.34)
             second = place.call_args_list[0].args
         self.assertNotEqual(first[1], second[1])
         self.assertEqual(first[2][1], second[2][1])
