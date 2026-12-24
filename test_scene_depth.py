@@ -40,6 +40,19 @@ class SceneDepthTests(unittest.TestCase):
             self.assertEqual(scene.draw(12).tobytes(), scene.draw(12).tobytes())
             self.assertNotEqual(scene.draw(12).tobytes(), scene.draw(12.5).tobytes())
 
+    def test_clouds_move_without_changing_ground_or_lights(self):
+        from ambient import drift_painted_sky
+        from art_assets import image_asset
+        for kind, plate, light in (("dusk", "coast-dusk.png", (580, 150)),
+                                   ("night", "city-night.png", (530, 23))):
+            original = image_asset("scenes/" + plate).copy()
+            moved = original.copy()
+            drift_painted_sky(moved, 40, kind)
+            self.assertNotEqual(original.tobytes(), moved.tobytes())
+            self.assertEqual(original.getpixel(light), moved.getpixel(light))
+            self.assertEqual(original.crop((0, 190, 640, 360)).tobytes(),
+                             moved.crop((0, 190, 640, 360)).tobytes())
+
     def test_boats_keep_fixed_waterlines(self):
         with patch("environments.place") as place:
             Coast().draw(10)

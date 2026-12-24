@@ -3,7 +3,7 @@ from functools import lru_cache
 import math
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 from art_assets import image_asset
 
 
@@ -104,13 +104,77 @@ def drift_plaza_sky(scene, t):
     scene.paste(Image.fromarray(pixels))
 
 
+
+@lru_cache(maxsize=2)
+def painted_sky(kind):
+    """Prepare the existing painted sky for horizontal cloud motion."""
+    scene = {"dusk": "coast-dusk.png", "night": "city-night.png"}[kind]
+    rgb = np.asarray(image_asset("scenes/" + scene))[:, :, :3]
+    r, g, b = rgb.astype(np.int16).transpose(2, 0, 1)
+    outlines = {
+        "dusk": [(190, 0), (205, 43), (230, 66), (275, 94), (325, 119),
+                 (390, 143), (470, 159), (540, 174), (640, 178)],
+        "night": [(0, 50), (65, 44), (80, 25), (110, 38), (145, 27),
+                  (180, 49), (208, 36), (235, 13), (252, 0), (270, 38),
+                  (300, 29), (330, 48), (360, 36), (390, 49), (410, 21),
+                  (430, 29), (450, 52), (480, 34), (505, 44), (530, 32),
+                  (555, 22), (585, 37), (615, 25), (640, 34)],
+    }
+    shape = Image.new("L", (640, 360))
+    line = outlines[kind]
+    ImageDraw.Draw(shape).polygon([(line[0][0], 0), (640, 0), *reversed(line)], fill=255)
+    lights = {"dusk": (560, 133, 598, 166), "night": (509, 3, 552, 43)}
+    ImageDraw.Draw(shape).ellipse(lights[kind], fill=0)
+    color = ((r > g * .92) & (b > g * .72) & (r > 60)) if kind == "dusk" else ((b > g * 1.08) & (b > r * 1.15) & (r < 125))
+    mask = (np.asarray(shape) > 0) & color
+    # A low-frequency estimate compensates for the sunset's horizontal
+    # gradient as painted pixels move. Buildings and the sun stay untouched.
+    weighted = Image.fromarray((rgb * mask[:, :, None]).astype(np.uint8))
+    weight = Image.fromarray(mask.astype(np.uint8) * 255)
+    blur = np.asarray(weighted.filter(ImageFilter.GaussianBlur(24))).astype(float)
+    denom = np.asarray(weight.filter(ImageFilter.GaussianBlur(24))).astype(float) / 255
+    base = blur / np.maximum(denom[:, :, None], .01)
+    return rgb, mask, base
+
+
+@lru_cache(maxsize=2)
+def painted_cloud_layer(kind):
+    rgb, mask, base = painted_sky(kind)
+    # Fade the moving layer out near rooflines, the sun and the moon.
+    inset = Image.fromarray(mask.astype(np.uint8) * 255)
+    inset = inset.filter(ImageFilter.MinFilter(13)).filter(ImageFilter.GaussianBlur(3))
+    edge = np.asarray(inset).astype(float) / 255 * mask
+    residual = rgb.astype(float) - base
+    brightness = residual[:, :, 0] * .30 + residual[:, :, 1] * .55 + residual[:, :, 2] * .15
+    strength = np.clip((brightness - 4) / 14, 0, 1) * edge
+    cloud = residual * strength[:, :, None]
+    return rgb.astype(float), cloud, edge
+
+
+def drift_painted_sky(scene, t, kind):
+    rgb, cloud, edge = painted_cloud_layer(kind)
+    shift = int(t * (0.85 if kind == "dusk" else 0.55))
+    if not shift:
+        return
+    shift = min(shift, 639)
+    moved = np.zeros_like(cloud)
+    moved[:, shift:] = cloud[:, :-shift]
+    # Only move cloud highlights. Keep the original skyline and sky gradient.
+    result = rgb - cloud + moved * edge[:, :, None]
+    pixels = np.array(scene)
+    pixels[:, :, :3] = np.clip(result, 0, 255).astype(np.uint8)
+    scene.paste(Image.fromarray(pixels))
+
+
 def sky_motion(scene, t, kind):
     cloud = {"night": "cloud-night", "dusk": "cloud-dusk", "day": "cloud-day", "plaza": "cloud-day"}[kind]
     layer = Image.new("RGBA", scene.size)
     if kind == "plaza":
         drift_plaza_sky(scene, t)
-    # The plaza uses its own slowly drifting painted sky.
-    clouds = () if kind == "plaza" else ((30, 2, 5.2, 100, 28),
+    elif kind in ("dusk", "night"):
+        drift_painted_sky(scene, t, kind)
+    # These scenes drift their painted clouds behind the fixed skyline.
+    clouds = () if kind in ("plaza", "dusk", "night") else ((30, 2, 5.2, 100, 28),
                                          (355, 15, 3.8, 78, 23),
                                          (560, 4, 4.6, 86, 24))
     for offset, y, speed, width, height in clouds:
