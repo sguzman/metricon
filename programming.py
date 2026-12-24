@@ -132,7 +132,7 @@ def compare_communities(channels):
     return result
 
 
-def rotate(catalog, channels, last_featured, as_of, per_community=1):
+def rotate(catalog, channels, last_featured, as_of, per_community=1, feature_counts=None):
     """Deterministic weighted sampling without replacement for editorial candidates.
     The caller records a feature only after it is actually used.
     """
@@ -159,7 +159,10 @@ def rotate(catalog, channels, last_featured, as_of, per_community=1):
             weight = relevance * (3 if age is None else 1 + min(age, 30)/30)
             bits = hashlib.sha256(f"{day}|{cohort}|{ident}".encode()).digest()
             u = (int.from_bytes(bits[:8], "big") + 1) / (2**64 + 1)
-            pool.append((0 if age is None else 1, -math.log(u)/weight, ident))
+            count = (feature_counts or {}).get(ident, 0 if age is None else 1)
+            if type(count) is not int or count < 0 or (count == 0) != (age is None):
+                raise ValueError("feature count and last-featured timestamp disagree")
+            pool.append((count, -math.log(u)/weight, ident))
         picks[cohort] = [ident for _, _, ident in sorted(pool)[:per_community]]
     return picks
 
