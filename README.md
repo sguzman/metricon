@@ -8,6 +8,8 @@ Metricon is the engineering and editorial repository behind a proposed, separate
 
 - [Project charter](docs/charter.md)
 - [Editorial programming and visual identity](docs/editorial-brand.md)
+- [Community landscape research](docs/community-landscape.md)
+- [Community candidate review list](docs/community-candidates.md)
 - [Data feasibility and policy gates](docs/data-policy.md)
 - [Campaign roadmap](docs/roadmap.md)
 - [Prior work and research reuse](docs/prior-work.md)
