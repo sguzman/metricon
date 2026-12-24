@@ -1,5 +1,7 @@
 """Render a fictional community leaderboard and subscriber milestone segment."""
 import argparse
+import base64
+from io import BytesIO
 import json
 import os
 import subprocess
@@ -15,6 +17,20 @@ from programming import fixture_catalog, report, season_fixture
 W, H, FPS, DURATION = 1280, 720, 30, 32
 FONT_DIR = Path(os.environ.get("METRICON_FONT_DIR", "/usr/share/fonts/truetype/dejavu"))
 NOW = "2026-01-04T00:00:00Z"
+ASSET_DIR = Path(__file__).resolve().parent / "assets" / "fireworks"
+def load_firework_frames():
+    frames = []
+    for i in range(10):
+        encoded = ASSET_DIR / f"frame-{i:02d}.png.b64"
+        if encoded.exists():
+            source = BytesIO(base64.b64decode(encoded.read_bytes(), validate=True))
+        else:
+            source = ASSET_DIR / f"frame-{i:02d}.png"
+        frames.append(Image.open(source).convert("RGBA"))
+    return frames
+
+
+FIREWORK_FRAMES = load_firework_frames()
 BEATS = ((0, 6, "Community briefing"), (6, 17, "Community leaderboard"),
          (17, 25, "Subscriber level-up"), (25, 32, "Sources and scope"))
 
@@ -123,48 +139,33 @@ class Renderer:
 
     @staticmethod
     def fireworks(layer, local):
-        """Layer several broad, streaking fireworks into the open right skyline."""
-        import math
-        d = ImageDraw.Draw(layer)
-        shells = ((.45, 900, 280, (75, 226, 221, 255)),
-                  (1.15, 1100, 205, (255, 195, 92, 255)),
-                  (2.00, 1010, 350, (198, 165, 255, 255)),
-                  (2.85, 1160, 330, (255, 139, 163, 255)),
-                  (3.70, 870, 190, (255, 218, 129, 255)),
-                  (4.55, 1080, 265, (91, 224, 213, 255)))
-        for start, x, y, color in shells:
+        """Animate generated transparent pixel-art sprites across the skyline."""
+        shells = ((.42, 925, 270, 0), (.98, 1115, 185, 5),
+                  (1.60, 1035, 355, 0), (2.22, 1195, 275, 5),
+                  (2.86, 890, 190, 0), (3.50, 1070, 285, 5),
+                  (4.12, 1200, 180, 0), (4.66, 965, 340, 5))
+        for start, x, y, row in shells:
             age = local-start
             if age < 0 or age > 1.8:
                 continue
-            if age < .32:
-                progress = ease(age/.32)
-                launch_x = round(x+(1010-x)*progress)
-                launch_y = round(602+(y-602)*progress)
-                d.line((launch_x, launch_y+34, launch_x, launch_y), fill=color, width=3)
-                d.ellipse((launch_x-3, launch_y-4, launch_x+3, launch_y+4),
-                          fill=(255, 246, 207, 255))
-                continue
-            flight = age-.32
-            fade = max(0, 1-flight/1.48)
-            radius = 16+145*ease(min(1, flight/.34))
-            cx = x+round(12*flight)
-            cy = y+round(38*flight*flight)
-            white = (255, 250, 220, round(255*fade))
-            glow = tuple((*color[:3], round(210*fade)))
-            for ray in range(32):
-                angle = 2*math.pi*ray/32
-                length = radius*(.65+((ray*37)%35)/100)
-                bend = flight*flight*20
-                x1 = round(cx+math.cos(angle)*radius*.2)
-                y1 = round(cy+math.sin(angle)*radius*.2)
-                x2 = round(cx+math.cos(angle)*length+math.sin(angle)*bend)
-                y2 = round(cy+math.sin(angle)*length+bend)
-                d.line((x1,y1,x2,y2), fill=glow, width=3 if ray%3==0 else 2)
-                tip = max(2, round(5*fade))
-                d.ellipse((x2-tip,y2-tip,x2+tip,y2+tip), fill=white if ray%4==0 else glow)
-            core = max(2, round(15*(1-min(1,flight/.7))*fade))
-            if core:
-                d.ellipse((cx-core,cy-core,cx+core,cy+core), fill=white)
+            if age < .30:
+                frame, width, height = 0, 132, 176
+                progress = ease(age/.30)
+                cy = round(612+(y-612)*progress)
+                opacity = 1
+            elif age < .52:
+                frame, width, height, cy, opacity = 1, 190, 160, y, 1
+            elif age < .78:
+                frame, width, height, cy, opacity = 2, 290, 240, y, 1
+            elif age < 1.25:
+                frame, width, height, cy, opacity = 3, 430, 358, y, 1
+            else:
+                frame, width, height, cy = 4, 430, 358, y
+                opacity = max(0, 1-(age-1.25)/.55)
+            sprite = FIREWORK_FRAMES[row+frame].resize((width, height), Image.Resampling.NEAREST)
+            if opacity < 1:
+                sprite.putalpha(sprite.getchannel("A").point(lambda a: round(a*opacity)))
+            layer.alpha_composite(sprite, (round(x-width/2), round(cy-height/2)))
 
 
 def render(audio_source, output):
