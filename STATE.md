@@ -160,3 +160,23 @@ GitHub. Full CI for these changes remains unconfirmed.
 Next offline work: integrate the chart and milestone segments into the existing
 episode templates, and continue balanced candidate curation. No live data,
 uploads or scheduling enabled.
+
+## 2026-12-24 — Level-up animation and expanded community map
+
+Added a brief pixel confetti and pop animation to the confirmed subscriber
+level-up. Rendered and decoded the updated 32-second Charts video; the
+celebration is visible in the encoded frame. Replaced the saved review video.
+Full targeted local suite passed: 60 tests.
+
+Added docs/community-landscape.md based on recent YouTube Culture & Trends
+reports. It maps gaming/creative play, science/learning, making/craft,
+animation, fandom/video essays, music and sports creator culture. It separates
+stable primary cohorts from temporary trend clusters. Added nine further
+research candidates, for 24 candidate examples total, and linked both
+community research documents from README. Candidate review remains open.
+No live channel metrics gathered and none of these channels are enrolled.
+
+The six-week fictional coverage simulation and Charts video remain verified.
+Full remote CI for the latest commits is not confirmed. Next: expand smaller
+creator nominations, refine cohort/tag assignments, and connect simulated
+coverage history to the editorial planning interface.
