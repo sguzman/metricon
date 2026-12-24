@@ -97,3 +97,27 @@ analysis, editorial drafts and forecast evaluation. No yt-dlp, live API
 requests, uploads or publication were used. Google approval remains pending.
 Reproduce with the existing `metricon.py`, `editorial.py`, `living.py` and
 `living_more.py` commands in the Nix development shell.
+
+
+## 2026-12-23 — Community programming prototype
+
+Owner accepted the fictional video direction and requested relevance-weighted
+channel rotation, community boards, community comparisons, separate subscriber
+and lifetime-view sizing, and subscriber level milestones.
+
+Implemented `programming.py`, `test_programming.py` and
+`docs/community-programming.md`. The 60-channel synthetic season exercises
+three communities of 20, separate boards, subscriber milestones and a
+relevance-weighted rotation prioritizing never-featured channels. A seven-day
+cooldown and explicit feature ledger prevent immediate repeats. Generate a
+standalone preview with `python programming.py --season --html`.
+
+54 targeted local tests passed, including full-season coverage and rotation
+without repeats. The full Nix/CI verification for these changes has not yet
+been confirmed. The proposed bands and real channel enrollment remain
+subject to owner review. No live data, upload, or scheduling enabled.
+
+Next offline work remains available. Integrate the new boards and milestone
+segments into fictional episode renders, and test the rotation ledger across
+multiple simulated weeks. Live derived metrics and retention remain subject
+to the applicable permission gate.
