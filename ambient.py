@@ -139,28 +139,48 @@ def painted_sky(kind):
 
 @lru_cache(maxsize=2)
 def painted_cloud_layer(kind):
-    rgb, mask, base = painted_sky(kind)
-    # Fade the moving layer out near rooflines, the sun and the moon.
-    inset = Image.fromarray(mask.astype(np.uint8) * 255)
-    inset = inset.filter(ImageFilter.MinFilter(13)).filter(ImageFilter.GaussianBlur(3))
+    """Separate whole cloud shapes from the painted sky, retaining the skyline."""
+    rgb, mask, _ = painted_sky(kind)
+    rgb = rgb.astype(float)
+    channel = 0 if kind == "dusk" else 2
+    baseline = np.zeros_like(rgb)
+    # Estimate the clear sky from the darker pixels in each local sky row.
+    # Interpolation follows the painted sunset gradient across the frame.
+    for y in range(180):
+        valid_x = np.flatnonzero(mask[y])
+        if not len(valid_x):
+            continue
+        anchors, colors = [], []
+        for x in range(0, 640, 12):
+            nearby = valid_x[abs(valid_x - x) <= 48]
+            if not len(nearby):
+                continue
+            samples = rgb[y, nearby]
+            level = np.percentile(samples[:, channel], 25)
+            dark = samples[abs(samples[:, channel] - level) <= 3]
+            anchors.append(x)
+            colors.append(np.median(dark, axis=0) if len(dark) else np.median(samples, axis=0))
+        if anchors:
+            for c in range(3):
+                baseline[y, :, c] = np.interp(np.arange(640), anchors, np.asarray(colors)[:, c])
+    excess = rgb[:, :, channel] - baseline[:, :, channel]
+    inset = Image.fromarray(mask.astype(np.uint8) * 255).filter(ImageFilter.MinFilter(7))
     edge = np.asarray(inset).astype(float) / 255 * mask
-    residual = rgb.astype(float) - base
-    brightness = residual[:, :, 0] * .30 + residual[:, :, 1] * .55 + residual[:, :, 2] * .15
-    strength = np.clip((brightness - 4) / 14, 0, 1) * edge
-    cloud = residual * strength[:, :, None]
-    return rgb.astype(float), cloud, edge
+    opacity = np.clip((excess - 4) / 10, 0, 1) * edge
+    cloud = (rgb - baseline) * opacity[:, :, None]
+    return rgb, cloud, mask
 
 
 def drift_painted_sky(scene, t, kind):
-    rgb, cloud, edge = painted_cloud_layer(kind)
+    rgb, cloud, mask = painted_cloud_layer(kind)
     shift = int(t * (0.85 if kind == "dusk" else 0.55))
     if not shift:
         return
     shift = min(shift, 639)
     moved = np.zeros_like(cloud)
     moved[:, shift:] = cloud[:, :-shift]
-    # Only move cloud highlights. Keep the original skyline and sky gradient.
-    result = rgb - cloud + moved * edge[:, :, None]
+    # Remove the original cloud shapes and move their full color layers.
+    result = rgb - cloud + moved * mask[:, :, None]
     pixels = np.array(scene)
     pixels[:, :, :3] = np.clip(result, 0, 255).astype(np.uint8)
     scene.paste(Image.fromarray(pixels))
