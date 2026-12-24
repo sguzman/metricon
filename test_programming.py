@@ -8,14 +8,28 @@ NOW = "2026-01-04T00:00:00Z"
 class ProgrammingTests(unittest.TestCase):
     def test_tier_boundaries(self):
         self.assertEqual([tier(n, SUB_BOUNDS) for n in (None, 0, 999, 1000, 10000, 10000000)],
-                         [None, 0, 0, 1, 2, 5])
-        self.assertEqual(tier(100000, VIEW_BOUNDS), 1)
+                         [None, 0, 3, 4, 7, 16])
+        self.assertEqual(len(SUB_BOUNDS) + 1, 20)
+        self.assertEqual(tier(100000, VIEW_BOUNDS), 3)
         with self.assertRaises(ValueError): tier(True, SUB_BOUNDS)
 
     def test_milestones(self):
         values = list(enumerate([900, 1000, None, 1000, 1100, 900, 1000, 1000]))
         self.assertEqual(milestone_events(values, SUB_BOUNDS),
-                         [dict(date=4, from_level=0, to_level=1)])
+                         [dict(date=4, from_level=3, to_level=4)])
+
+    def test_independent_measures_and_decreases(self):
+        d = fixture()
+        rows = [r for r in d["observations"] if r["id"] == "fiction-channel-0-0"]
+        rows[-1]["counts"]["views"] = 10
+        before = report(d, "2026-01-03T00:00:00Z")
+        after = report(d, NOW)
+        ident = "fiction-channel-0-0"
+        self.assertEqual(before["subscriber_levels"][ident]["level"],
+                         after["subscriber_levels"][ident]["level"])
+        self.assertLess(after["lifetime_view_bands"][ident], before["lifetime_view_bands"][ident])
+        self.assertEqual(after["channel_counts"][ident]["lifetime_views"], 10)
+        self.assertNotIn(ident, [x["channel"] for x in after["leaderboards"][COHORTS[0]]["daily_views"]])
 
     def test_initial_high_not_a_crossing(self):
         self.assertEqual(milestone_events(list(enumerate([10000, 11000])), SUB_BOUNDS), [])
