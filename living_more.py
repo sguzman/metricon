@@ -127,7 +127,7 @@ class Renderer(PulseRenderer):
         dx=st["offset"]*(-1 if self.series=="breakout" else 1)
         # Clamp to canvas, including during entry.
         if self.series=="atlas":
-            layer.alpha_composite(panel,(max(0,24+dx),100))
+            layer.alpha_composite(panel,(max(0,24+dx),242))
         else:
             layer.alpha_composite(panel,(max(0,min(W-730,s["panel_x"]+dx)),111))
         return layer

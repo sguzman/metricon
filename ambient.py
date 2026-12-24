@@ -18,12 +18,6 @@ def ambient_sprite(name, width, height, opacity=255):
 @lru_cache(maxsize=3)
 def sky_mask(kind):
     # The skyline masks keep moving sky sprites behind the buildings.
-    if kind == "juniper":
-        rgb = np.asarray(image_asset("scenes/town-morning.png"))[:, :, :3].astype(np.int16)
-        r, g, b = rgb.transpose(2, 0, 1)
-        yy, xx = np.indices((360, 640))
-        sky = (b > r * 1.15) & (b > 125) & (g > 95) & (yy < 95)
-        return Image.fromarray(sky.astype(np.uint8) * 255)
     outlines = {
         "night": [(0, 50), (65, 44), (80, 25), (110, 38), (145, 27),
                   (180, 49), (208, 36), (235, 13), (252, 0), (270, 38),
@@ -52,7 +46,7 @@ def sky_mask(kind):
 
 
 def sky_motion(scene, t, kind):
-    cloud = {"night": "cloud-night", "dusk": "cloud-dusk", "day": "cloud-day", "juniper": "cloud-day"}[kind]
+    cloud = {"night": "cloud-night", "dusk": "cloud-dusk", "day": "cloud-day"}[kind]
     layer = Image.new("RGBA", scene.size)
     # Different speeds give the clouds depth without moving the scene plate.
     for offset, y, speed, width, height in ((30, 2, 5.2, 100, 28),

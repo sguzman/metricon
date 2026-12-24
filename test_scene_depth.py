@@ -5,15 +5,18 @@ from environments import Coast, Morning
 
 
 class SceneDepthTests(unittest.TestCase):
-    def test_tram_recedes_along_track(self):
-        from environments import angled_tram
-        near, h_near, rise_near = angled_tram(240)
-        far, h_far, rise_far = angled_tram(100)
-        self.assertGreater(near.width, far.width)
-        self.assertGreater(h_near, h_far)
-        self.assertAlmostEqual(rise_near / near.width, .18, places=2)
-        self.assertAlmostEqual(rise_far / far.width, .18, places=2)
-        self.assertNotEqual(Morning().draw(15).tobytes(), Morning().draw(35).tobytes())
+    def test_tram_approaches_on_centerline(self):
+        with patch("environments.place") as place:
+            Morning().draw(5)
+            first = place.call_args_list[0].args
+            place.reset_mock()
+            Morning().draw(45)
+            last = place.call_args_list[0].args
+        self.assertEqual(first[1], "tram-front")
+        self.assertEqual(last[1], "tram-front")
+        self.assertGreater(last[3][0], first[3][0])
+        self.assertLessEqual(abs(last[2][0] + last[3][0] / 2 - 320), 1)
+        self.assertGreater(last[2][1] + last[3][1], first[2][1] + first[3][1])
 
     def test_scenes_are_deterministic_and_animated(self):
         for scene in (Coast(), Morning()):
