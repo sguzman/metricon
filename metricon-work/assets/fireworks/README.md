@@ -1,0 +1,11 @@
+# Level-up fireworks sprites
+
+The pixel-art source sheet was generated specifically for Metricon's fictional
+Charts segment. The transparent 5-column by 2-row sheet contains two color
+families across five animation stages. frame-00.png through frame-04.png
+are golden fireworks from launch to fading sparks. frame-05.png through
+frame-09.png are the turquoise and magenta variant.
+
+The PNG frames were cropped directly from the source sheet with ImageMagick.
+programming_video.py animates those supplied frames. Keep their alpha
+transparency and use nearest-neighbor scaling so the pixel edges stay crisp.
