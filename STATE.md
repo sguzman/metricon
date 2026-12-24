@@ -180,3 +180,17 @@ The six-week fictional coverage simulation and Charts video remain verified.
 Full remote CI for the latest commits is not confirmed. Next: expand smaller
 creator nominations, refine cohort/tag assignments, and connect simulated
 coverage history to the editorial planning interface.
+
+## 2026-12-24 — Fireworks level-up revision
+
+Replaced the weak confetti with a larger animated pixel fireworks display
+around the level-up badge. Rendered and decoded a frame from the updated
+32-second H.264/AAC video; visible radial fireworks occupy the open skyline.
+Three targeted local programming-video tests passed. The saved review video
+was replaced, and the renderer/test changes were pushed.
+
+Sound generation was attempted through Sound, but the tool rejected the
+settings before submitting a clip because description mode was supplied
+without a transcript. Its current instructions say not to retry after a task
+error. No fireworks sound was generated. The video retains its existing
+instrumental audio. Tell the owner clearly; do not claim a fireworks sound.
