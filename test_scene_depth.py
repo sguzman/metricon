@@ -11,6 +11,17 @@ class SceneDepthTests(unittest.TestCase):
         self.assertTrue(all(call.args[1] != "tram-front" for call in place.call_args_list))
         self.assertGreater(len(place.call_args_list), 0)
 
+    def test_walkers_stay_on_paved_ground(self):
+        with patch("environments.place") as place:
+            for t in (0, 10, 22, 35, 51):
+                Morning().draw(t)
+        for call in place.call_args_list:
+            _, name, (x, y), (width, height) = call.args
+            self.assertIn(name, ("walker-left", "walker-right"))
+            self.assertEqual(y + height, 270)
+            self.assertGreaterEqual(x, 70)
+            self.assertLessEqual(x + width, 570)
+
     def test_scenes_are_deterministic_and_animated(self):
         for scene in (Coast(), Morning()):
             self.assertEqual(scene.draw(12).tobytes(), scene.draw(12).tobytes())

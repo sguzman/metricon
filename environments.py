@@ -97,6 +97,17 @@ def plaza_light(scene, t):
     return Image.fromarray(pixels)
 
 
+@lru_cache(maxsize=1)
+def plaza_foreground():
+    mask = Image.new("L", (W, H))
+    draw = ImageDraw.Draw(mask)
+    draw.polygon([(0, 247), (37, 247), (55, 270), (86, 285), (145, 301),
+                  (236, 338), (260, 359), (0, 359)], fill=255)
+    draw.polygon([(639, 247), (603, 247), (585, 270), (554, 285), (495, 301),
+                  (404, 338), (380, 359), (639, 359)], fill=255)
+    return mask
+
+
 class Morning:
     def draw(self, t: float) -> Image.Image:
         scene = image_asset("scenes/juniper-square.png").copy()
@@ -104,15 +115,12 @@ class Morning:
         scene = fountain_motion(scene, t)
         scene = plaza_light(scene, t)
 
-        # Visitors cross the open square in front of the fountain.
-        for name, phase, side in (("walker-front", .08, -1), ("walker-back", .20, 1),
-                                  ("walker-front", .40, 1)):
-            u = min(.99, t / 80 + phase)
-            depth = (1 - u) ** 2 if name == "walker-back" else u ** 2
-            foot = round(245 + 145 * depth)
-            x = round(320 + side * (65 + 320 * depth))
-            height = max(9, round(12 + 48 * depth))
-            width = max(4, round(height * .43))
-            if -width < x < W + width and foot - height < H:
-                place(scene, name, (x - width // 2, foot - height), (width, height))
+        # Walk along one clear paved lane. Feet stay on the same ground
+        # line and never enter the foreground flower beds.
+        foreground = scene.copy()
+        for name, start, speed in (("walker-right", 82, 8), ("walker-left", 558, -8),
+                                   ("walker-right", 160, 5)):
+            x = round(start + speed * max(0, min(t, 51)))
+            place(scene, name, (x - 6, 270 - 24), (12, 24))
+        scene.paste(foreground, (0, 0), plaza_foreground())
         return scene
