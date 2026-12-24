@@ -43,3 +43,11 @@ fallback. The three environment renderers use generated scene and sprite art;
 exact data layers. Review current video outputs against `qa.json` and the
 preview frames. Publication remains disabled pending human review and any
 external API approval.
+# Scene motion and placement
+
+The city uses left-facing cars moving left and places metro wheels on the
+viaduct surface. The morning tram follows the perspective of the tracks.
+Generated cloud sprites drift behind skyline masks, and two generated gull
+poses alternate in flight. Night scenes vary the brightness of existing warm
+window pixels independently by facade. The level-up text is centered within
+the painted badge's clear interior.

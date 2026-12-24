@@ -99,18 +99,15 @@ class Renderer:
         elif idx == 2:
             event = self.data["milestone"]
             self.text(p, (28, 106), short(event["channel"]), 38, bold=True)
-            progress = min(1, max(0, (local-.5)/1.5))
-            pop = 1 + .14 * max(0, 1-abs(progress-.48)/.52)
             label = f'LEVEL {event["to_level"]}'
-            font = self.fonts[48, True]
-            badge_w = round(620*pop)
-            badge_h = round(174*pop)
-            badge = image_asset("ui/level-up-badge.png").resize((badge_w,badge_h),Image.Resampling.NEAREST)
-            panel.alpha_composite(badge,(22,148))
-            p.text((55, 175), label, font=font, fill=accent)
-            p.text((55, 226), "LEVEL UP!", font=font, fill=accent)
-            self.text(p, (28, 352), f'{event["subscribers"]:,} subscribers', 32)
-            self.text(p, (28, 410), "Confirmed on two observations", 28, muted)
+            font = self.fonts[32, True]
+            badge = image_asset("ui/level-up-badge.png").resize((620,205),Image.Resampling.NEAREST)
+            panel.alpha_composite(badge,(22,133))
+            # Center both lines inside the painted frame's clear interior.
+            p.text((332, 221), label, font=font, fill=accent, anchor="mm")
+            p.text((332, 256), "LEVEL UP!", font=font, fill=accent, anchor="mm")
+            self.text(p, (28, 350), f'{event["subscribers"]:,} subscribers', 32)
+            self.text(p, (28, 405), "Confirmed on two observations", 28, muted)
             self.text(p, (28, 457), "Subscriber level only", 24, muted)
         else:
             for i, line in enumerate(("Source: synthetic observations", "Selected sample, 20 channels",
