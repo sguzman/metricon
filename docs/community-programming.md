@@ -106,3 +106,17 @@ size-band growth, The Charts can show scoped boards, and subscriber milestones
 can become short recurring segments. The Forecast remains subject to
 validation and rights review. Deep Current remains a parked longer format.
 Avoid promising a showcase for every channel on a fixed schedule.
+
+## Six-week simulation and video
+
+Run `python season_simulation.py` to simulate 42 days of fictional coverage.
+The simulation keeps feature counts and last-featured timestamps. It prioritizes
+less-featured eligible channels, then weights relevance within that group.
+The ledger assumes every selected candidate is used. Actual editorial choices
+can change coverage. Cooldowns still apply.
+
+Run `python programming_video.py --audio-source existing-cleared-audio.mp4 output`
+to render a fictional chart and subscriber-level segment. The renderer reuses
+an existing audio track. Supply only audio cleared for the intended use.
+The chart and milestone are sourced from the same fictional community.
+Candidate research is recorded in [community-candidates.md](community-candidates.md).
