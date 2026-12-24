@@ -10,7 +10,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 from city import City
-from art_assets import image_asset
+from art_assets import image_asset, framed_panel
 from editorial import generate, canonical, LABELS
 from produce import probe, run
 from soundscape import write
@@ -73,13 +73,12 @@ class Renderer:
         self.text(d,(57,58),"YOUTUBE CONDITIONS / FICTIONAL",17,MUTED)
         self.text(d,(1240,24),FEED+"  /  21:40",28,WHITE,True,"ra")
         self.text(d,(1240,60),"RAIN  •  SIMULATED CITY FEED",18,MUTED,False,"ra")
-        self.text(d,(38,664),"SYNTHETIC WATCHLIST  /  "+data["as_of"].replace("T"," ").replace("Z"," UTC"),22,MUTED)
+        self.text(d,(38,664),"FICTIONAL  /  "+data["as_of"][:10]+" UTC",22,MUTED)
         self.text(d,(1240,664),f"{idx+1:02d} / 04",23,WHITE,True,"ra")
         d.rectangle((38,704,1242,709),fill=(66,87,104,255))
         d.rectangle((38,704,38+round(1204*t/DURATION),709),fill=ACCENT)
         # Content module never occupies the whole picture.
-        panel=Image.new("RGBA",(730,510),(10,22,35,219))
-        panel.alpha_composite(image_asset("ui/panel-frame.png").resize((730,510),Image.Resampling.NEAREST))
+        panel=Image.new("RGBA",(730,510))
         p=ImageDraw.Draw(panel)
         p.rectangle((22,24,26,66),fill=ACCENT)
         self.text(p,(43,22),st["title"],34,WHITE,True)
@@ -116,6 +115,7 @@ class Renderer:
                   (380,"No forecast or causal claim.",26,WHITE),
                   (447,"City, time and weather are simulated.",23,MUTED)):
                 self.text(p,(32,y),s,size,color)
+        panel=framed_panel(panel,(10,22,35,219))
         panel.putalpha(panel.getchannel("A").point(lambda x:round(x*st["opacity"])))
         layer.alpha_composite(panel,(40+st["dx"],111))
         # Small persistent scene label, right side unobstructed.

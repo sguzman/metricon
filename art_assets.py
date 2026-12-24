@@ -35,6 +35,17 @@ def place(scene: Image.Image, name: str, xy: tuple[int, int], size: tuple[int, i
     scene.paste(image, xy, image)
 
 
+def framed_panel(content: Image.Image, background: tuple[int, int, int, int]) -> Image.Image:
+    """Keep all content inside the painted frame's reserved border."""
+    width, height = content.size
+    panel = Image.new("RGBA", content.size, background)
+    panel.alpha_composite(image_asset("ui/panel-frame.png").resize(content.size, Image.Resampling.NEAREST))
+    inset = (round(width * .88), round(height * .88))
+    panel.alpha_composite(content.resize(inset, Image.Resampling.LANCZOS),
+                          ((width - inset[0]) // 2, (height - inset[1]) // 2))
+    return panel
+
+
 @lru_cache(maxsize=8)
 def png_data_uri(relative: str) -> str:
     buffer = BytesIO()

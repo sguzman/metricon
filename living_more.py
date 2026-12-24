@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw
 from editorial import generate, canonical
 from living import Renderer as PulseRenderer, W,H,FPS,WHITE,MUTED,ease
 from environments import Coast,Morning
-from art_assets import image_asset
+from art_assets import image_asset, framed_panel
 from produce import probe
 from soundscape import write
 
@@ -59,12 +59,11 @@ class Renderer(PulseRenderer):
         self.text(d,(57,58),"YOUTUBE CONDITIONS / FICTIONAL",17,MUTED)
         self.text(d,(1240,24),s["city"]+"  /  "+s["clock"],28,WHITE,True,"ra")
         self.text(d,(1240,60),s["weather"]+"  •  SIMULATED CITY FEED",18,MUTED,False,"ra")
-        self.text(d,(38,664),"SYNTHETIC WATCHLIST  /  "+v["as_of"].replace("T"," ").replace("Z"," UTC"),22,MUTED)
+        self.text(d,(38,664),"FICTIONAL  /  "+v["as_of"][:10]+" UTC",22,MUTED)
         self.text(d,(1240,664),f"{idx+1:02d} / 04",23,WHITE,True,"ra")
         d.rectangle((38,704,1242,709),fill=(66,87,104,255))
         d.rectangle((38,704,38+round(1204*t/self.duration),709),fill=accent)
-        panel=Image.new("RGBA",(730,510),(10,22,35,226))
-        panel.alpha_composite(image_asset("ui/panel-frame.png").resize((730,510),Image.Resampling.NEAREST))
+        panel=Image.new("RGBA",(730,510))
         p=ImageDraw.Draw(panel)
         p.rectangle((22,24,26,66),fill=accent)
         self.text(p,(43,22),st["title"],34,WHITE,True)
@@ -120,6 +119,7 @@ class Renderer(PulseRenderer):
                   (380,"No forecast or causal claim.",26,WHITE),
                   (447,"City, time and weather are simulated.",23,MUTED)):
                 label(32,y,copy,size,color)
+        panel=framed_panel(panel,(10,22,35,226))
         panel.putalpha(panel.getchannel("A").point(lambda x:round(x*st["opacity"])))
         dx=st["offset"]*(-1 if self.series=="breakout" else 1)
         # Clamp to canvas, including during entry.

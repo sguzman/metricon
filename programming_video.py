@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 from city import City
-from art_assets import image_asset
+from art_assets import image_asset, framed_panel
 from metricon import COHORTS
 from programming import fixture_catalog, report, season_fixture
 
@@ -73,8 +73,7 @@ class Renderer:
         self.text(d, (900, 30), "FICTIONAL DEMO", 24, muted, True)
         idx, (a, b, title) = next((i, beat) for i, beat in enumerate(BEATS)
                                   if beat[0] <= t < beat[1])
-        panel = Image.new("RGBA", (760, 500), (9, 20, 33, 235))
-        panel.alpha_composite(image_asset("ui/panel-frame.png").resize((760,500),Image.Resampling.NEAREST))
+        panel = Image.new("RGBA", (760, 500))
         p = ImageDraw.Draw(panel)
         self.text(p, (28, 20), title, 32, accent, True)
         p.line((28, 69, 730, 69), fill="#405267", width=2)
@@ -113,6 +112,7 @@ class Renderer:
             for i, line in enumerate(("Source: synthetic observations", "Selected sample, 20 channels",
                                       "Views are not unique viewers.", "No platform-wide inference.")):
                 self.text(p, (28, 110+i*70), line, 28, muted if i > 1 else "#F5F3EB")
+        panel = framed_panel(panel, (9, 20, 33, 235))
         opacity = ease(local/.55)
         panel.putalpha(panel.getchannel("A").point(lambda v: round(v*opacity)))
         layer.alpha_composite(panel, (40+round(20*(1-opacity)), 108))
