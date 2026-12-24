@@ -74,27 +74,41 @@ def leaf_light(scene, t):
     return Image.fromarray(pixels)
 
 
+@lru_cache(maxsize=96)
+def angled_tram(width):
+    source = image_asset("sprites/tram-oblique.png")
+    height = round(width * source.height / source.width)
+    tram = source.resize((width, height), Image.Resampling.NEAREST)
+    # Shear along the rails while keeping the tram's vertical edges upright.
+    rise = round(width * .18)
+    tram = tram.transform((width, height + rise), Image.Transform.AFFINE,
+                          (1, 0, 0, .18, 1, -rise), Image.Resampling.NEAREST)
+    return tram, height, rise
+
+
 class Morning:
     def draw(self, t: float) -> Image.Image:
         scene = image_asset("scenes/town-morning.png").copy()
-        sky_motion(scene, t, "day")
+        sky_motion(scene, t, "juniper")
         scene = leaf_light(scene, t)
 
-        # Track gauge grows with distance from the central vanishing point.
-        progress = min(1, max(0, t / 51))
-        foot_y = round(188 + 44 * progress ** 1.5)
-        width = max(5, round(3.0 * (foot_y - 185)))
-        height = round(width * 180 / 125)
-        place(scene, "tram-front", (320 - width // 2, foot_y - height), (width, height))
+        # A shallow oblique track recedes toward the right. The tram shrinks
+        # along the same line as the rails, with its wheel base on the track.
+        x = -180 + min(1, max(0, t / 51)) * 980
+        width = max(70, min(300, round(215 / max(.65, 1 + .0018 * x))))
+        tram, height, rise = angled_tram(width)
+        xy = (round(x - width / 2), round(331 - .18 * x - height - rise / 2))
+        scene.paste(tram, xy, tram)
 
-        # Walkers stay on the sidewalks and grow as they approach.
-        for name, phase, side in (("walker-front", .10, -1), ("walker-back", .22, 1),
-                                  ("walker-front", .38, 1)):
-            u = min(.99, t / 90 + phase)
-            depth = (1 - u) ** 2 if name == "walker-back" else u ** 2
-            foot = round(188 + 155 * depth)
-            x = round(320 + side * (10 + 405 * depth))
-            height = max(4, round(5 + 55 * depth))
-            width = max(2, round(height * .43))
-            place(scene, name, (x - width // 2, foot - height), (width, height))
+        # Pedestrians follow the far sidewalk, which also recedes rightward.
+        for name, start, speed in (("walker-right", -45, 9), ("walker-left", 690, -8),
+                                   ("walker-right", 105, 8)):
+            px = start + speed * t
+            if not -35 < px < 675:
+                continue
+            scale = 1 / max(.8, 1 + .0018 * px)
+            height = round(29 * scale)
+            width = round(height * .53)
+            foot = round(267 - .095 * px + math.sin(t * 8) * .6)
+            place(scene, name, (round(px - width / 2), foot - height), (width, height))
         return scene
