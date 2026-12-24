@@ -54,10 +54,31 @@ class Coast:
         return scene
 
 
+@lru_cache(maxsize=1)
+def sunlit_leaves():
+    base = np.asarray(image_asset("scenes/town-morning.png"))[:, :, :3].astype(np.int16)
+    r, g, b = base.transpose(2, 0, 1)
+    yy, xx = np.indices((H, W))
+    green = (g > r * 1.04) & (g > b * 1.25) & (g > 65)
+    green &= (yy < 245) & ((xx < 285) | (xx > 355))
+    ys, xs = np.nonzero(green)
+    return ys, xs, base[ys, xs]
+
+
+def leaf_light(scene, t):
+    # A breeze moves patches of sunlight across the painted leaves.
+    ys, xs, rgb = sunlit_leaves()
+    pixels = np.array(scene)
+    light = .12 * np.sin(xs * .12 + ys * .075 - t * 2.4)
+    pixels[ys, xs, :3] = np.clip(rgb * (1 + light[:, None]), 0, 255).astype(np.uint8)
+    return Image.fromarray(pixels)
+
+
 class Morning:
     def draw(self, t: float) -> Image.Image:
         scene = image_asset("scenes/town-morning.png").copy()
         sky_motion(scene, t, "day")
+        scene = leaf_light(scene, t)
 
         # Track gauge grows with distance from the central vanishing point.
         progress = min(1, max(0, t / 51))
