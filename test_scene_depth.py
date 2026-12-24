@@ -17,10 +17,20 @@ class SceneDepthTests(unittest.TestCase):
                 Morning().draw(t)
         for call in place.call_args_list:
             _, name, (x, y), (width, height) = call.args
-            self.assertIn(name, ("walker-left", "walker-right"))
+            self.assertTrue(name.startswith(("walk-left-", "walk-right-")))
             self.assertIn(y + height, (270, 276, 282))
             self.assertGreaterEqual(x, 70)
             self.assertLessEqual(x + width, 570)
+
+    def test_walk_cycle_changes_pose_on_fixed_ground(self):
+        with patch("environments.place") as place:
+            Morning().draw(10)
+            first = place.call_args_list[0].args
+            place.reset_mock()
+            Morning().draw(10.2)
+            second = place.call_args_list[0].args
+        self.assertNotEqual(first[1], second[1])
+        self.assertEqual(first[2][1], second[2][1])
 
     def test_scenes_are_deterministic_and_animated(self):
         for scene in (Coast(), Morning()):

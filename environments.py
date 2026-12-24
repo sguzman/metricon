@@ -122,6 +122,8 @@ class Morning:
                                           ("walker-left", 558, -8, 276),
                                           ("walker-right", 160, 5, 282)):
             x = round(start + speed * max(0, min(t, 51)))
-            place(scene, name, (x - 6, ground - 24), (12, 24))
+            direction = "right" if speed > 0 else "left"
+            phase = (int(t * 5) + start) % 4
+            place(scene, f"walk-{direction}-{phase}", (x - 8, ground - 25), (16, 25))
         scene.paste(foreground, (0, 0), plaza_foreground())
         return scene

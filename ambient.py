@@ -51,13 +51,69 @@ def sky_mask(kind):
     return mask
 
 
+
+@lru_cache(maxsize=1)
+def plaza_sky_texture():
+    """Separate the connected painted sky from the fixed skyline."""
+    from collections import deque
+    rgb = np.asarray(image_asset("scenes/juniper-square.png"))[:, :, :3]
+    r, g, b = rgb.astype(np.int16).transpose(2, 0, 1)
+    candidate = (((b > g + 18) & (b > r + 40) & (b > 115) & (g > 85)) |
+                 ((r > 165) & (g > 175) & (b > 185) & (b >= g) & (g >= r - 8)))
+    # Keep the roof silhouettes and blue-tiled domes fixed.
+    skyline = [(0, 59), (90, 61), (120, 65), (160, 66), (200, 60),
+               (240, 64), (285, 62), (320, 59), (330, 52), (336, 43),
+               (341, 37), (347, 32), (349, 26), (351, 26), (353, 33),
+               (360, 39), (367, 48), (372, 57), (390, 61), (415, 52),
+               (440, 55), (475, 59), (505, 59), (513, 51), (519, 44),
+               (522, 38), (525, 38), (529, 46), (535, 54), (541, 60),
+               (575, 61), (639, 58)]
+    limit = np.interp(np.arange(640), *zip(*skyline))
+    candidate &= np.arange(360)[:, None] < limit[None, :]
+    mask = np.zeros(candidate.shape, dtype=bool)
+    queue = deque((0, int(x)) for x in np.flatnonzero(candidate[0]))
+    for y, x in queue:
+        mask[y, x] = True
+    while queue:
+        y, x = queue.popleft()
+        for ny, nx in ((y-1, x), (y+1, x), (y, x-1), (y, x+1)):
+            if 0 <= ny < 90 and 0 <= nx < 640 and candidate[ny, nx] and not mask[ny, nx]:
+                mask[ny, nx] = True
+                queue.append((ny, nx))
+    # Separate the painted clouds from the blue sky. Roof pixels never
+    # enter the moving layer, even where the skyline interrupts a row.
+    cloud = mask & (r > 140) & (g > 155) & (b >= g) & (b - r < 100)
+    blue = np.zeros((90, 3), dtype=np.uint8)
+    for y in range(90):
+        samples = rgb[y, mask[y] & ~cloud[y]]
+        blue[y] = np.median(samples, axis=0) if len(samples) else (65, 155, 240)
+    return rgb, mask, cloud, blue
+
+
+def drift_plaza_sky(scene, t):
+    rgb, mask, cloud, blue = plaza_sky_texture()
+    pixels = np.array(scene)
+    ys, xs = np.nonzero(mask)
+    source_x = xs - int(t * .65)
+    valid = (source_x >= 0) & (source_x < 640)
+    source_x = np.clip(source_x, 0, 639)
+    colors = blue[ys].copy()
+    visible = valid & cloud[ys, source_x]
+    colors[visible] = rgb[ys[visible], source_x[visible]]
+    pixels[ys, xs, :3] = colors
+    scene.paste(Image.fromarray(pixels))
+
+
 def sky_motion(scene, t, kind):
     cloud = {"night": "cloud-night", "dusk": "cloud-dusk", "day": "cloud-day", "plaza": "cloud-day"}[kind]
     layer = Image.new("RGBA", scene.size)
-    # Different speeds give the clouds depth without moving the scene plate.
-    for offset, y, speed, width, height in ((30, 2, 5.2, 100, 28),
-                                          (355, 15, 3.8, 78, 23),
-                                          (560, 4, 4.6, 86, 24)):
+    if kind == "plaza":
+        drift_plaza_sky(scene, t)
+    # The plaza uses its own slowly drifting painted sky.
+    clouds = () if kind == "plaza" else ((30, 2, 5.2, 100, 28),
+                                         (355, 15, 3.8, 78, 23),
+                                         (560, 4, 4.6, 86, 24))
+    for offset, y, speed, width, height in clouds:
         x = round((offset + t * speed) % (640 + width)) - width
         layer.paste(ambient_sprite(cloud, width, height, 230), (x, y))
     # Two hand-painted wing poses alternate during each flight.
