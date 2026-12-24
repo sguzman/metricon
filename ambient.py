@@ -24,17 +24,22 @@ def sky_mask(kind):
                   (300, 29), (330, 48), (360, 36), (390, 49), (410, 21),
                   (430, 29), (450, 52), (480, 34), (505, 44), (530, 32),
                   (555, 22), (585, 37), (615, 25), (640, 34)],
-        "dusk": [(0, 0), (70, 16), (145, 32), (205, 59), (270, 75),
-                 (325, 100), (390, 115), (450, 135), (520, 145), (640, 150)],
-        "day": [(0, 0), (110, 0), (170, 27), (230, 58), (290, 92),
-                (350, 119), (405, 132), (450, 143), (480, 117),
-                (520, 75), (565, 27), (610, 0), (640, 0)],
+        "dusk": [(0, 0), (190, 0), (205, 43), (230, 66), (275, 94),
+                 (325, 119), (390, 143), (470, 159), (540, 174), (640, 178)],
+        "day": [(0, 0), (208, 0), (224, 48), (250, 94), (282, 143),
+                (320, 181), (359, 144), (390, 94), (422, 48), (437, 0), (640, 0)],
     }
     mask = Image.new("L", (640, 360))
     line = outlines[kind]
     ImageDraw.Draw(mask).polygon([(0, 0), (640, 0), *reversed(line)], fill=255)
+    if kind != "night":
+        scene = "coast-dusk.png" if kind == "dusk" else "town-morning.png"
+        rgb = np.asarray(image_asset("scenes/" + scene))[:, :, :3].astype(np.int16)
+        r, g, b = rgb[:, :, 0], rgb[:, :, 1], rgb[:, :, 2]
+        sky = ((r > 85) & (r > g * 1.08) & (b > 65)) if kind == "dusk" else ((b > r * 1.12) & (b > 110) & (g > 90))
+        mask = Image.fromarray(np.minimum(np.asarray(mask), sky.astype(np.uint8) * 255))
     # Keep the original sun or moon visible.
-    lights = {"night": (511, 5, 550, 41), "dusk": (539, 124, 585, 169),
+    lights = {"night": (511, 5, 550, 41), "dusk": (562, 135, 595, 165),
               "day": (438, 6, 478, 53)}
     ImageDraw.Draw(mask).ellipse(lights[kind], fill=0)
     return mask

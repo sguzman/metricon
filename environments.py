@@ -1,28 +1,56 @@
-"""Coastal and morning scenes composed only from generated pixel-art assets."""
-from PIL import Image
+"""Pixel-art waterfront and street scenes with depth-aware movement."""
+from functools import lru_cache
+import math
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
 from art_assets import image_asset, place
 from ambient import sky_motion
 
 W, H = 640, 360
 
 
+@lru_cache(maxsize=1)
+def water_area():
+    # Keep the shoreline, piers and foreground promenade fixed.
+    mask = Image.new("L", (W, H))
+    ImageDraw.Draw(mask).polygon([(390, 184), (639, 184), (639, 359),
+        (405, 359), (350, 331), (305, 300), (250, 269), (204, 242),
+        (180, 230), (218, 222), (270, 209), (345, 199)], fill=255)
+    mask = mask.filter(ImageFilter.MinFilter(9))
+    return np.nonzero(np.asarray(mask))
+
+
+def water_motion(scene, t):
+    """Move the painted reflections in small, depth-dependent ripples."""
+    ys, xs = water_area()
+    pixels = np.array(scene)
+    depth = np.clip((ys - 180) / 180, 0, 1)
+    displacement = np.rint((1 + 4 * depth) * np.sin(ys * .34 + xs * .025 - t * 2.1)
+                           + depth * np.sin(ys * .73 - t * 1.3)).astype(int)
+    source_x = np.clip(xs + displacement, 0, W - 1)
+    pixels[ys, xs] = pixels[ys, source_x]
+    return Image.fromarray(pixels)
+
+
 class Coast:
     def draw(self, t: float) -> Image.Image:
         scene = image_asset("scenes/coast-dusk.png").copy()
         sky_motion(scene, t, "dusk")
+        scene = water_motion(scene, t)
 
-        ferry_w, ferry_h = 112, 64
-        ferry_x = round((90 + t * 8) % (W + ferry_w)) - ferry_w
-        place(scene, "ferry", (ferry_x, 246), (ferry_w, ferry_h))
-
-        sail_w, sail_h = 58, 73
-        sail_x = round((335 - t * 4.6) % (W + sail_w)) - sail_w
-        place(scene, "sailboat", (sail_x, 242), (sail_w, sail_h))
-
-        cargo_w, cargo_h = 100, 44
-        cargo_x = round((410 + t * 6.2) % (W + cargo_w)) - cargo_w
-        place(scene, "cargo-launch", (cargo_x, 278), (cargo_w, cargo_h))
-
+        # Bow-facing boats travel out of the distance toward the viewer.
+        for name, period, phase, far_x, near_x, max_height, ratio in (
+            ("bay-ferry", 42, .18, 535, 710, 85, 140/145),
+            ("bay-sail", 47, .06, 460, 410, 86, 126/180),
+        ):
+            u = (t / period + phase) % 1
+            depth = u * u
+            foot_y = round(190 + 290 * depth)
+            x = round(far_x + (near_x - far_x) * depth)
+            height = max(3, round(3 + max_height * 1.35 * depth))
+            width = max(3, round(height * ratio))
+            place(scene, name, (x - width // 2, foot_y - height), (width, height))
         return scene
 
 
@@ -31,25 +59,21 @@ class Morning:
         scene = image_asset("scenes/town-morning.png").copy()
         sky_motion(scene, t, "day")
 
-        tram_w, tram_h = 104, 44
-        # The tram approaches from the vanishing point, growing along the rails.
-        travel = (t / 28 + .32) % 1
-        tram_scale = .22 + .95 * travel
-        tram_size = (round(tram_w * tram_scale), round(tram_h * tram_scale))
-        wheel_x = round(450 - 560 * travel)
-        wheel_y = round(145 + 218 * travel)
-        place(scene, "tram", (wheel_x - tram_size[0] // 2, wheel_y-tram_size[1]), tram_size)
+        # Track gauge grows with distance from the central vanishing point.
+        progress = min(1, max(0, t / 51))
+        foot_y = round(188 + 44 * progress ** 1.5)
+        width = max(5, round(3.0 * (foot_y - 185)))
+        height = round(width * 180 / 125)
+        place(scene, "tram-front", (320 - width // 2, foot_y - height), (width, height))
 
-        riders = (("cyclist-casual", 3.0, 0), ("cyclist-gardener", 3.6, 105),
-                  ("cyclist-delivery", 3.2, 210))
-        for name, speed, offset in riders:
-            width, height = 44, 48
-            x = 350 + round((offset + t * speed) % (300 + width)) - width
-            y = 286 - round(max(0, x - 350) * .035)
-            place(scene, name, (x, y), (width, height))
-
-        pedestrian_w, pedestrian_h = 25, 43
-        pedestrian_x = 485 + round((30 + t * 2.2) % (190 + pedestrian_w)) - pedestrian_w
-        place(scene, "pedestrian", (pedestrian_x, 297), (pedestrian_w, pedestrian_h))
-
+        # Walkers stay on the sidewalks and grow as they approach.
+        for name, phase, side in (("walker-front", .10, -1), ("walker-back", .22, 1),
+                                  ("walker-front", .38, 1)):
+            u = min(.99, t / 90 + phase)
+            depth = (1 - u) ** 2 if name == "walker-back" else u ** 2
+            foot = round(188 + 155 * depth)
+            x = round(320 + side * (10 + 405 * depth))
+            height = max(4, round(5 + 55 * depth))
+            width = max(2, round(height * .43))
+            place(scene, name, (x - width // 2, foot - height), (width, height))
         return scene

@@ -120,10 +120,16 @@ class Renderer(PulseRenderer):
                   (447,"City, time and weather are simulated.",23,MUTED)):
                 label(32,y,copy,size,color)
         panel=framed_panel(panel,(10,22,35,226))
+        if self.series=="atlas":
+            # Leave the central street and approaching tram visible.
+            panel=panel.resize((570,398),Image.Resampling.LANCZOS)
         panel.putalpha(panel.getchannel("A").point(lambda x:round(x*st["opacity"])))
         dx=st["offset"]*(-1 if self.series=="breakout" else 1)
         # Clamp to canvas, including during entry.
-        layer.alpha_composite(panel,(max(0,min(W-730,s["panel_x"]+dx)),111))
+        if self.series=="atlas":
+            layer.alpha_composite(panel,(max(0,24+dx),242))
+        else:
+            layer.alpha_composite(panel,(max(0,min(W-730,s["panel_x"]+dx)),111))
         return layer
     def motion_crop(self):
         return (800,155,1280,640) if self.series=="breakout" else (700,155,1280,680)
