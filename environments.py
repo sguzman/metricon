@@ -55,46 +55,64 @@ class Coast:
 
 
 @lru_cache(maxsize=1)
-def sunlit_leaves():
-    base = np.asarray(image_asset("scenes/town-morning.png"))[:, :, :3].astype(np.int16)
+def plaza_water():
+    base = np.asarray(image_asset("scenes/juniper-square.png"))[:, :, :3].astype(np.int16)
     r, g, b = base.transpose(2, 0, 1)
     yy, xx = np.indices((H, W))
-    green = (g > r * 1.04) & (g > b * 1.25) & (g > 65)
-    green &= (yy < 245) & ((xx < 285) | (xx > 355))
-    ys, xs = np.nonzero(green)
-    return ys, xs, base[ys, xs]
+    # Restrict motion to the painted water curtains and basin.
+    curtains = (((xx > 288) & (xx < 350) & (yy > 171) & (yy < 186)) |
+                ((xx > 262) & (xx < 374) & (yy > 190) & (yy < 219)))
+    basin = ((xx - 320) / 115) ** 2 + ((yy - 220) / 6) ** 2 < 1
+    water = ((b > r * 1.08) & (g > r * 1.05) & (g > 90)) | ((r > 175) & (g > 190) & (b > 195))
+    ys, xs = np.nonzero((curtains | basin) & water)
+    return ys, xs, basin[ys, xs]
 
 
-def leaf_light(scene, t):
-    # A breeze moves patches of sunlight across the painted leaves.
-    ys, xs, rgb = sunlit_leaves()
+def fountain_motion(scene, t):
+    ys, xs, basin = plaza_water()
     pixels = np.array(scene)
-    light = .12 * np.sin(xs * .12 + ys * .075 - t * 2.4)
+    # Highlights fall down the curtains and ripple across the basin.
+    dy = np.rint(2 * np.sin(xs * .29 + ys * .31 - t * 7))
+    dx = np.rint(3 * np.sin(ys * .8 + xs * .12 - t * 4))
+    sy = np.clip(ys + np.where(basin, 0, dy).astype(int), 0, H - 1)
+    sx = np.clip(xs + np.where(basin, dx, 0).astype(int), 0, W - 1)
+    pixels[ys, xs] = pixels[sy, sx]
+    return Image.fromarray(pixels)
+
+
+@lru_cache(maxsize=1)
+def plaza_leaves():
+    rgb = np.asarray(image_asset("scenes/juniper-square.png"))[:, :, :3].astype(np.int16)
+    r, g, b = rgb.transpose(2, 0, 1)
+    yy, xx = np.indices((H, W))
+    ys, xs = np.nonzero((g > r * 1.04) & (g > b * 1.25) & (g > 65) & ((yy < 210) | (yy > 280)))
+    return ys, xs, rgb[ys, xs]
+
+
+def plaza_light(scene, t):
+    ys, xs, rgb = plaza_leaves()
+    pixels = np.array(scene)
+    light = .10 * np.sin(xs * .12 + ys * .075 - t * 2.0)
     pixels[ys, xs, :3] = np.clip(rgb * (1 + light[:, None]), 0, 255).astype(np.uint8)
     return Image.fromarray(pixels)
 
 
 class Morning:
     def draw(self, t: float) -> Image.Image:
-        scene = image_asset("scenes/town-morning.png").copy()
-        sky_motion(scene, t, "day")
-        scene = leaf_light(scene, t)
+        scene = image_asset("scenes/juniper-square.png").copy()
+        sky_motion(scene, t, "plaza")
+        scene = fountain_motion(scene, t)
+        scene = plaza_light(scene, t)
 
-        # Track gauge grows with distance from the central vanishing point.
-        progress = min(1, max(0, t / 51))
-        foot_y = round(188 + 44 * progress ** 1.5)
-        width = max(5, round(3.0 * (foot_y - 185)))
-        height = round(width * 180 / 125)
-        place(scene, "tram-front", (320 - width // 2, foot_y - height), (width, height))
-
-        # Walkers stay on the sidewalks and grow as they approach.
-        for name, phase, side in (("walker-front", .10, -1), ("walker-back", .22, 1),
-                                  ("walker-front", .38, 1)):
-            u = min(.99, t / 90 + phase)
+        # Visitors cross the open square in front of the fountain.
+        for name, phase, side in (("walker-front", .08, -1), ("walker-back", .20, 1),
+                                  ("walker-front", .40, 1)):
+            u = min(.99, t / 80 + phase)
             depth = (1 - u) ** 2 if name == "walker-back" else u ** 2
-            foot = round(188 + 155 * depth)
-            x = round(320 + side * (10 + 405 * depth))
-            height = max(4, round(5 + 55 * depth))
-            width = max(2, round(height * .43))
-            place(scene, name, (x - width // 2, foot - height), (width, height))
+            foot = round(245 + 145 * depth)
+            x = round(320 + side * (65 + 320 * depth))
+            height = max(9, round(12 + 48 * depth))
+            width = max(4, round(height * .43))
+            if -width < x < W + width and foot - height < H:
+                place(scene, name, (x - width // 2, foot - height), (width, height))
         return scene

@@ -5,18 +5,11 @@ from environments import Coast, Morning
 
 
 class SceneDepthTests(unittest.TestCase):
-    def test_tram_approaches_on_centerline(self):
+    def test_juniper_uses_square_and_no_tram(self):
         with patch("environments.place") as place:
-            Morning().draw(5)
-            first = place.call_args_list[0].args
-            place.reset_mock()
-            Morning().draw(45)
-            last = place.call_args_list[0].args
-        self.assertEqual(first[1], "tram-front")
-        self.assertEqual(last[1], "tram-front")
-        self.assertGreater(last[3][0], first[3][0])
-        self.assertLessEqual(abs(last[2][0] + last[3][0] / 2 - 320), 1)
-        self.assertGreater(last[2][1] + last[3][1], first[2][1] + first[3][1])
+            Morning().draw(20)
+        self.assertTrue(all(call.args[1] != "tram-front" for call in place.call_args_list))
+        self.assertGreater(len(place.call_args_list), 0)
 
     def test_scenes_are_deterministic_and_animated(self):
         for scene in (Coast(), Morning()):
@@ -36,3 +29,4 @@ class SceneDepthTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
