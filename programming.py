@@ -10,8 +10,12 @@ from pathlib import Path
 
 from metricon import COHORTS, fixture, utc, validate
 
-SUB_BOUNDS = (1_000, 10_000, 100_000, 1_000_000, 10_000_000)
-VIEW_BOUNDS = (100_000, 1_000_000, 10_000_000, 100_000_000, 1_000_000_000)
+# Subscriber levels and view bands are independent editorial measures.
+SUB_BOUNDS = (100, 250, 500, 1_000, 2_500, 5_000, 10_000, 25_000, 50_000,
+              100_000, 250_000, 500_000, 1_000_000, 2_500_000, 5_000_000,
+              10_000_000, 25_000_000, 50_000_000, 100_000_000)
+VIEW_BOUNDS = (1_000, 10_000, 100_000, 1_000_000, 10_000_000, 100_000_000,
+               1_000_000_000, 10_000_000_000)
 COOLDOWN_DAYS = 7
 
 
@@ -23,10 +27,10 @@ def season_fixture():
         stamp = (start + timedelta(days=day)).isoformat().replace("+00:00", "Z")
         for c, cohort in enumerate(COHORTS):
             for n in range(20):
-                band = n % 6
-                base = (950, 9_500, 95_000, 950_000, 9_500_000, 12_000_000)[band]
-                subs = None if n == 19 else base + day * (30, 300, 3000, 30000, 300000, 400000)[band]
-                views = (n + 1) * (c + 1) * 125_000 + day * (n + 1) * (c + 1) * 125
+                base = SUB_BOUNDS[n] * 95 // 100 if n < len(SUB_BOUNDS) else 120_000_000
+                subs = None if n == 19 else base + day * max(1, base * 3 // 100)
+                view_base = 10 ** (2 + (n * 7 + c) % 9)
+                views = view_base + day * max(1, view_base // 100)
                 rows.append(dict(kind="channel", id=f"fiction-channel-{c}-{n}",
                                  cohort=cohort, observed_at=stamp,
                                  counts=dict(subscribers=subs, views=views, videos=10+n+day)))
@@ -172,8 +176,10 @@ def report(doc, as_of, last_featured=None):
                 subscriber_levels={i: dict(level=tier(r["subscribers"], SUB_BOUNDS),
                     milestones=milestone_events(r["history"], SUB_BOUNDS))
                     for i, r in channels.items()},
-                lifetime_view_tiers={i: tier(r["lifetime_views"], VIEW_BOUNDS)
-                                     for i, r in channels.items()})
+                lifetime_view_bands={i: tier(r["lifetime_views"], VIEW_BOUNDS)
+                                     for i, r in channels.items()},
+                channel_counts={i: dict(subscribers=r["subscribers"], lifetime_views=r["lifetime_views"])
+                                for i, r in channels.items()})
 
 
 def html_preview(result):
@@ -214,7 +220,17 @@ def html_preview(result):
         for event in level["milestones"]:
             parts.append('<li>' + esc(ident) + ' · level ' + esc(event["from_level"]) +
                          ' → ' + esc(event["to_level"]) + ' · ' + esc(event["date"]) + '</li>')
-    parts.append('</ul></section></html>')
+    parts.append('</ul></section><section><h2>Independent channel measures</h2>'
+                 '<table><thead><tr><th>Channel</th><th>Subscribers</th><th>Subscriber level</th>'
+                 '<th>Lifetime views</th><th>View band</th></tr></thead><tbody>')
+    for ident, counts in result["channel_counts"].items():
+        def display(value):
+            return "Unknown" if value is None else f"{value:,}"
+        parts.append('<tr><td>' + esc(ident) + '</td><td>' + esc(display(counts["subscribers"])) +
+                     '</td><td>' + esc(display(result["subscriber_levels"][ident]["level"])) +
+                     '</td><td>' + esc(display(counts["lifetime_views"])) +
+                     '</td><td>' + esc(display(result["lifetime_view_bands"][ident])) + '</td></tr>')
+    parts.append('</tbody></table></section></html>')
     return "".join(parts)
 
 
