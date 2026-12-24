@@ -21,6 +21,14 @@ def water_area():
     return np.nonzero(np.asarray(mask))
 
 
+@lru_cache(maxsize=8)
+def waterline_visibility(waterline):
+    ys, xs = water_area()
+    row = np.zeros((1, W), dtype=np.uint8)
+    row[0, xs[ys == waterline]] = 255
+    return Image.fromarray(row).resize((W, H), Image.Resampling.NEAREST)
+
+
 def water_motion(scene, t):
     """Move the painted reflections in small, depth-dependent ripples."""
     ys, xs = water_area()
@@ -39,18 +47,16 @@ class Coast:
         sky_motion(scene, t, "dusk")
         scene = water_motion(scene, t)
 
-        # Bow-facing boats travel out of the distance toward the viewer.
-        for name, period, phase, far_x, near_x, max_height, ratio in (
-            ("bay-ferry", 42, .18, 535, 710, 85, 140/145),
-            ("bay-sail", 47, .06, 460, 410, 86, 126/180),
+        # Broadside boats stay at fixed waterlines. The shoreline hides
+        # their hulls and cabins as they pass behind the waterfront.
+        for name, start_x, speed, waterline, size in (
+            ("bay-ferry-side", 170, 11, 245, (80, 29)),
+            ("bay-sail-side", 410, 7, 275, (40, 26)),
         ):
-            u = (t / period + phase) % 1
-            depth = u * u
-            foot_y = round(190 + 290 * depth)
-            x = round(far_x + (near_x - far_x) * depth)
-            height = max(3, round(3 + max_height * 1.35 * depth))
-            width = max(3, round(height * ratio))
-            place(scene, name, (x - width // 2, foot_y - height), (width, height))
+            x = round(start_x + speed * max(0, min(t, 51)))
+            previous = scene.copy()
+            place(scene, name, (x - size[0] // 2, waterline - size[1]), size)
+            scene = Image.composite(scene, previous, waterline_visibility(waterline))
         return scene
 
 
@@ -108,6 +114,24 @@ def plaza_foreground():
     return mask
 
 
+# Measured on the 640x360 plaza plate. The left bench spans y=205..227.
+# Heights are approximate because the painted scene has no camera metadata.
+BENCH_FOOT_Y = 227
+BENCH_PIXEL_HEIGHT = 22
+BENCH_BACK_HEIGHT_M = .9
+WALKER_HEIGHT_M = 1.7
+PLAZA_HORIZON_Y = 155
+WALKER_VISIBLE_FRACTION = .95
+
+
+def walker_size(ground_y):
+    """Project a standing adult from the bench's ground plane to this lane."""
+    at_bench = BENCH_PIXEL_HEIGHT * WALKER_HEIGHT_M / BENCH_BACK_HEIGHT_M
+    depth_ratio = (ground_y - PLAZA_HORIZON_Y) / (BENCH_FOOT_Y - PLAZA_HORIZON_Y)
+    height = round(at_bench * depth_ratio / WALKER_VISIBLE_FRACTION)
+    return round(height * 44 / 68), height
+
+
 class Morning:
     def draw(self, t: float) -> Image.Image:
         scene = image_asset("scenes/juniper-square.png").copy()
@@ -115,15 +139,20 @@ class Morning:
         scene = fountain_motion(scene, t)
         scene = plaza_light(scene, t)
 
-        # Walk along one clear paved lane. Feet stay on the same ground
-        # line and never enter the foreground flower beds.
+        # Level, horizontal lanes on the ground plane. Pedestrians enter
+        # and leave outside the frame, with foreground planting in front.
         foreground = scene.copy()
-        for name, start, speed, ground in (("walker-right", 105, 7.7, 276),
-                                          ("walker-left", 535, -7.7, 286),
-                                          ("walker-right", 160, 5, 296)):
+        for direction, start, speed, ground, offset in (
+            ("right", -60, 15, 266, 0),
+            ("left", 700, -15, 276, 2),
+            ("right", -300, 15, 286, 1),
+        ):
             x = round(start + speed * max(0, min(t, 51)))
-            direction = "right" if speed > 0 else "left"
-            phase = (int(t * 3) + int(start)) % 4
-            place(scene, f"walk-{direction}-{phase}", (x - 13, ground - 40), (26, 40))
+            width, height = walker_size(ground)
+            if x + width / 2 < 0 or x - width / 2 > W:
+                continue
+            phase = (int(t * 4) + offset) % 4
+            place(scene, f"walk-{direction}-{phase}",
+                  (x - width // 2, ground - height), (width, height))
         scene.paste(foreground, (0, 0), plaza_foreground())
         return scene
