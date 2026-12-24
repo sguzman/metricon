@@ -2,7 +2,7 @@
 from functools import lru_cache
 import math
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageEnhance
 from art_assets import image_asset
 
 WHEEL_CENTERS = ((29, 58), (108, 58))
@@ -38,3 +38,17 @@ def place_rolling_car(scene, name, xy, size, t, speed, offset):
     phase = round(turns * PHASES) % PHASES
     car = rolling_car(name, *size, phase)
     scene.paste(car, xy, car)
+
+
+@lru_cache(maxsize=4)
+def bicycle_sprite(name, size):
+    # Filter the fine spokes at delivery size, then keep a crisp alpha edge.
+    bike = image_asset(f"sprites/{name}.png").resize(size, Image.Resampling.LANCZOS)
+    bike = ImageEnhance.Brightness(bike).enhance(1.3)
+    bike.putalpha(bike.getchannel("A").point(lambda a: 255 if a >= 105 else 0))
+    return bike
+
+
+def place_bicycle(scene, name, xy):
+    bike = bicycle_sprite(name, (31, 33))
+    scene.paste(bike, xy, bike)

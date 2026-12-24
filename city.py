@@ -1,9 +1,10 @@
 """Animated city built from generated pixel-art scene and sprite assets."""
 from functools import lru_cache
+import math
 from PIL import Image, ImageDraw
 from art_assets import image_asset, place
 from ambient import sky_motion, window_lights
-from traffic import place_rolling_car
+from traffic import place_rolling_car, place_bicycle
 
 W, H = 640, 360
 
@@ -13,11 +14,16 @@ def train_foreground_mask():
     """Restore the near buildings and the viaduct parapet over the train."""
     mask = Image.new("L", (W, H))
     draw = ImageDraw.Draw(mask)
-    draw.polygon([(0, 100), (12, 100), (12, 80), (51, 80), (51, 95),
-                  (78, 95), (78, 104), (94, 104), (94, 117), (108, 117),
-                  (108, 124), (128, 124), (128, 152), (0, 152)], fill=255)
-    draw.polygon([(555, 125), (558, 112), (592, 112), (592, 105),
-                  (639, 105), (639, 152), (555, 152)], fill=255)
+    # Trace the separate rooftop silhouettes so the background between them
+    # stays visible when the train passes. Coordinates refer to the scene plate.
+    draw.polygon([(0, 95), (12, 95), (12, 80), (41, 80), (50, 84),
+                  (50, 102), (78, 105), (91, 107), (103, 104),
+                  (103, 152), (0, 152)], fill=255)
+    draw.polygon([(63, 95), (74, 95), (75, 103), (63, 103)], fill=255)
+    draw.polygon([(103, 124), (108, 124), (108, 120), (119, 120),
+                  (119, 126), (130, 126), (130, 152), (103, 152)], fill=255)
+    draw.polygon([(558, 116), (576, 110), (624, 110), (624, 120),
+                  (639, 120), (639, 152), (558, 152)], fill=255)
     draw.rectangle((0, 135, 639, 152), fill=255)
     draw.rectangle((128, 125, 555, 127), fill=255)
     for x in (135, 159, 182, 205, 228, 251, 274, 296, 319, 342,
@@ -39,6 +45,12 @@ class City:
         foreground = scene.copy()
         place(scene, "metro-long", (train_x, 139-train_h), (train_w, train_h))
         scene = Image.composite(foreground, scene, train_foreground_mask())
+
+        # Cyclists occupy the far lane, behind the nearer cars.
+        for name, speed, offset in (("bicycle-teal", 8, 140), ("bicycle-rust", 9.5, 510)):
+            x = W - round((offset + t * speed) % (W + 28))
+            y = 240 + round(.5 * math.sin(t * 5 + offset))
+            place_bicycle(scene, name, (x, y))
 
         # Generated car sprites cross the wet street at different intervals.
         traffic = (("car-blue", 12, 8), ("car-red-night", 17, 190),

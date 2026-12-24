@@ -44,11 +44,11 @@ def sky_motion(scene, t, kind):
     cloud = {"night": "cloud-night", "dusk": "cloud-dusk", "day": "cloud-day"}[kind]
     layer = Image.new("RGBA", scene.size)
     # Different speeds give the clouds depth without moving the scene plate.
-    for offset, y, speed, width, height in ((30, 2, 2.2, 90, 25),
-                                          (355, 15, 1.3, 68, 19),
-                                          (560, 4, 1.7, 76, 21)):
+    for offset, y, speed, width, height in ((30, 2, 5.2, 100, 28),
+                                          (355, 15, 3.8, 78, 23),
+                                          (560, 4, 4.6, 86, 24)):
         x = round((offset + t * speed) % (640 + width)) - width
-        layer.paste(ambient_sprite(cloud, width, height, 190), (x, y))
+        layer.paste(ambient_sprite(cloud, width, height, 230), (x, y))
     # Two hand-painted wing poses alternate during each flight.
     for offset, y, speed, size in ((125, 28, 11, 17), (410, 43, 8, 13),
                                     (630, 20, 10, 15)):
@@ -71,18 +71,42 @@ def night_windows():
              (275, 145, 340, 228), (355, 150, 445, 230), (485, 140, 561, 227),
              (567, 120, 640, 228))
     warm = (rgb[:, :, 0] > 115) & (rgb[:, :, 0] > rgb[:, :, 1] + 12) & (rgb[:, :, 1] > rgb[:, :, 2] + 9)
-    masks = []
+    selected = np.zeros(base.shape[:2], dtype=bool)
     for x0, y0, x1, y1 in zones:
-        masks.append(warm & (xx >= x0) & (xx < x1) & (yy >= y0) & (yy < y1))
-    return base, masks
+        selected |= warm & (xx >= x0) & (xx < x1) & (yy >= y0) & (yy < y1)
+    # Connected warm pixels form individual panes. Give each pane its own
+    # schedule so an entire facade never switches off at once.
+    remaining = set(zip(*np.nonzero(selected)))
+    ys, xs, phases, periods = [], [], [], []
+    while remaining:
+        seed = remaining.pop()
+        stack, component = [seed], [seed]
+        while stack:
+            y, x = stack.pop()
+            for neighbor in ((y-1, x), (y+1, x), (y, x-1), (y, x+1)):
+                if neighbor in remaining:
+                    remaining.remove(neighbor)
+                    stack.append(neighbor)
+                    component.append(neighbor)
+        if len(component) < 3:
+            continue
+        cy = sum(p[0] for p in component) // len(component)
+        cx = sum(p[1] for p in component) // len(component)
+        code = ((cx * 73856093) ^ (cy * 19349663)) & 0xffff
+        period = 12 + (code % 1100) / 100
+        phase = ((code * 37) % 1000) / 1000 * period
+        for y, x in component:
+            ys.append(y); xs.append(x); phases.append(phase); periods.append(period)
+    return base, tuple(np.asarray(v) for v in (ys, xs, phases, periods))
 
 
 def window_lights(scene, t):
-    base, masks = night_windows()
+    base, (ys, xs, phases, periods) = night_windows()
     pixels = np.array(scene)
-    for i, mask in enumerate(masks):
-        # Slow, independent changes in brightness resemble rooms switching on.
-        wave = (1 + math.sin(t * (.8 + i * .09) + i * 2.3)) / 2
-        dip = max(0, (wave - .78) / .22) * .32
-        pixels[mask, :3] = np.clip(base[mask, :3].astype(float) * (1 - dip), 0, 255)
+    clock = (t + phases) % periods
+    # Brief fades at each switch keep the lights calm during playback.
+    off = np.clip(np.minimum(clock / .45, (periods * .27 - clock) / .45), 0, 1)
+    rgb = base[ys, xs, :3].astype(float)
+    dark = rgb * .13 + np.array([5, 12, 24])
+    pixels[ys, xs, :3] = np.clip(rgb * (1 - off[:, None]) + dark * off[:, None], 0, 255)
     return Image.fromarray(pixels)
