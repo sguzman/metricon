@@ -52,14 +52,13 @@ class Renderer(PulseRenderer):
         self.duration=self.spec["beats"][-1][1]
     def hud(self,t):
         s=self.spec;v=self.data;st=state(self.series,t);idx=st["index"];accent=s["accent"]
-        layer=Image.new("RGBA",(W,H));d=ImageDraw.Draw(layer)
-        d.rectangle((0,0,W,88),fill=(8,17,29,235))
-        d.rectangle((38,25,43,62),fill=accent)
+        layer=Image.new("RGBA",(W,H))
+        layer.alpha_composite(image_asset("ui/broadcast-rails.png"))
+        d=ImageDraw.Draw(layer)
         self.text(d,(57,22),s["title"],31,accent,True)
         self.text(d,(57,58),"YOUTUBE CONDITIONS / FICTIONAL",17,MUTED)
         self.text(d,(1240,24),s["city"]+"  /  "+s["clock"],28,WHITE,True,"ra")
         self.text(d,(1240,60),s["weather"]+"  •  SIMULATED CITY FEED",18,MUTED,False,"ra")
-        d.rectangle((0,649,W,H),fill=(8,17,29,236))
         self.text(d,(38,664),"SYNTHETIC WATCHLIST  /  "+v["as_of"].replace("T"," ").replace("Z"," UTC"),22,MUTED)
         self.text(d,(1240,664),f"{idx+1:02d} / 04",23,WHITE,True,"ra")
         d.rectangle((38,704,1242,709),fill=(66,87,104,255))

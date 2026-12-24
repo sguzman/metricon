@@ -24,8 +24,8 @@ illustrations from primitives.
   gulls.
 - **Celebration:** `../fireworks/` contains the generated firework animation
   frames used for subscriber level-ups.
-- **Broadcast decoration:** `ui/panel-frame.png` supplies the pixel-art HUD
-  frame for video cards.
+- **Broadcast decoration:** `ui/panel-frame.png` supplies the HUD-card frame;
+  `ui/broadcast-rails.png` supplies the shared header and footer ornament.
 
 ## Exact data graphics
 

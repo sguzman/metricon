@@ -24,6 +24,7 @@ def canvas(series,as_of,heading,description,body,index,total):
             +f'<title>{esc(heading)}</title><desc>{esc(description)}</desc>'
             +f'<image href="{png_data_uri(f"scenes/{scene}.png")}" width="1280" height="720" preserveAspectRatio="none"/>'
             +'<rect width="1280" height="720" fill="#101826" opacity=".62"/>'
+            +f'<image href="{png_data_uri("ui/broadcast-rails.png")}" width="1280" height="720" preserveAspectRatio="none"/>'
             +'<g font-family="DejaVu Sans, sans-serif">'
             +rect(64,55,12,26,accent,3)+text(92,80,NAMES[series],28,accent,700)
             +text(1216,80,"FICTIONAL DEMO",25,FG,700,"end")+rect(64,106,1152,2,"#344155")

@@ -27,6 +27,7 @@ def frame(series,as_of,title,desc,body,index):
             f'<title id="title">{esc(title)}</title><desc id="description">{esc(desc)}</desc>'
             +f'<image href="{png_data_uri(f"scenes/{scene}.png")}" width="{W}" height="{H}" preserveAspectRatio="none"/>'
             +f'<rect width="{W}" height="{H}" fill="{BG}" opacity=".62"/>'
+            +f'<image href="{png_data_uri("ui/broadcast-rails.png")}" width="{W}" height="{H}" preserveAspectRatio="none"/>'
             +rect(64,62,12,26,accent,3)
             +'<g font-family="DejaVu Sans, sans-serif">'
             +text(92,86,NAMES[series],27,accent,700)

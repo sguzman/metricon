@@ -65,15 +65,14 @@ class Renderer:
         d.text(pos,s,font=f,fill=color,anchor=anchor)
     def hud(self,t):
         st=state(t); idx=st["index"];data=self.data
-        layer=Image.new("RGBA",(W,H));d=ImageDraw.Draw(layer)
+        layer=Image.new("RGBA",(W,H))
+        layer.alpha_composite(image_asset("ui/broadcast-rails.png"))
+        d=ImageDraw.Draw(layer)
         # Stable header and footer. Clock/weather intentionally illustrative.
-        d.rectangle((0,0,W,88),fill=(8,17,29,231))
-        d.rectangle((38,25,43,62),fill=ACCENT)
         self.text(d,(57,22),"THE PULSE",31,ACCENT,True)
         self.text(d,(57,58),"YOUTUBE CONDITIONS / FICTIONAL",17,MUTED)
         self.text(d,(1240,24),FEED+"  /  21:40",28,WHITE,True,"ra")
         self.text(d,(1240,60),"RAIN  •  SIMULATED CITY FEED",18,MUTED,False,"ra")
-        d.rectangle((0,649,W,H),fill=(8,17,29,236))
         self.text(d,(38,664),"SYNTHETIC WATCHLIST  /  "+data["as_of"].replace("T"," ").replace("Z"," UTC"),22,MUTED)
         self.text(d,(1240,664),f"{idx+1:02d} / 04",23,WHITE,True,"ra")
         d.rectangle((38,704,1242,709),fill=(66,87,104,255))

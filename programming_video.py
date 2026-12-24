@@ -66,9 +66,9 @@ class Renderer:
             raise ValueError("time outside segment")
         bg = self.city.draw(t).resize((W, H), Image.Resampling.NEAREST).convert("RGBA")
         layer = Image.new("RGBA", (W, H))
+        layer.alpha_composite(image_asset("ui/broadcast-rails.png"))
         d = ImageDraw.Draw(layer)
         accent, muted = "#43D9CF", "#B6C5D5"
-        d.rectangle((0, 0, W, 82), fill=(8, 17, 29, 235))
         self.text(d, (40, 20), "THE CHARTS", 38, accent, True)
         self.text(d, (900, 30), "FICTIONAL DEMO", 24, muted, True)
         idx, (a, b, title) = next((i, beat) for i, beat in enumerate(BEATS)
@@ -121,7 +121,6 @@ class Renderer:
         layer.alpha_composite(panel, (40+round(20*(1-opacity)), 108))
         if idx == 2:
             self.fireworks(layer, local)
-        d.rectangle((0, 640, W, H), fill=(8, 17, 29, 235))
         self.text(d, (40, 655), "SYNTHETIC DATA  /  2026-01-04 UTC", 24, muted)
         d.rectangle((40, 699, 1240, 703), fill="#344458")
         d.rectangle((40, 699, 40+round(1200*t/DURATION), 703), fill=accent)
