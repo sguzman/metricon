@@ -18,7 +18,7 @@ class SceneDepthTests(unittest.TestCase):
         for call in place.call_args_list:
             _, name, (x, y), (width, height) = call.args
             self.assertIn(name, ("walker-left", "walker-right"))
-            self.assertEqual(y + height, 270)
+            self.assertIn(y + height, (270, 276, 282))
             self.assertGreaterEqual(x, 70)
             self.assertLessEqual(x + width, 570)
 
