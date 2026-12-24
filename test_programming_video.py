@@ -1,5 +1,5 @@
 import unittest
-from programming_video import Renderer, evidence, DURATION
+from programming_video import FIREWORK_FRAMES, Renderer, evidence, DURATION
 
 
 class ProgrammingVideoTests(unittest.TestCase):
@@ -26,6 +26,13 @@ class ProgrammingVideoTests(unittest.TestCase):
         settled = renderer.frame(21.5)
         self.assertNotEqual(opening.tobytes(), burst.tobytes())
         self.assertNotEqual(burst.tobytes(), settled.tobytes())
+
+    def test_generated_firework_sprites_have_transparency(self):
+        self.assertEqual(len(FIREWORK_FRAMES), 10)
+        self.assertTrue(all(frame.mode == "RGBA" for frame in FIREWORK_FRAMES))
+        self.assertTrue(all(frame.getchannel("A").getextrema()[0] == 0
+                            for frame in FIREWORK_FRAMES))
+        self.assertTrue(all(frame.getbbox() for frame in FIREWORK_FRAMES))
 
 
 if __name__ == "__main__":
