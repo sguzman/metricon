@@ -136,3 +136,27 @@ Updated programming.py, test_programming.py and docs/community-programming.md.
 All three files were read back from GitHub. Full Nix/CI verification for this
 revision remains unconfirmed. The precise proposed boundaries await owner
 preference. No live collection or publication enabled.
+
+## 2026-12-23 — Six-week rotation and chart video
+
+Implemented `season_simulation.py` and tests. A 42-day fictional run used
+one candidate per community per day, assuming all candidates were used.
+All 60 channels received 2–3 features and there were zero seven-day cooldown
+violations. Rotation prioritizes the least-featured eligible channels, then
+weights relevance. This is simulated coverage, not actual publication.
+
+Rendered a 32-second fictional chart and subscriber-level segment with
+`programming_video.py`, reusing an existing instrumental track. Encoded output
+verified as 1280×720, 30 fps H.264/stereo AAC, 32 seconds. Sampled decoded frames
+were inspected. The chart and milestone share the science community.
+Subjective full-motion review remains with the owner.
+
+Added a sourced 15-channel candidate review list in
+`docs/community-candidates.md`. These are not enrolled channels. Further
+curation should include smaller creators and review the proposed roster.
+59 targeted local tests passed. All changed source files were read back from
+GitHub. Full CI for these changes remains unconfirmed.
+
+Next offline work: integrate the chart and milestone segments into the existing
+episode templates, and continue balanced candidate curation. No live data,
+uploads or scheduling enabled.
