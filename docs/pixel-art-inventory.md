@@ -23,7 +23,8 @@ illustrations from primitives.
   street traffic, ferry and smaller boats, tram, cyclists, pedestrian, and
   gulls.
 - **Celebration:** `../fireworks/` contains the generated firework animation
-  frames used for subscriber level-ups.
+  frames used for subscriber level-ups; `ui/level-up-badge.png` supplies the
+  milestone banner frame.
 - **Broadcast decoration:** `ui/panel-frame.png` supplies the HUD-card frame;
   `ui/broadcast-rails.png` supplies the shared header and footer ornament.
 

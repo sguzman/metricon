@@ -119,7 +119,6 @@ class Renderer:
         panel.putalpha(panel.getchannel("A").point(lambda x:round(x*st["opacity"])))
         layer.alpha_composite(panel,(40+st["dx"],111))
         # Small persistent scene label, right side unobstructed.
-        d.rounded_rectangle((1044,101,1240,141),radius=7,fill=(9,20,33,210))
         self.text(d,(1142,111),"NIGHT FEED",20,MUTED,True,"ma")
         return layer
     def frame(self,t):

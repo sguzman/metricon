@@ -101,17 +101,17 @@ class Renderer:
             self.text(p, (28, 106), short(event["channel"]), 38, bold=True)
             progress = min(1, max(0, (local-.5)/1.5))
             pop = 1 + .14 * max(0, 1-abs(progress-.48)/.52)
-            label = f'LEVEL {event["to_level"]}  ·  LEVEL UP!'
+            label = f'LEVEL {event["to_level"]}'
             font = self.fonts[48, True]
-            box = p.textbbox((0, 0), label, font=font)
-            badge_w = round((box[2]-box[0]+56)*pop)
-            badge_h = round(78*pop)
-            p.rounded_rectangle((28, 170, 28+badge_w, 170+badge_h), radius=14,
-                                fill=(26, 53, 66, 255), outline=(67, 217, 207, 255), width=3)
-            p.text((48, 184), label, font=font, fill=accent)
-            self.text(p, (28, 288), f'{event["subscribers"]:,} subscribers', 32)
-            self.text(p, (28, 360), "Confirmed on two observations", 28, muted)
-            self.text(p, (28, 414), "Subscriber level only", 24, muted)
+            badge_w = round(620*pop)
+            badge_h = round(174*pop)
+            badge = image_asset("ui/level-up-badge.png").resize((badge_w,badge_h),Image.Resampling.NEAREST)
+            p.alpha_composite(badge,(22,148))
+            p.text((55, 175), label, font=font, fill=accent)
+            p.text((55, 226), "LEVEL UP!", font=font, fill=accent)
+            self.text(p, (28, 352), f'{event["subscribers"]:,} subscribers', 32)
+            self.text(p, (28, 410), "Confirmed on two observations", 28, muted)
+            self.text(p, (28, 457), "Subscriber level only", 24, muted)
         else:
             for i, line in enumerate(("Source: synthetic observations", "Selected sample, 20 channels",
                                       "Views are not unique viewers.", "No platform-wide inference.")):
