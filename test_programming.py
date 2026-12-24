@@ -1,6 +1,6 @@
 import unittest
 from metricon import COHORTS, fixture
-from programming import (SUB_BOUNDS, VIEW_BOUNDS, tier, milestone_events,
+from programming import (SUB_BOUNDS, VIEW_BOUNDS, tier, milestone_events, season_fixture, html_preview,
                          snapshot, fixture_catalog, rotate, boards, compare_communities, report)
 
 NOW = "2026-01-04T00:00:00Z"
@@ -56,6 +56,28 @@ class ProgrammingTests(unittest.TestCase):
         r=report(fixture(),NOW)
         self.assertFalse(r["publication_enabled"])
         self.assertEqual(len(r["leaderboards"]),3)
+
+    def test_full_season(self):
+        r = report(season_fixture(), NOW)
+        self.assertEqual([c["observed"] for c in r["communities"]], [20, 20, 20])
+        self.assertEqual([len(r["leaderboards"][c]["subscribers"]) for c in COHORTS],
+                         [19, 19, 19])
+        self.assertTrue(any(x["milestones"] for x in r["subscriber_levels"].values()))
+        self.assertEqual(len({i for v in r["rotation_candidates"].values() for i in v}), 3)
+        page = html_preview(r)
+        self.assertIn("FICTIONAL DATA", page)
+        self.assertIn("Confirmed subscriber milestones", page)
+        self.assertIn("24-hour view growth", page)
+
+    def test_rotation_covers_all_eligible_before_repeats(self):
+        d = season_fixture(); s = snapshot(d, NOW); catalog = fixture_catalog(d)
+        ledger = {}
+        for _ in range(20):
+            picks = rotate(catalog, s, ledger, NOW)
+            chosen = {i for group in picks.values() for i in group}
+            self.assertFalse(chosen & ledger.keys())
+            ledger.update({i: NOW for i in chosen})
+        self.assertEqual(len(ledger), 60)
 
 if __name__ == "__main__":
     unittest.main()
