@@ -93,10 +93,32 @@ class Renderer:
         elif idx == 2:
             event = self.data["milestone"]
             self.text(p, (28, 106), short(event["channel"]), 38, bold=True)
-            self.text(p, (28, 178), f'Level {event["from_level"]} → {event["to_level"]}', 48, accent, True)
-            self.text(p, (28, 260), f'{event["subscribers"]:,} subscribers', 32)
-            self.text(p, (28, 344), "Confirmed on two observations", 28, muted)
-            self.text(p, (28, 398), "Subscriber level only", 24, muted)
+            progress = min(1, max(0, (local-.5)/1.5))
+            pop = 1 + .14 * max(0, 1-abs(progress-.48)/.52)
+            label = f'LEVEL {event["to_level"]}  ·  LEVEL UP!'
+            font = self.fonts[48, True]
+            box = p.textbbox((0, 0), label, font=font)
+            badge_w = round((box[2]-box[0]+56)*pop)
+            badge_h = round(78*pop)
+            p.rounded_rectangle((28, 170, 28+badge_w, 170+badge_h), radius=14,
+                                fill=(26, 53, 66, 255), outline=(67, 217, 207, 255), width=3)
+            p.text((48, 184), label, font=font, fill=accent)
+            if local > .45:
+                # A brief, pixel-sized star burst celebrates the confirmed crossing.
+                import math
+                colors = ((67,217,207,255),(245,185,76,255),(180,161,248,255))
+                cx, cy = 28+badge_w, 170+badge_h//2
+                spread = ease(min(1, (local-.45)/.8))
+                for k in range(15):
+                    angle = 2*math.pi*k/15
+                    distance = (24+36*spread)*(1+((k%3)*.12))
+                    x, y = round(cx+math.cos(angle)*distance), round(cy+math.sin(angle)*distance)
+                    radius = 3 if local < 3.0 else max(0, round(3*(1-(local-3)/1.5)))
+                    if radius:
+                        p.rectangle((x-radius,y-radius,x+radius,y+radius), fill=colors[k%3])
+            self.text(p, (28, 288), f'{event["subscribers"]:,} subscribers', 32)
+            self.text(p, (28, 360), "Confirmed on two observations", 28, muted)
+            self.text(p, (28, 414), "Subscriber level only", 24, muted)
         else:
             for i, line in enumerate(("Source: synthetic observations", "Selected sample, 20 channels",
                                       "Views are not unique viewers.", "No platform-wide inference.")):
