@@ -3,6 +3,7 @@ from functools import lru_cache
 from PIL import Image, ImageDraw
 from art_assets import image_asset, place
 from ambient import sky_motion, window_lights
+from traffic import place_rolling_car
 
 W, H = 640, 360
 
@@ -46,5 +47,5 @@ class City:
             width, height = 54, 31
             # All four car sprites face left.
             x = W - round((offset + t * speed) % (W + width))
-            place(scene, name, (x, 247), (width, height))
+            place_rolling_car(scene, name, (x, 247), (width, height), t, speed, offset)
         return scene
