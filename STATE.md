@@ -121,3 +121,18 @@ Next offline work remains available. Integrate the new boards and milestone
 segments into fictional episode renders, and test the rotation ledger across
 multiple simulated weeks. Live derived metrics and retention remain subject
 to the applicable permission gate.
+
+## 2026-12-23 — Independent measures revision
+
+Owner requested more subscriber levels and separation of lifetime views from
+subscriber level. The offline prototype now proposes 20 subscriber levels
+(0–19), with current level computed solely from subscriber count. Lifetime
+views have a separate raw value, leaderboard and optional view bands. Both
+current values may decrease; missing values remain unknown. Confirmed
+subscriber milestones retain a high-water mark to avoid repeated celebrations.
+
+Updated programming.py, test_programming.py and docs/community-programming.md.
+55 targeted local tests passed, including an independent view decrease.
+All three files were read back from GitHub. Full Nix/CI verification for this
+revision remains unconfirmed. The precise proposed boundaries await owner
+preference. No live collection or publication enabled.
