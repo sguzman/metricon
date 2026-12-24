@@ -3,6 +3,7 @@ import math
 import textwrap
 from broadcast import text, rect, esc, COLORS, NAMES, FG, MUTED, BG, LABELS
 from editorial import generate, canonical
+from art_assets import png_data_uri
 
 def reading_time(copy):
     return max(8,min(20,math.ceil(len(copy.split())/2.4+3)))
@@ -18,9 +19,11 @@ def lines(copy,x,y,size=32,width=49,color=FG):
 
 def canvas(series,as_of,heading,description,body,index,total):
     accent=COLORS[series]
+    scene={"pulse":"city-night","breakout":"coast-dusk","atlas":"town-morning"}[series]
     return ('<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img">'
             +f'<title>{esc(heading)}</title><desc>{esc(description)}</desc>'
-            +rect(0,0,1280,720,BG)
+            +f'<image href="{png_data_uri(f"scenes/{scene}.png")}" width="1280" height="720" preserveAspectRatio="none"/>'
+            +'<rect width="1280" height="720" fill="#101826" opacity=".62"/>'
             +'<g font-family="DejaVu Sans, sans-serif">'
             +rect(64,55,12,26,accent,3)+text(92,80,NAMES[series],28,accent,700)
             +text(1216,80,"FICTIONAL DEMO",25,FG,700,"end")+rect(64,106,1152,2,"#344155")
@@ -102,3 +105,4 @@ def build(observations,report,manifest):
     for i,e in enumerate(entries,1):
         e["svg"]=canvas(series,manifest["as_of"],e["title"],e["copy"],e.pop("body"),i,len(entries))
     return entries
+

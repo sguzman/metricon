@@ -10,6 +10,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 from city import City
+from art_assets import image_asset
 from editorial import generate, canonical, LABELS
 from produce import probe, run
 from soundscape import write
@@ -78,8 +79,9 @@ class Renderer:
         d.rectangle((38,704,1242,709),fill=(66,87,104,255))
         d.rectangle((38,704,38+round(1204*t/DURATION),709),fill=ACCENT)
         # Content module never occupies the whole picture.
-        panel=Image.new("RGBA",(730,510));p=ImageDraw.Draw(panel)
-        p.rounded_rectangle((0,0,729,509),radius=14,fill=(10,22,35,219),outline=(107,159,169,170),width=2)
+        panel=Image.new("RGBA",(730,510),(10,22,35,219))
+        panel.alpha_composite(image_asset("ui/panel-frame.png").resize((730,510),Image.Resampling.NEAREST))
+        p=ImageDraw.Draw(panel)
         p.rectangle((22,24,26,66),fill=ACCENT)
         self.text(p,(43,22),st["title"],34,WHITE,True)
         p.line((28,86,701,86),fill=(89,125,139,180),width=1)

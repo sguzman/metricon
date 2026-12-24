@@ -109,7 +109,13 @@ Avoid promising a showcase for every channel on a fixed schedule.
 
 ## Visual asset direction
 
-Use authored pixel-art image assets as the default for scene art and expressive effects, including environments, props, characters and fireworks. Code should handle layout, compositing, timing and transitions around those assets. Use procedural shapes only for simple interface geometry or when specifically requested. This is a project-wide art direction, not a constraint that every individual pixel or motion frame must be hand-authored.
+Use generated pixel-art image assets throughout the programs for environments,
+moving objects, characters, celebratory effects and broadcast decoration.
+Code composes those assets and controls their timing. Do not draw replacement
+illustrations with procedural primitives. Keep data labels, values and plotted
+marks generated from the fixture so every number stays exact. The working
+asset inventory and program mapping are in
+[`pixel-art-inventory.md`](pixel-art-inventory.md).
 
 ## Six-week simulation and video
 

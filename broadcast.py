@@ -4,6 +4,7 @@ import html
 import json
 from pathlib import Path
 from editorial import generate, canonical, LABELS, digest
+from art_assets import png_data_uri
 
 W,H=1280,720
 BG,FG,MUTED="#101826","#F5F3EB","#A6B4C7"
@@ -21,9 +22,12 @@ def rect(x,y,w,h,fill,rx=0):
 
 def frame(series,as_of,title,desc,body,index):
     accent=COLORS[series]
+    scene={"pulse":"city-night","breakout":"coast-dusk","atlas":"town-morning"}[series]
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="title description">'
             f'<title id="title">{esc(title)}</title><desc id="description">{esc(desc)}</desc>'
-            +rect(0,0,W,H,BG)+rect(64,62,12,26,accent,3)
+            +f'<image href="{png_data_uri(f"scenes/{scene}.png")}" width="{W}" height="{H}" preserveAspectRatio="none"/>'
+            +f'<rect width="{W}" height="{H}" fill="{BG}" opacity=".62"/>'
+            +rect(64,62,12,26,accent,3)
             +'<g font-family="DejaVu Sans, sans-serif">'
             +text(92,86,NAMES[series],27,accent,700)
             +text(1216,86,"FICTIONAL DEMO",24,FG,700,"end")
@@ -132,3 +136,4 @@ def main():
         p.exit(2,f"error: {exc}\n")
 
 if __name__=="__main__": main()
+

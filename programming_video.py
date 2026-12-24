@@ -1,7 +1,5 @@
 """Render a fictional community leaderboard and subscriber milestone segment."""
 import argparse
-import base64
-from io import BytesIO
 import json
 import os
 import subprocess
@@ -11,23 +9,15 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 from city import City
+from art_assets import image_asset
 from metricon import COHORTS
 from programming import fixture_catalog, report, season_fixture
 
 W, H, FPS, DURATION = 1280, 720, 30, 32
 FONT_DIR = Path(os.environ.get("METRICON_FONT_DIR", "/usr/share/fonts/truetype/dejavu"))
 NOW = "2026-01-04T00:00:00Z"
-ASSET_DIR = Path(__file__).resolve().parent / "assets" / "fireworks"
 def load_firework_frames():
-    frames = []
-    for i in range(10):
-        encoded = ASSET_DIR / f"frame-{i:02d}.png.b64"
-        if encoded.exists():
-            source = BytesIO(base64.b64decode(encoded.read_bytes(), validate=True))
-        else:
-            source = ASSET_DIR / f"frame-{i:02d}.png"
-        frames.append(Image.open(source).convert("RGBA"))
-    return frames
+    return [image_asset(f"../fireworks/frame-{i:02d}.png") for i in range(10)]
 
 
 FIREWORK_FRAMES = load_firework_frames()
@@ -84,8 +74,8 @@ class Renderer:
         idx, (a, b, title) = next((i, beat) for i, beat in enumerate(BEATS)
                                   if beat[0] <= t < beat[1])
         panel = Image.new("RGBA", (760, 500), (9, 20, 33, 235))
+        panel.alpha_composite(image_asset("ui/panel-frame.png").resize((760,500),Image.Resampling.NEAREST))
         p = ImageDraw.Draw(panel)
-        p.rounded_rectangle((0, 0, 759, 499), radius=16, outline=(67, 217, 207, 180), width=2)
         self.text(p, (28, 20), title, 32, accent, True)
         p.line((28, 69, 730, 69), fill="#405267", width=2)
         local = t-a
