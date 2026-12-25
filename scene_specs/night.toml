@@ -1,0 +1,76 @@
+version = 1
+kind = "night"
+plate = "city-night.png"
+
+[[layers]]
+type = "painted_sky"
+axis = "horizontal"
+pixels_per_second = 0.55
+
+[[layers]]
+type = "birds"
+axis = "horizontal"
+actors = [
+  { x = 125, y = 28, speed = 11, size = 17, bob = 2 },
+  { x = 410, y = 43, speed = 8, size = 13, bob = 2 },
+  { x = 630, y = 20, speed = 10, size = 15, bob = 2 },
+]
+
+[[objects]]
+type = "train"
+sprite = "metro-long"
+offset = 0
+speed = 15
+bottom = 139
+width = 190
+height = 48
+
+[[objects]]
+type = "bicycle"
+sprite = "bicycle-teal"
+offset = 140
+speed = 8
+top = 240
+
+[[objects]]
+type = "bicycle"
+sprite = "bicycle-rust"
+offset = 510
+speed = 9.5
+top = 240
+
+[[objects]]
+type = "car"
+sprite = "car-blue"
+offset = 8
+speed = 12
+top = 247
+width = 54
+height = 31
+
+[[objects]]
+type = "car"
+sprite = "car-red-night"
+offset = 190
+speed = 17
+top = 247
+width = 54
+height = 31
+
+[[objects]]
+type = "car"
+sprite = "car-gold-night"
+offset = 355
+speed = 10
+top = 247
+width = 54
+height = 31
+
+[[objects]]
+type = "car"
+sprite = "car-teal-night"
+offset = 490
+speed = 14
+top = 247
+width = 54
+height = 31

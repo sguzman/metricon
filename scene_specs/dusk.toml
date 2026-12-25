@@ -1,0 +1,35 @@
+version = 1
+kind = "dusk"
+plate = "coast-dusk.png"
+
+[[layers]]
+type = "painted_sky"
+axis = "horizontal"
+pixels_per_second = 0.85
+
+[[layers]]
+type = "birds"
+axis = "horizontal"
+actors = [
+  { x = 125, y = 28, speed = 11, size = 17, bob = 2 },
+  { x = 410, y = 43, speed = 8, size = 13, bob = 2 },
+  { x = 630, y = 20, speed = 10, size = 15, bob = 2 },
+]
+
+[[objects]]
+type = "boat"
+sprite = "bay-ferry-side"
+offset = 170
+speed = 11
+waterline = 245
+width = 80
+height = 29
+
+[[objects]]
+type = "boat"
+sprite = "bay-sail-side"
+offset = 410
+speed = 7
+waterline = 275
+width = 40
+height = 26

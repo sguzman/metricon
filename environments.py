@@ -6,6 +6,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from art_assets import image_asset, place
 from ambient import sky_motion
+from scene_language import load_scene
 
 W, H = 640, 360
 
@@ -49,11 +50,10 @@ class Coast:
 
         # Broadside boats stay at fixed waterlines. The shoreline hides
         # their hulls and cabins as they pass behind the waterfront.
-        for name, start_x, speed, waterline, size in (
-            ("bay-ferry-side", 170, 11, 245, (80, 29)),
-            ("bay-sail-side", 410, 7, 275, (40, 26)),
-        ):
-            x = round(start_x + speed * max(0, min(t, 51)))
+        for obj in load_scene("dusk")["objects"]:
+            name, waterline = obj["sprite"], obj["waterline"]
+            size = (obj["width"], obj["height"])
+            x = round(obj["offset"] + obj["speed"] * max(0, min(t, 51)))
             previous = scene.copy()
             place(scene, name, (x - size[0] // 2, waterline - size[1]), size)
             scene = Image.composite(scene, previous, waterline_visibility(waterline))
@@ -142,16 +142,14 @@ class Morning:
         # Level, horizontal lanes on the ground plane. Pedestrians enter
         # and leave outside the frame, with foreground planting in front.
         foreground = scene.copy()
-        for direction, start, speed, ground, offset in (
-            ("right", -60, 15, 266, 0),
-            ("left", 700, -15, 276, 2),
-            ("right", -300, 15, 286, 1),
-        ):
+        for obj in load_scene("plaza")["objects"]:
+            direction, start, speed = obj["direction"], obj["offset"], obj["speed"]
+            ground, offset = obj["ground"], obj["pose"]
             x = round(start + speed * max(0, min(t, 51)))
             width, height = walker_size(ground)
             if x + width / 2 < 0 or x - width / 2 > W:
                 continue
-            phase = (int(t * 4) + offset) % 4
+            phase = (int(t * 4) + int(offset)) % 4
             place(scene, f"walk-{direction}-{phase}",
                   (x - width // 2, ground - height), (width, height))
         scene.paste(foreground, (0, 0), plaza_foreground())

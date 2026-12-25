@@ -1,0 +1,41 @@
+version = 1
+kind = "plaza"
+plate = "juniper-square.png"
+
+[[layers]]
+type = "painted_sky"
+axis = "horizontal"
+pixels_per_second = 0.65
+
+[[layers]]
+type = "birds"
+axis = "horizontal"
+actors = [
+  { x = 125, y = 28, speed = 11, size = 17, bob = 2 },
+  { x = 410, y = 43, speed = 8, size = 13, bob = 2 },
+  { x = 630, y = 20, speed = 10, size = 15, bob = 2 },
+]
+
+[[objects]]
+type = "walker"
+direction = "right"
+offset = -60
+speed = 15
+ground = 266
+pose = 0
+
+[[objects]]
+type = "walker"
+direction = "left"
+offset = 700
+speed = -15
+ground = 276
+pose = 2
+
+[[objects]]
+type = "walker"
+direction = "right"
+offset = -300
+speed = 15
+ground = 286
+pose = 1

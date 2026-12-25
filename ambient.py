@@ -5,6 +5,7 @@ import math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from art_assets import image_asset
+from scene_language import load_scene
 
 
 @lru_cache(maxsize=48)
@@ -110,7 +111,7 @@ def painted_sky_source(kind):
 def drift_painted_sky(scene, t, kind):
     """Translate the painted sky itself behind the fixed skyline and sun."""
     mask, rows = painted_sky_source(kind)
-    shift = int(t * {"dusk": .85, "night": .55, "plaza": .65}[kind])
+    shift = int(t * load_scene(kind)["layers"][0]["pixels_per_second"])
     if not shift:
         return
     pixels = np.array(scene)
@@ -129,12 +130,13 @@ def sky_motion(scene, t, kind):
         mask = sky_mask(kind)
     # Birds are composited above clouds so their silhouettes remain visible.
     birds = Image.new("RGBA", scene.size)
-    for offset, y, speed, size in ((125, 28, 11, 17), (410, 43, 8, 13),
-                                    (630, 20, 10, 15)):
+    for actor in load_scene(kind)["layers"][1]["actors"]:
+        offset, y, speed, size = (actor[k] for k in ("x", "y", "speed", "size"))
+        size = round(size)
         x = round((offset - t * speed) % 690) - 25
         wing = "gull-up" if int(t * 4 + offset) % 2 else "gull-down"
-        bob = round(2 * math.sin(t * 1.7 + offset))
-        birds.paste(ambient_sprite(wing, size, round(size * .75)), (x, y + bob))
+        bob = round(actor["bob"] * math.sin(t * 1.7 + offset))
+        birds.paste(ambient_sprite(wing, size, round(size * .75)), (x, round(y + bob)))
     birds.putalpha(Image.fromarray(np.minimum(np.asarray(birds.getchannel("A")), np.asarray(mask))))
     scene.alpha_composite(birds)
 
