@@ -20,19 +20,31 @@ def load_scene(name):
 
 
 def validate_scene(spec, name):
-    if set(spec) != {"version", "kind", "plate", "layers", "objects"} or spec["version"] != 1:
+    if set(spec) != {"version", "kind", "plate", "layers", "objects"} or spec["version"] != 2:
         raise ValueError("unsupported scene format")
     if spec["kind"] != name or spec["plate"] != KINDS[name]:
         raise ValueError("scene and plate must match the supported skyline mask")
     layers = spec["layers"]
-    if [layer.get("type") for layer in layers] != ["painted_sky", "birds"]:
-        raise ValueError("expected painted sky followed by foreground birds")
-    sky, birds = layers
-    if set(sky) != {"type", "axis", "pixels_per_second"} or sky["axis"] != "horizontal":
-        raise ValueError("painted sky must move horizontally")
-    speed = sky["pixels_per_second"]
-    if type(speed) not in (int, float) or not math.isfinite(speed) or speed < 0:
-        raise ValueError("invalid sky speed")
+    if [layer.get("type") for layer in layers] != ["clear_sky", "clouds", "birds"]:
+        raise ValueError("expected clear sky, clouds, then foreground birds")
+    sky, clouds, birds = layers
+    if sky != {"type": "clear_sky"}:
+        raise ValueError("clear sky must use the scene's fixed background")
+    if set(clouds) != {"type", "axis", "actors"} or clouds["axis"] != "horizontal":
+        raise ValueError("clouds must travel horizontally")
+    if not isinstance(clouds["actors"], list):
+        raise ValueError("cloud actors must be a list")
+    for actor in clouds["actors"]:
+        if set(actor) != {"sprite", "x", "y", "speed", "width", "height"}:
+            raise ValueError("invalid cloud fields")
+        if actor["sprite"] not in ("cloud-day", "cloud-dusk", "cloud-night"):
+            raise ValueError("unknown cloud sprite")
+        for key in ("x", "y", "speed", "width", "height"):
+            value = actor[key]
+            if type(value) not in (int, float) or not math.isfinite(value):
+                raise ValueError(f"invalid cloud {key}")
+        if actor["speed"] < 0 or actor["width"] < 1 or actor["height"] < 1 or not 0 <= actor["y"] < 180:
+            raise ValueError("invalid cloud motion or dimensions")
     if set(birds) != {"type", "axis", "actors"} or birds["axis"] != "horizontal":
         raise ValueError("birds must travel horizontally")
     if not isinstance(birds["actors"], list):

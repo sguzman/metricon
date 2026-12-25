@@ -1,11 +1,18 @@
-version = 1
+version = 2
 kind = "plaza"
 plate = "juniper-square.png"
 
 [[layers]]
-type = "painted_sky"
+type = "clear_sky"
+
+[[layers]]
+type = "clouds"
 axis = "horizontal"
-pixels_per_second = 0.65
+actors = [
+  { sprite = "cloud-day", x = 90, y = 0, speed = 0.65, width = 100, height = 33 },
+  { sprite = "cloud-day", x = 245, y = 0, speed = 0.5, width = 80, height = 26 },
+  { sprite = "cloud-day", x = 400, y = 0, speed = 0.75, width = 110, height = 36 },
+]
 
 [[layers]]
 type = "birds"

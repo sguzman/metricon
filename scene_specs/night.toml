@@ -1,11 +1,19 @@
-version = 1
+version = 2
 kind = "night"
 plate = "city-night.png"
 
 [[layers]]
-type = "painted_sky"
+type = "clear_sky"
+
+[[layers]]
+type = "clouds"
 axis = "horizontal"
-pixels_per_second = 0.55
+actors = [
+  { sprite = "cloud-night", x = 15, y = 0, speed = 0.65, width = 80, height = 25 },
+  { sprite = "cloud-night", x = 173, y = 2, speed = 0.5, width = 63, height = 20 },
+  { sprite = "cloud-night", x = 315, y = 2, speed = 0.7, width = 75, height = 24 },
+  { sprite = "cloud-night", x = 566, y = 0, speed = 0.55, width = 60, height = 19 },
+]
 
 [[layers]]
 type = "birds"

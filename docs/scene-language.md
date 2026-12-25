@@ -11,11 +11,12 @@ Metricon uses TOML scene plans in `scene_specs/`. Version 1 describes the
 | `dusk.toml` | Bay | Ferry, sailboat |
 | `plaza.toml` | Juniper Square | Walkers |
 
-The `layers` array specifies painted sky followed by birds. The sky moves
-horizontally at the specified pixels per second. Birds have horizontal speed,
-a vertical position, size and a small bob amplitude. Birds are composited in
-front of the sky, with skyline clipping. The sun and moon are held fixed by
-the scene masks.
+The version 2 `layers` array specifies clear sky, clouds, then birds.
+The sky background is fixed. Each cloud references a pixel-art sprite and
+specifies its starting x, y, horizontal speed, width and height. Clouds move
+as intact sprites and wrap outside the frame. Birds are drawn in front of
+clouds. Both layers are clipped to the scene's sky mask so buildings stay
+in front. The sun and moon remain fixed.
 
 ## Objects and depth
 
@@ -33,11 +34,11 @@ Bicycles use `offset`, `speed` and `top`. Cars additionally use `width` and
 
 ## Boundaries
 
-Version 1 controls existing scene-specific renderers. Skyline and foreground
-masks, painted plate pixels, wheel animation, water effects, lighting and HUD
-layout remain in code. The sky artwork is still baked into each plate and
-translated by the renderer. The format cannot yet describe arbitrary new
-assets, independent cloud shapes, arbitrary occlusion geometry or camera moves.
+Version 2 controls existing scene-specific renderers. Skyline and foreground
+masks, water effects, lighting and HUD layout remain in code. The fixed sky
+is repaired from the painted plate at initialization. Cloud shapes come from
+the separate `ambient/cloud-*.png` assets. The format cannot yet describe
+arbitrary occlusion geometry or camera moves.
 
 ## Validation
 

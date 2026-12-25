@@ -1,11 +1,19 @@
-version = 1
+version = 2
 kind = "dusk"
 plate = "coast-dusk.png"
 
 [[layers]]
-type = "painted_sky"
+type = "clear_sky"
+
+[[layers]]
+type = "clouds"
 axis = "horizontal"
-pixels_per_second = 0.85
+actors = [
+  { sprite = "cloud-dusk", x = 170, y = 1, speed = 0.85, width = 126, height = 41 },
+  { sprite = "cloud-dusk", x = 340, y = 12, speed = 0.65, width = 100, height = 32 },
+  { sprite = "cloud-dusk", x = 493, y = 39, speed = 0.75, width = 110, height = 36 },
+  { sprite = "cloud-dusk", x = 610, y = 68, speed = 0.5, width = 80, height = 26 },
+]
 
 [[layers]]
 type = "birds"
