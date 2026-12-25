@@ -45,3 +45,10 @@ Run `python -m unittest test_scene_language test_scene_depth` from the repositor
 root. Scene plans are validated on load. Unsupported scene types, diagonal
 motion, reversed sky/bird layers, mismatched plates and invalid numeric
 motion are rejected. Tests cannot establish visual quality by themselves.
+
+## Still previews
+
+Run `python preview_scene.py night night-preview.png` from the repository root.
+Replace `night` with `dusk` or `plaza`. The default sheet shows 0, 20 and
+40 seconds. Supply `--times 5 15 25` to choose other times. The sheets use the
+same world renderers and scene plans as the videos, without the broadcast HUD.
